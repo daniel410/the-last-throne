@@ -77,7 +77,10 @@ local function drawBands(frame, data, width, height, columns, rows, stops)
  end
 end
 
-local function drawEntry(parent, entry, name, columns, rows, stops)
+function Plate.draw(parent, zoneId, detail)
+ -- Let the canvas use its surveyed geometry until the art replicates.
+ local plates = script.Parent:FindFirstChild("AtlasPlates")
+ local entry = plates and plates:FindFirstChild("Relief_"..zoneId)
  if not entry or not entry:IsA("StringValue") or entry.Value == "" then return nil end
  local decoded, data = pcall(function()
   return encoding:DecompressBuffer(encoding:Base64Decode(buffer.fromstring(entry.Value)), Enum.CompressionAlgorithm.Zstd)
@@ -88,36 +91,14 @@ local function drawEntry(parent, entry, name, columns, rows, stops)
  local relief = useTextures and drawTexture(data,width,height)
  if not relief then
   relief = Instance.new("Frame")
-  drawBands(relief,data,width,height,columns,rows,stops)
+  drawBands(relief,data,width,height,detail and 8 or 6,detail and 64 or 48,16)
  end
- relief.Name = name
+ relief.Name = "Relief"
  relief.BackgroundTransparency = 1
  relief.ClipsDescendants = true
  relief.Size = UDim2.fromScale(1,1)
  relief.Parent = parent
- return relief, Vector2.new(width,height)
-end
-
-function Plate.draw(parent, zoneId, detail)
- -- Let the canvas use its surveyed geometry until the art replicates.
- local plates = script.Parent:FindFirstChild("AtlasPlates")
- local entry = plates and plates:FindFirstChild("Relief_"..zoneId)
- local relief = drawEntry(parent,entry,"Relief",detail and 8 or 6,detail and 64 or 48,16)
  return relief
-end
-
-function Plate.drawIcon(parent, entry)
- return drawEntry(parent,entry,"LeaguePartyIcon",2,23,14)
-end
-
-function Plate.shade(relief, tint)
- if relief:IsA("ImageLabel") then
-  relief.ImageColor3 = tint
- else
-  for _, band in ipairs(relief:GetChildren()) do
-   if band.Name == "ArtBand" then band.BackgroundColor3 = tint end
-  end
- end
 end
 
 return Plate

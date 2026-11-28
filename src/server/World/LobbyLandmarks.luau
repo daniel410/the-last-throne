@@ -26,9 +26,8 @@ local function league(lobby)
   local angle=i*math.pi*2/7;local rune=make('OrbitRune',Vector3.new(.4,1.1,.3),Vector3.new(math.cos(angle)*6.8,10+math.sin(angle)*6.8,-1.9),C.cream,Enum.Material.Neon)
   rune:SetAttribute('TLTPortalOrbit',true);rune:SetAttribute('OrbitCenter',lobby.origin+spec.offset+Vector3.new(0,10,-1.9));rune:SetAttribute('OrbitAngle',angle)
  end
- local sign=make('PortalSign',Vector3.new(24,4,.65),Vector3.new(0,22,-3.3),C.blue,Enum.Material.Wood);A.sign(sign,spec)
- make('PortalSignTrim',Vector3.new(24.6,.35,.8),Vector3.new(0,24.1,-3.3),C.gold,Enum.Material.Metal)
- A.crown(make,Vector3.new(0,25.1,-3),.8)
+ A.crown(make,Vector3.new(0,20.4,-3),.8)
+ A.destinationBanner(core,spec,17)
  local anchor=make('PortalInteraction',Vector3.new(2,2,1),Vector3.new(0,2,6),C.gold);anchor.Transparency=1
  return {model=m,prompt=A.prompt(anchor,spec),anchor=anchor}
 end
@@ -51,9 +50,7 @@ local function defense(lobby)
  for i=1,5 do
   local angle=i*math.pi*2/5;local rune=make('DefenseRune',Vector3.new(.35,.85,.25),Vector3.new(math.cos(angle)*4.8,7.3+math.sin(angle)*4.8,-1.3),C.cream,Enum.Material.Neon,false,CFrame.Angles(0,0,angle))
  end
- local sign=make('DefenseSign',Vector3.new(20,3,.5),Vector3.new(0,15,-3),C.blue,Enum.Material.Wood);A.sign(sign,spec)
- local lore=make('KingdomStory',Vector3.new(20,4,.5),Vector3.new(0,3,4),C.blue,Enum.Material.Wood)
- A.sign(lore,{title='TOWER DEFENSE · SOLO TRAVEL',subtitle='TRAVEL INDIVIDUALLY; REFORM YOUR PARTY AFTER ARRIVAL.',key='lobby.story.sharedKingdom'})
+ A.destinationBanner(veil,spec,13)
  local anchor=make('DefenseInteraction',Vector3.new(2,2,1),Vector3.new(0,2,6),C.gold);anchor.Transparency=1
  return {model=m,prompt=A.prompt(anchor,spec),anchor=anchor}
 end

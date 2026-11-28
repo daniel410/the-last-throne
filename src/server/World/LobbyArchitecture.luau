@@ -13,14 +13,23 @@ function A.builder(model,origin)
 end
 function A.sign(part,spec)
  local gui=Instance.new('SurfaceGui');gui.Name='FacilitySign';gui.Face=Enum.NormalId.Back;gui.SizingMode=Enum.SurfaceGuiSizingMode.PixelsPerStud;gui.PixelsPerStud=40;gui.LightInfluence=0;gui.AutoLocalize=false;gui.Parent=part
- if spec.icon then
-  local icon=Instance.new('ImageLabel');icon.Name='DestinationIcon';icon.Image=spec.icon;icon.ScaleType=Enum.ScaleType.Fit;icon.BackgroundTransparency=1;icon.Position=UDim2.fromScale(.02,.08);icon.Size=UDim2.fromScale(.14,.84);icon.Parent=gui
-  local aspect=Instance.new('UIAspectRatioConstraint');aspect.AspectRatio=1;aspect.Parent=icon
- end
  for i,s in ipairs({{spec.title,.08,.47,A.color.gold},{spec.subtitle,.57,.3,A.color.cream}}) do
-  local t=Instance.new('TextLabel');t.Name=i==1 and 'Title' or 'Subtitle';t.Position=UDim2.fromScale(spec.icon and .18 or .04,s[2]);t.Size=UDim2.fromScale(spec.icon and .78 or .92,s[3]);t.BackgroundTransparency=1
+  local t=Instance.new('TextLabel');t.Name=i==1 and 'Title' or 'Subtitle';t.Position=UDim2.fromScale(.04,s[2]);t.Size=UDim2.fromScale(.92,s[3]);t.BackgroundTransparency=1
   t.Text=s[1];t.TextColor3=s[4];t.TextScaled=true;t.Font=Enum.Font.GothamBold;t.AutoLocalize=false;t:SetAttribute('TextKey',spec.key..(i==1 and '.title' or '.subtitle'));t.Parent=gui
  end
+end
+function A.destinationBanner(part,spec,height)
+ local background=Color3.fromRGB(17,23,46)
+ local banner=Instance.new('BillboardGui');banner.Name='DestinationBanner';banner.Size=UDim2.fromOffset(280,84)
+ banner.StudsOffsetWorldSpace=Vector3.new(0,height,0);banner.AlwaysOnTop=true;banner.MaxDistance=100;banner.AutoLocalize=false
+ local icon=Instance.new('ImageLabel');icon.Name='DestinationIcon';icon.Position=UDim2.fromOffset(0,4);icon.Size=UDim2.fromOffset(76,76)
+ icon.Image=('rbxthumb://type=GameIcon&id=%d&w=150&h=150'):format(spec.universeId);icon.ScaleType=Enum.ScaleType.Fit
+ icon.BackgroundColor3=background;icon.BackgroundTransparency=.15;icon.Parent=banner
+ local text=Instance.new('TextLabel');text.Name='DestinationDescription';text.Position=UDim2.fromOffset(84,0);text.Size=UDim2.fromOffset(196,84)
+ text.BackgroundColor3=background;text.BackgroundTransparency=.15;text.TextColor3=Color3.new(1,1,1)
+ text.Font=Enum.Font.GothamBold;text.TextScaled=true;text.TextWrapped=true;text.AutoLocalize=false
+ text.Text=spec.title..'\n'..spec.genre..' ·\nTravel alone\nRegroup on arrival.'
+ text.Parent=banner;banner.Parent=part
 end
 function A.prompt(part,spec)
  local p=Instance.new('ProximityPrompt');p.Name=spec.id..'Interaction';p.Style=Enum.ProximityPromptStyle.Custom;p.ObjectText=spec.title;p.ActionText=spec.action

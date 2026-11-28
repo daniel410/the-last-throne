@@ -11,7 +11,8 @@ local ok,err=xpcall(function()
   local prompt=m:FindFirstChildWhichIsA('ProximityPrompt',true)
   check(prompt and prompt.Style==Enum.ProximityPromptStyle.Custom,name..' has cross-input entry')
   check(prompt.KeyboardKeyCode==Enum.KeyCode.F and prompt.GamepadKeyCode==Enum.KeyCode.ButtonX,name..' stable input')
-  check(m:FindFirstChild('FacilitySign',true).Title.Text==({league='LEAGUE OF THRONE',training='TRAINING GROUNDS',forge='BLACKSMITH',defense='THRONE DEFENSE'})[name],name..' English sign')
+  local signTitle=({training='TRAINING GROUNDS',forge='BLACKSMITH'})[name]
+  if signTitle then check(m:FindFirstChild('FacilitySign',true).Title.Text==signTitle,name..' English sign') end
   for _,v in ipairs(m:GetDescendants()) do
    if v:IsA('BasePart') then check(v.Anchored,name..' no loose physics') end
    if v:IsA('LuaSourceContainer') then error('Executable source in facility scenery') end
@@ -26,7 +27,21 @@ local ok,err=xpcall(function()
  check(facilities.defense:FindFirstChild('DefenseArchStone') and facilities.defense:FindFirstChild('DefenseRim'),'defense gateway has a stone arch and glowing rim')
  local veil=facilities.league.PortalVeil
  check(veil.Position.X==-60 and defenseVeil.Position.X==60,'League on the left and Throne Defense on the right')
- check(facilities.league:FindFirstChild('FacilitySign',true).Subtitle.Text=='5V5 MOBA · SOLO TRAVEL','sign identifies the mode and individual travel')
+ for _,expect in ipairs({
+  {portal=veil,model=facilities.league,id=10778387851,title='LEAGUE OF THRONE',genre='5v5 Fantasy MOBA'},
+  {portal=defenseVeil,model=facilities.defense,id=10770905829,title='THRONE DEFENSE',genre='Tower Defense'},
+ }) do
+  local banner=expect.portal:FindFirstChild('DestinationBanner')
+  check(banner and banner:IsA('BillboardGui') and banner.AlwaysOnTop and banner.MaxDistance==100,'nearby camera-facing destination banner')
+  local boundsFrame,bounds=expect.model:GetBoundingBox()
+  check(expect.portal.Position.Y+banner.StudsOffsetWorldSpace.Y>boundsFrame.Position.Y+bounds.Y/2,'banner sits above the portal model')
+  check(not expect.model:FindFirstChild('FacilitySign',true),'portal has one destination description')
+  local icon,text=banner.DestinationIcon,banner.DestinationDescription
+  check(icon.Image==('rbxthumb://type=GameIcon&id=%d&w=150&h=150'):format(expect.id),'official destination thumbnail')
+  check(icon.Size.X.Offset==icon.Size.Y.Offset and icon.ScaleType==Enum.ScaleType.Fit,'square icon keeps its aspect ratio')
+  check(icon.Position.X.Offset+icon.Size.X.Offset<text.Position.X.Offset,'description clears the icon')
+  check(text.Text==expect.title..'\n'..expect.genre..' ·\nTravel alone\nRegroup on arrival.','banner names the destination, genre and solo travel')
+ end
  check(math.abs(veil.CFrame.RightVector.Z)>.99,'portal disk stands vertically facing the courtyard')
  check(facilities.forge:FindFirstChild('TDWeaponDisplay1')~=nil,'shared TD weapons displayed at new forge')
  check(facilities.forge:FindFirstChild('AnvilTop') and facilities.forge:FindFirstChild('ForgeFire',true),'working forge silhouette and bounded fire')

@@ -25,7 +25,7 @@ local ok,err=xpcall(function()
    local plateTop=plate.AbsolutePosition.Y
    check(pictureBottom>=plateTop and pictureBottom<=plateTop+plate.AbsoluteSize.X*.02+1,name..' picture touches the nameplate')
    check(math.abs(picture.AbsolutePosition.X+picture.AbsoluteSize.X*.5-plate.AbsolutePosition.X-plate.AbsoluteSize.X*.5)<1,name..' picture and plaque stay centered')
-   local crop=button.PictureViewport:GetAttribute('PictureSize') or picture.ImageRectSize
+   local crop=picture.ImageRectSize
    check(math.abs(picture.AbsoluteSize.Y-picture.AbsoluteSize.X*crop.Y/crop.X)<=1,name..' picture has no bottom fit padding')
    local plateCrop=plate.ImageRectSize
    local tdPictureWidth=math.min(button.AbsoluteSize.X*.98,button.AbsoluteSize.Y*.72*crop.X/crop.Y)
