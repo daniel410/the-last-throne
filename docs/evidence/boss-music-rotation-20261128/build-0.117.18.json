@@ -1,0 +1,52 @@
+{
+  "version": "0.117.18",
+  "sourceCommit": "250e9c3f84015449d9ea2a0dcd6cc986696bc31a",
+  "freeze": "/var/folders/j3/13wj_sb54mbfn15pfphgy8tm0000gn/T/tlt-game-freeze-250e9c3f-k4zc1qkq",
+  "lfsVerified": [],
+  "published": false,
+  "releaseTag": null,
+  "outputs": [
+    {
+      "role": "Game",
+      "command": [
+        "rojo",
+        "build",
+        "/var/folders/j3/13wj_sb54mbfn15pfphgy8tm0000gn/T/tlt-game-freeze-250e9c3f-k4zc1qkq/default.project.json",
+        "-o",
+        "/Users/daniel/Workspace/project/roblox/the-last-throne/builds/0.117.18/TheLastThrone-0.117.18.rbxlx"
+      ],
+      "status": "success",
+      "stdout": "Building project 'the-last-throne'\nBuilt project to TheLastThrone-0.117.18.rbxlx\n",
+      "stderr": "",
+      "path": "builds/0.117.18/TheLastThrone-0.117.18.rbxlx",
+      "sha256": "03c00d26bb0f8c4438117f210e40eb15ae4ce3233eca5b49c05f0b6eb557b562",
+      "bytes": 27107652
+    }
+  ],
+  "rojoVersion": "Rojo 7.7.1",
+  "staticVerification": {
+    "xmlScriptCount": 594,
+    "matchedSourcePaths": {
+      "/ReplicatedStorage/Shared/DeepwoodMusicPolicy": "src/shared/DeepwoodMusicPolicy.luau",
+      "/ReplicatedFirst/DeepwoodMusicPolicy": "src/shared/DeepwoodMusicPolicy.luau",
+      "/StarterPlayer/StarterPlayerScripts/Client/K0BackgroundMusic": "src/client/K0BackgroundMusic.luau",
+      "/ReplicatedFirst/ArrivalLoading": "src/loading/ArrivalLoading.client.luau",
+      "/ServerScriptService/Server/Story/DeepwoodService": "src/server/Story/DeepwoodService.luau"
+    },
+    "audioAssetIds": {
+      "Lobby": 73105938035554,
+      "Loading": 140441506293268,
+      "Boss": [
+        121793004717937,
+        102337245019777
+      ],
+      "Deepwood": 108283995084441,
+      "Gloamwood": 96937496968160,
+      "FrozenVale": 98998936359568,
+      "EmberCaldera": 105867638667764,
+      "HauntedGraveyard": 119318314956950
+    },
+    "projectCopiesMatch": true,
+    "verifiedMountedLfsCount": 23
+  }
+}

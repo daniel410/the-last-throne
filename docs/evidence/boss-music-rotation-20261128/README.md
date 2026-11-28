@@ -13,3 +13,11 @@
 - 음악 정책·에픽 배경음악·늦은 스토리 Remote·입장 로딩 회귀가 통과했다. 발급 ID·루프, 새 교전 교대, 같은 시도의 중단과 이어 재생, 같은 목표의 새 시도, 미준비 곡 대체와 지역곡 복귀를 소스 대역에서 확인했다. 체크포인트 이동과 리스폰 회귀도 통과했다.
 - `story-region-handoff.spec.lua`의 `epic handoff prepares the road and keeps the hero in place` 단언은 기준 커밋 `b33511fb`를 별도 디렉터리에서 실행해도 같은 위치에서 실패했다.
 - 새 소스의 Place 게시와 게시 클라이언트의 실제 보스 교전 청취 및 효과음 균형은 미검증이다. 게시와 청취 수용 담당은 ENG/QA다.
+
+## 0.117.18 단일 빌드
+
+TLT-BOSS-BGM-ROTATION-20261128-BUILD · 입력 커밋 `250e9c3f84015449d9ea2a0dcd6cc986696bc31a` · Rojo 7.7.1
+
+`python3 tools/build-game.py --source 250e9c3f84015449d9ea2a0dcd6cc986696bc31a --record docs/evidence/boss-music-rotation-20261128/build-0.117.18.json`으로 `builds/0.117.18/TheLastThrone-0.117.18.rbxlx` 단일 파일을 생성했다. 파일은 27,107,652바이트다. [빌드 명령·SHA-256·정적 검증](build-0.117.18.json)
+
+빌드 XML에서 스크립트 594개를 읽었고, 음악 정책 두 사본, 클라이언트 음악, 입장 로딩, 서버 교전 코드가 입력 커밋과 일치했다. 사용된 LFS 입력 23개의 SHA-256을 대조했다. 고정 입력에서 음악 정책, 지역곡·보스 교대, 늦은 스토리 Remote 및 입장 로딩 테스트가 통과했다. Studio 실행과 게시 클라이언트 청취는 수용 대기다.
