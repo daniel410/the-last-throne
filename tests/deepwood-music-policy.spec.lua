@@ -2,8 +2,12 @@ local P=dofile('src/shared/DeepwoodMusicPolicy.luau')
 local checks=0;local function check(v,m)checks=checks+1;assert(v,m)end
 local snapshot={heroId='mage',encounters={['DW-07:king_shaman']={boss=true,active=true,remaining=9,position={0,0,0}}}}
 local function session()return {heroId='mage',alive=true,mode='Tutorial',route='Adventure',position={0,0,0}}end
-check(P.normalId==73105938035554 and P.bossId==120016858360297,'exact TD original normal and boss asset IDs')
-check(P.bossKey(snapshot,session())=='DW-07:king_shaman','eligible boss encounter selects TD boss track')
+check(P.normalId==73105938035554 and P.loadingId==140441506293268 and P.bossId==121793004717937,'exact lobby, loading and boss asset IDs')
+check(P.bossKey(snapshot,session())=='DW-07:king_shaman','eligible boss encounter selects boss track')
+local loading=session();loading.loading=true;loading.serverLoading=true
+check(P.normalFor(loading)==P.loadingId and not P.bossKey(snapshot,loading),'server loading supersedes an eligible boss')
+check(P.loadingPhase(nil) and P.loadingPhase('LoadingLobby') and P.loadingPhase('LoadingTutorial')
+ and P.loadingPhase('ReturningLobby') and not P.loadingPhase('Lobby') and not P.loadingPhase('Respawning'),'only server-loading phases select the loading soundtrack')
 for _,change in ipairs({{alive=false},{mode='Lobby'},{route='Training'},{heroId='knight'},{position={111,0,0}}})do local s=session();for k,v in pairs(change)do s[k]=v end;check(P.bossKey(snapshot,s)==nil,'death/hub/training/hero switch/leaving cannot retain boss track')end
 snapshot.training=true;check(not P.bossKey(snapshot,session()),'training snapshot never plays boss music');snapshot.training=false
 local e=snapshot.encounters['DW-07:king_shaman']

@@ -50,7 +50,7 @@
 
 - HG 모델: TD 최신 Zombie·Ghoul을 연결하고, 0.110.13에서 종별 보행·양팔 공격·강공격 준비와 손 접지를 개선했다. [전후 포즈·고정 빌드 모션/표면/방향 검증·게시/미술 수용 후속](../evidence/undead-motion-review-20261115/README.md).
 
-- 에픽 음악: 사용자 첨부곡 4개를 업로드하고 사용권한을 부여해 Deepwood·Gloamwood·Frozen Vale·Ember Caldera에 연결했다. TLT Studio에서 새 음원 로드를 확인했고 게시 클라이언트 청취는 대기 중이다. [매핑·권한·검증](../evidence/user-map-bgm-20261128/README.md).
+- 배경음악: 사용자 첨부곡을 에픽 5곳과 서버 로딩·보스전에 연결했다. Roblox 검수, TLT 사용권한과 Studio 로드를 확인했고 게시 클라이언트 청취는 대기 중이다. [네 지역곡](../evidence/user-map-bgm-20261128/README.md) · [Haunted Graveyard·로딩·보스곡](../evidence/haunted-loading-boss-bgm-20261128/README.md).
 
 - 난이도별 캠페인: 0.110.7에서 로비 퀘스트·지도는 활성 난이도의 실제 진도로 표시하고, 숨긴 로비 갱신이 필드의 미완료 장면을 공통 완료 모습으로 덮지 않도록 수정했다. [고정 빌드·9,319개 엔진 검사·미게시/일반 입력 수용 후속](../evidence/campaign-mode-consumer-fix-20261115/README.md).
 

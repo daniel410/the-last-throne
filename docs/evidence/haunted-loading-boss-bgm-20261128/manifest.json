@@ -1,0 +1,99 @@
+{
+  "task": "TLT-064-LOADING-BOSS-BGM-20261128",
+  "universeId": 10773575153,
+  "sourceFormat": "MP3, 44.1 kHz stereo",
+  "studio": {
+    "placeId": 70829337938054,
+    "mode": "Edit",
+    "probe": "Temporary Sound under SoundService",
+    "control": {
+      "track": "Lobby",
+      "assetId": 73105938035554,
+      "isLoaded": true,
+      "seconds": 61.53845804988662,
+      "fetch": "Success"
+    }
+  },
+  "usePermission": {
+    "successAssetIds": [
+      119318314956950,
+      140441506293268,
+      121793004717937
+    ],
+    "errors": []
+  },
+  "tracks": [
+    {
+      "track": "HauntedGraveyard",
+      "title": "Beneath the Cathedral Floor",
+      "sourceFile": "HauntedGraveyard_Beneath_the_Cathedral_Floor.mp3",
+      "source": {
+        "bytes": 1497950,
+        "seconds": 62.093,
+        "sha256": "31f17659e77e44eae94a9797806b05bf37ffb84dfb72cd9f41957bbd5bd76b20",
+        "previousAssetId": 87214425116358
+      },
+      "assetId": 119318314956950,
+      "uploadOperationId": "4132c5b4-6023-4fe0-8ea1-4c08951ad9b8",
+      "assetType": "Audio",
+      "assetRevision": "1",
+      "assetState": "Active",
+      "moderationState": "Approved",
+      "studio": {
+        "track": "HauntedGraveyard",
+        "assetId": 119318314956950,
+        "isLoaded": true,
+        "seconds": 62.093061224489794,
+        "fetch": "Success"
+      }
+    },
+    {
+      "track": "Loading",
+      "title": "Before the Final Gate",
+      "sourceFile": "Loading_Before_the_Final_Gate.mp3",
+      "source": {
+        "bytes": 1613934,
+        "seconds": 66.925667,
+        "sha256": "79639b6f99cc8438b3ee6d0fe03c677253b30cc0fe9a317df9dbff82f280f7c5",
+        "previousSharedAssetId": 73105938035554
+      },
+      "assetId": 140441506293268,
+      "uploadOperationId": "bd906fec-38d3-4f58-96a7-e6e972f6a381",
+      "assetType": "Audio",
+      "assetRevision": "1",
+      "assetState": "Active",
+      "moderationState": "Approved",
+      "studio": {
+        "track": "Loading",
+        "assetId": 140441506293268,
+        "isLoaded": true,
+        "seconds": 66.92571428571429,
+        "fetch": "Success"
+      }
+    },
+    {
+      "track": "Boss",
+      "title": "The Iron Bell Tolls",
+      "sourceFile": "Boss_The_Iron_Bell_Tolls.mp3",
+      "source": {
+        "bytes": 4339237,
+        "seconds": 180.479958,
+        "sha256": "607fb8fb816162c88e8266c0a6b4ef4ee615813eac13864e788093cea544d8e2",
+        "previousAssetId": 120016858360297
+      },
+      "assetId": 121793004717937,
+      "uploadOperationId": "51759182-eee6-4cd0-921a-4605131c845f",
+      "assetType": "Audio",
+      "assetRevision": "1",
+      "assetState": "Active",
+      "moderationState": "Approved",
+      "studio": {
+        "track": "Boss",
+        "assetId": 121793004717937,
+        "isLoaded": true,
+        "seconds": 180.48,
+        "fetch": "Success"
+      }
+    }
+  ]
+}

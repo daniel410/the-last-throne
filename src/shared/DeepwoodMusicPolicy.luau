@@ -1,13 +1,17 @@
-local Policy={normalId=73105938035554,bossId=120016858360297,volume=.20,fade=1.5}
--- Four user-supplied tracks and the approved Haunted Graveyard theme.
+local Policy={normalId=73105938035554,loadingId=140441506293268,bossId=121793004717937,volume=.20,fade=1.5}
+-- User-supplied region themes.
 Policy.epicIds={
  Deepwood=108283995084441,
  FrozenVale=98998936359568,
  EmberCaldera=105867638667764,
- HauntedGraveyard=87214425116358,
+ HauntedGraveyard=119318314956950,
  Gloamwood=96937496968160,
 }
+function Policy.loadingPhase(phase)
+ return phase==nil or phase=='LoadingLobby' or phase=='LoadingTutorial' or phase=='ReturningLobby'
+end
 function Policy.normalFor(session)
+ if session.serverLoading then return Policy.loadingId end
  if session.loading or session.mode~='Tutorial' or session.route=='Training' or not session.alive then return Policy.normalId end
  local id=Policy.epicIds[session.region]
  return type(id)=='number' and id>0 and id or Policy.normalId

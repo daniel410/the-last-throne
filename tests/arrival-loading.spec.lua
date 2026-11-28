@@ -8,7 +8,7 @@ local function check(value, message) checks = checks + 1; assert(value, message)
 local vector = {}
 vector.__sub = function(a,b) return setmetatable({Magnitude=math.abs(a.x-b.x)},vector) end
 local function pos(x) return setmetatable({x=x},vector) end
-local function run(role, incoming, failStream, demandStream, slowGates)
+local function run(role, incoming, failStream, demandStream, slowGates, coldLobby)
  local frame, destroyedAt, removed, created, requests = 0, nil, false, 0, 0
  local deferred = {}
  local parent = {}
@@ -25,7 +25,7 @@ local function run(role, incoming, failStream, demandStream, slowGates)
  end
  function character:FindFirstChild() return root end
  function character:FindFirstChildOfClass() return human end
- local attrs = {K0SessionPhase='Lobby',TLTTravelLock=true}
+ local attrs = {K0SessionPhase=not coldLobby and 'Lobby' or nil,TLTTravelLock=true}
  local player = {Character=character,GameplayPaused=false}
  function player:GetAttribute(key) return attrs[key] end
  function player:SetAttribute(key,value) attrs[key]=value end
@@ -70,8 +70,9 @@ local function run(role, incoming, failStream, demandStream, slowGates)
  end
  local teleport = {GetArrivingTeleportGui=function() return incoming and gui or nil end}
  local sound={IsPlaying=false,IsA=function(_,kind)return kind=='Sound'end}
+ local musicName
  function sound:Play()self.IsPlaying=true end
- local services={SoundService={FindFirstChild=function()return sound end},Players={LocalPlayer=player},TeleportService=teleport,ReplicatedFirst=first,RunService=runService}
+ local services={SoundService={FindFirstChild=function(_,name)musicName=name;return sound end},Players={LocalPlayer=player},TeleportService=teleport,ReplicatedFirst=first,RunService=runService}
  local env=setmetatable({
   game={PlaceId=role=='Battle' and config.battlePlaceId or config.lobbyPlaceId,GetService=function(_,name) return services[name] end},workspace=world,
   script={Parent={WaitForChild=function(_,name) return name end}},
@@ -81,7 +82,10 @@ local function run(role, incoming, failStream, demandStream, slowGates)
   task={spawn=function(fn)deferred[#deferred+1]=fn end},
  },{__index=_G})
  assert(loadfile('src/loading/ArrivalLoading.client.luau','t',env))()
- check(sound.IsPlaying and sound.Looped and sound.SoundId=='rbxassetid://73105938035554' and sound.Volume==.2,'Riftstorm starts during arrival and ordinary lobby')
+ local loading=role=='Battle' or incoming or coldLobby
+ local expectedId=loading and 'rbxassetid://140441506293268' or 'rbxassetid://73105938035554'
+ check(sound.IsPlaying and sound.Looped and sound.SoundId==expectedId and sound.Volume==.2,'correct early looping soundtrack')
+ check(musicName==(loading and 'TLTLoadingMusic' or 'TLTBackgroundMusic'),'shared Sound name for controller handoff')
  if role=='Lobby' and not incoming then
   check(not removed and created==0,'ordinary lobby retains its normal startup')
  else
@@ -93,6 +97,7 @@ local function run(role, incoming, failStream, demandStream, slowGates)
  end
 end
 run('Lobby',false,false)
+run('Lobby',false,false,false,false,true)
 run('Lobby',true,false)
 run('Battle',true,false)
 run('Battle',false,false)

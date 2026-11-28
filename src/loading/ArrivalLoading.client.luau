@@ -4,22 +4,28 @@ local Players = game:GetService('Players')
 local Teleport = game:GetService('TeleportService')
 local First = game:GetService('ReplicatedFirst')
 local Run = game:GetService('RunService')
--- Start Riftstorm before StarterPlayerScripts; its controller adopts this same Sound.
-local musicPolicy=require(script.Parent:WaitForChild('DeepwoodMusicPolicy'))
-pcall(function()
- local service=game:GetService('SoundService')
- local sound=service:FindFirstChild('TLTBackgroundMusic')
- if not sound then sound=Instance.new('Sound');sound.Name='TLTBackgroundMusic';sound.Parent=service end
- if not sound:IsA('Sound') then return end
- sound.SoundId='rbxassetid://'..musicPolicy.normalId;sound.Looped=true;sound.Volume=musicPolicy.volume
- if not sound.IsPlaying then sound:Play() end
-end)
 local player = Players.LocalPlayer
 local role = require(script.Parent:WaitForChild('PlaceRole')).resolve(
  game.PlaceId, Run:IsStudio(), workspace:GetAttribute('TLTStudioRole'))
 local ok, arriving = pcall(function() return Teleport:GetArrivingTeleportGui() end)
 if not ok then arriving = nil end
-if role ~= 'Battle' and not arriving then return end
+local coverNeeded = role == 'Battle' or arriving ~= nil
+
+-- Start the appropriate soundtrack before StarterPlayerScripts adopts the Sound.
+local musicPolicy=require(script.Parent:WaitForChild('DeepwoodMusicPolicy'))
+local loading=coverNeeded or musicPolicy.loadingPhase(player and player:GetAttribute('K0SessionPhase'))
+pcall(function()
+ local service=game:GetService('SoundService')
+ local name=loading and 'TLTLoadingMusic' or 'TLTBackgroundMusic'
+ local sound=service:FindFirstChild(name)
+ if not sound then sound=Instance.new('Sound');sound.Name=name;sound.Parent=service end
+ if not sound:IsA('Sound') then return end
+ local id='rbxassetid://'..(loading and musicPolicy.loadingId or musicPolicy.normalId)
+ if sound.SoundId~=id then sound.SoundId=id end
+ sound.Looped=true;sound.Volume=musicPolicy.volume
+ if not sound.IsPlaying then sound:Play() end
+end)
+if not coverNeeded then return end
 
 local gui = arriving or require(script.Parent:WaitForChild('TravelLoadingScreen')).create(1)
 gui.Name = 'ArrivalLoadingScreen'

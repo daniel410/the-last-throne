@@ -16,7 +16,7 @@ local function node(kind,name)
 end
 local source=assert(io.open('src/client/K0BackgroundMusic.luau')):read('*a'):gsub('elapsed%+=dt','elapsed=elapsed+dt')
 for _,timing in ipairs({'existing','late-event','late-folder','training'})do
- local rs=node('ReplicatedStorage','RS');rs.Shared={DeepwoodMusicPolicy={bossKey=function(s)return s and s.boss end,normalFor=function()return 73105938035554 end}}
+ local rs=node('ReplicatedStorage','RS');rs.Shared={DeepwoodMusicPolicy={bossKey=function(s)return s and s.boss end,normalFor=function()return 73105938035554 end,loadingPhase=function()return false end}}
  local folder=node('Folder','Remotes');local event=node('RemoteEvent','DeepwoodState');event.OnClientEvent=signal()
  if timing~='late-folder' then rs:add(folder)end
  if timing=='existing'then folder:add(event)end

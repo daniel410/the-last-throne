@@ -5,7 +5,7 @@ local Content=dofile('src/shared/CampaignContent.luau')
 local checks=0
 local function check(v,m)checks=checks+1;assert(v,m)end
 local regions={'Deepwood','FrozenVale','EmberCaldera','HauntedGraveyard','Gloamwood'}
-local uploaded={108283995084441,98998936359568,105867638667764,87214425116358,96937496968160}
+local uploaded={108283995084441,98998936359568,105867638667764,119318314956950,96937496968160}
 for i,region in ipairs(regions)do
  check(Policy.epicIds[region]==uploaded[i],'exact issued upload ID '..region)
 end
@@ -52,7 +52,13 @@ local env=setmetatable({game={ReplicatedStorage=rs,GetService=function(_,name)re
 local source=assert(io.open('src/client/K0BackgroundMusic.luau')):read('*a'):gsub('elapsed%+=dt','elapsed=elapsed+dt')
 local Music=assert(load(source,'music','t',env))()
 local controller=Music.create()
-check(controller.normal==sounds.TLTBackgroundMusic and controller.normal.plays==1,'adopt arrival sound without restart')
+check(controller.normal==sounds.TLTBackgroundMusic and controller.normal.plays==1,'adopt early lobby sound without restart')
+check(controller.loading.SoundId=='rbxassetid://140441506293268' and controller.loading.Looped,'assigned looping loading SoundId')
+check(controller.boss.SoundId=='rbxassetid://121793004717937' and controller.boss.Looped,'assigned looping boss SoundId')
+check(controller.select('boss',Policy.loadingId)==controller.loading,'loading suppresses boss selection')
+controller.loading.IsLoaded=false
+check(controller.select('boss',Policy.loadingId)==controller.normal,'unready loading sound falls back to Riftstorm')
+controller.loading.IsLoaded=true
 for i,region in ipairs(regions)do
  local id=uploaded[i];local expected=sounds['TLTEpicMusic_'..region]
  check(controller.select(nil,id)==expected,'epic theme '..region)
@@ -78,7 +84,10 @@ delayed.Completed:fire('Completed')
 check(controller.boss.IsPlaying,'late completed tween cannot pause selected boss')
 controller.destroy();for _,s in ipairs(controller.tracks)do check(s.destroyed,'destroy releases every track')end
 -- Start the real polling/subscription path and move through all actual campaign zones.
-sounds={};tweens={};Music.start()
+sounds={};tweens={};cover={Enabled=true}
+local earlyLoading=sound('TLTLoadingMusic');earlyLoading.SoundId='rbxassetid://140441506293268'
+earlyLoading:Play();earlyLoading.TimePosition=12;sounds.TLTLoadingMusic=earlyLoading
+Music.start()
 local function selected()
  -- Complete current fades, as an engine would. Ignore canceled callbacks via current guard.
  for _,t in ipairs(tweens)do t.Completed:fire('Completed')end
@@ -86,6 +95,9 @@ local function selected()
  for name,s in pairs(sounds)do if s.IsPlaying then check(not found,'only selected track plays after fade');found=name end end
  return found
 end
+check(selected()=='TLTLoadingMusic' and sounds.TLTLoadingMusic==earlyLoading and earlyLoading.plays==1
+ and earlyLoading.TimePosition==12,'controller adopts the arrival soundtrack without restart')
+cover=nil
 for id,zone in pairs(Content.zones)do
  root.Position={X=zone.center[1],Y=zone.center[2],Z=zone.center[3]};beat:fire(.3)
  local region=Biome.at(root.Position.X,root.Position.Z)
@@ -94,13 +106,25 @@ end
 root.Position={X=0,Y=0,Z=0};beat:fire(.3)
 state:fire({heroId='knight',encounters={boss={boss=true,active=true,remaining=1,position={0,0,0}}}})
 check(selected()=='TLTBossMusic','real story subscription selects existing boss')
-cover={Enabled=true};beat:fire(.3);check(selected()=='TLTBackgroundMusic','arrival cover suppresses epic and boss')
+cover={Enabled=true};beat:fire(.3);check(selected()=='TLTLoadingMusic','arrival cover suppresses epic and boss')
 cover=nil;beat:fire(.3);check(selected()=='TLTBossMusic','reveal restores current boss')
-player.OnTeleport:fire('Started');check(selected()=='TLTBackgroundMusic','departure loading uses Riftstorm')
+player.OnTeleport:fire('Started');check(selected()=='TLTLoadingMusic','departure uses loading soundtrack')
 player.OnTeleport:fire('Failed');check(selected()=='TLTBossMusic','failed teleport restores encounter')
-for _,phase in ipairs({'Lobby','LoadingTutorial','ReturningLobby','Respawning'})do
- attrs.K0SessionPhase=phase;beat:fire(.3);check(selected()=='TLTBackgroundMusic','lobby/loading/death fallback '..phase)
+attrs.TLTTravelLock=true;beat:fire(.3);check(selected()=='TLTLoadingMusic','travel lock selects loading soundtrack')
+attrs.TLTTravelLock=false;beat:fire(.3);check(selected()=='TLTBossMusic','released travel lock restores encounter')
+attrs.K0SessionPhase=nil;beat:fire(.3);check(selected()=='TLTLoadingMusic','initial server load uses loading soundtrack')
+for _,phase in ipairs({'LoadingLobby','LoadingTutorial','ReturningLobby'})do
+ attrs.K0SessionPhase=phase;beat:fire(.3);check(selected()=='TLTLoadingMusic','server loading phase '..phase)
 end
+for _,phase in ipairs({'Lobby','Respawning'})do
+ attrs.K0SessionPhase=phase;beat:fire(.3);check(selected()=='TLTBackgroundMusic','lobby/death fallback '..phase)
+end
+attrs.K0SessionPhase='Tutorial';player.GameplayPaused=true;beat:fire(.3)
+check(selected()=='TLTBackgroundMusic','ordinary streaming pause uses existing fallback')
+player.GameplayPaused=false;beat:fire(.3);check(selected()=='TLTBossMusic','end of streaming pause restores boss')
+state:fire({heroId='knight',encounters={}})
+local region=Biome.at(root.Position.X,root.Position.Z)
+check(selected()==(region and 'TLTEpicMusic_'..region or 'TLTBackgroundMusic'),'encounter end restores ambient theme')
 attrs.K0SessionPhase='Tutorial';attrs.TLTRoute='Training';beat:fire(.3)
 check(selected()=='TLTBackgroundMusic','training keeps original fallback')
 attrs.TLTRoute='Adventure';human.Health=0;beat:fire(.3);check(selected()=='TLTBackgroundMusic','dead character cannot retain epic or boss')
