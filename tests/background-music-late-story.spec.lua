@@ -26,7 +26,7 @@ for _,timing in ipairs({'existing','late-event','late-folder','training'})do
   return ({Players={LocalPlayer=player},RunService={Heartbeat=heartbeat},ReplicatedStorage=rs})[name]or{}
  end},require=function(x)return x end,task={spawn=function(fn)fn()end}},{__index=_G})
  local music=assert(load(source,'K0BackgroundMusic','t',env))()
- music.create=function()return {tracks={},select=function(key)count=count+1;selections[count]=key or 'normal'end}end
+ music.create=function()return {tracks={},observeBossEncounters=function()end,select=function(key)count=count+1;selections[count]=key or 'normal'end}end
  music.start();music.start();heartbeat:fire(6)
  check(count==1 and selections[1]=='normal','normal music survives without story: '..timing)
  if timing~='training'then

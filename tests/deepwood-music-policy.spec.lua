@@ -2,8 +2,12 @@ local P=dofile('src/shared/DeepwoodMusicPolicy.luau')
 local checks=0;local function check(v,m)checks=checks+1;assert(v,m)end
 local snapshot={heroId='mage',encounters={['DW-07:king_shaman']={boss=true,active=true,remaining=9,position={0,0,0}}}}
 local function session()return {heroId='mage',alive=true,mode='Tutorial',route='Adventure',position={0,0,0}}end
-check(P.normalId==73105938035554 and P.loadingId==140441506293268 and P.bossId==121793004717937,'exact lobby, loading and boss asset IDs')
+check(P.normalId==73105938035554 and P.loadingId==140441506293268
+ and P.bossIds[1]==121793004717937 and P.bossIds[2]==102337245019777,'exact lobby, loading and boss asset IDs')
 check(P.bossKey(snapshot,session())=='DW-07:king_shaman','eligible boss encounter selects boss track')
+local attempt=snapshot.encounters['DW-07:king_shaman'];attempt.musicStartedAt=1
+local first=P.bossKey(snapshot,session());attempt.musicStartedAt=2
+check(first~=P.bossKey(snapshot,session()),'a new attempt at the same boss has a new playback key')
 local loading=session();loading.loading=true;loading.serverLoading=true
 check(P.normalFor(loading)==P.loadingId and not P.bossKey(snapshot,loading),'server loading supersedes an eligible boss')
 check(P.loadingPhase(nil) and P.loadingPhase('LoadingLobby') and P.loadingPhase('LoadingTutorial')

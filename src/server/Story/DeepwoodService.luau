@@ -85,6 +85,7 @@ function Service.encounterState(player,heroId)
    local ctx,root=context(player)
    result[e.chapter.id..':'..e.goal.id]={wave=e.wave,waves=e.waveCount,remaining=e.remaining,pillars=e.shield and e.pillars or 0,
     route=e.routePoints~=nil,waiting=e.waiting==true,routeTitle=e.routeTitle,
+    musicStartedAt=e.started,
     position={e.position.X,e.position.Y,e.position.Z},boss=e.goal.bossEncounter~=nil or (e.chapter.epic or 1)>=2 and e.boss~=nil,active=not e.completed and ctx~=nil and ctx.heroId==heroId and root~=nil and (root.Position-e.position).Magnitude<=110}
   end
  end

@@ -6,7 +6,7 @@ local Music={}
 local started=false
 function Music.create(options)
  options=options or {}
- local tracks,tweens,current,currentKey={},{},nil,nil
+ local tracks,tweens,current={},{},nil
  local function track(name,id)
   local s=SoundService:FindFirstChild(name)
   if s and not s:IsA('Sound') then return nil end
@@ -17,25 +17,49 @@ function Music.create(options)
  end
  local normal=track('TLTBackgroundMusic',Policy.normalId)
  local loading=track('TLTLoadingMusic',Policy.loadingId)
- local boss=track('TLTBossMusic',Policy.bossId)
+ local bossTracks={track('TLTBossMusic',Policy.bossIds[1]),track('TLTBossMusicAlternate',Policy.bossIds[2])}
+ local chosenBoss,lastBossKey,nextBoss={},{},1
  local epics={}
  for region,id in pairs(Policy.epicIds) do
   if id>0 and id~=Policy.normalId then epics[id]=epics[id] or track('TLTEpicMusic_'..region,id) end
  end
  local ready=options.isReady or function(sound) return sound.IsLoaded end
- local api={normal=normal,loading=loading,boss=boss,tracks=tracks}
+ local function bossTrack(key)
+  local choice=chosenBoss[key]
+  if not choice then
+   local other=3-nextBoss
+   if bossTracks[nextBoss] and ready(bossTracks[nextBoss]) then choice=nextBoss
+   elseif bossTracks[other] and ready(bossTracks[other]) then choice=other end
+   if not choice then return nil end
+   chosenBoss[key],nextBoss=choice,3-choice
+  end
+  local sound=bossTracks[choice]
+  return ready(sound) and sound or nil
+ end
+ local api={normal=normal,loading=loading,boss=bossTracks[1],bossAlternate=bossTracks[2],tracks=tracks}
+ function api.observeBossEncounters(encounters)
+  -- Keep an assignment while its attempt is still present in the server snapshot.
+  local present={}
+  for key,encounter in pairs(encounters or {}) do present[Policy.bossPlaybackKey(key,encounter)]=true end
+  for key in pairs(chosenBoss) do if not present[key] then chosenBoss[key]=nil end end
+  for sound,key in pairs(lastBossKey) do if not present[key] then lastBossKey[sound]=nil end end
+ end
  function api.select(key,ambientId)
   local serverLoading=ambientId==Policy.loadingId
   local ambient=serverLoading and loading or epics[ambientId]
-  local target=not serverLoading and key and boss and ready(boss) and boss or ambient and ready(ambient) and ambient or normal
-  local restart=target==boss and currentKey~=key
+  local boss=not serverLoading and key and bossTrack(key) or nil
+  local target=boss or ambient and ready(ambient) and ambient or normal
+  local restart=boss and lastBossKey[boss]~=key
   if target==current and not restart then return current end
-  current,currentKey=target,key
+  current=target
+  if boss then lastBossKey[boss]=key end
   for _,sound in ipairs(tracks) do
    if tweens[sound] then tweens[sound]:Cancel() end
    if sound==target then
     if restart then sound.TimePosition=0 end
-    if not sound.IsPlaying then sound:Play() end
+    if not sound.IsPlaying then
+     if boss and not restart then sound:Resume() else sound:Play() end
+    end
    end
    local tween=TweenService:Create(sound,TweenInfo.new(Policy.fade),{Volume=sound==target and Policy.volume or 0});tweens[sound]=tween
    tween.Completed:Once(function(state) if state==Enum.PlaybackState.Completed and current~=sound then sound:Pause() end end)
@@ -83,7 +107,11 @@ function Music.start()
  local function bindEvent(event)
   if boundEvent or event.Name~='DeepwoodState' or not event:IsA('RemoteEvent') then return end
   boundEvent=event
-  event.OnClientEvent:Connect(function(value) snapshot=value;received=os.clock();refresh() end)
+  event.OnClientEvent:Connect(function(value)
+   snapshot=value;received=os.clock()
+   controller.observeBossEncounters(value and value.encounters)
+   refresh()
+  end)
   if eventConnection then eventConnection:Disconnect();eventConnection=nil end
  end
  local function bindFolder(folder)

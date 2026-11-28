@@ -34,11 +34,13 @@ local ok,err=xpcall(function()
  end
  local ready=false
  controller=require(client.K0BackgroundMusic).create({isReady=function()return ready end})
- check(controller.normal.SoundId=='rbxassetid://73105938035554' and controller.boss.SoundId=='rbxassetid://121793004717937','native Sounds use exact lobby and boss upload IDs')
- check(controller.normal.Looped and controller.boss.Looped,'lobby and boss tracks loop')
+ check(controller.normal.SoundId=='rbxassetid://73105938035554' and controller.boss.SoundId=='rbxassetid://121793004717937'
+  and controller.bossAlternate.SoundId=='rbxassetid://102337245019777','native Sounds use exact lobby and boss upload IDs')
+ check(controller.normal.Looped and controller.boss.Looped and controller.bossAlternate.Looped,'lobby and boss tracks loop')
  check(controller.select('DW-07:king_shaman')==controller.normal,'unready boss asset selects normal soundtrack')
  ready=true;check(controller.select('DW-07:king_shaman')==controller.boss,'ready boss asset selects boss soundtrack')
  controller.select(nil);check(controller.select('DW-07:king_shaman')==controller.boss,'rapid transitions cancel/create native tweens without changing selection')
+ check(controller.select('second-encounter')==controller.bossAlternate,'new encounter selects alternate boss track')
  check(controller.select(nil)==controller.normal,'encounter end selects normal soundtrack')
  report.fadeEnvelope='Native Tween construction/selection verified; temporal gain and listening require Client playback'
  local done=false
