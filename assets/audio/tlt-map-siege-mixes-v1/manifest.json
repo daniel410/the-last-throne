@@ -1,0 +1,152 @@
+{
+  "task": "TLT-061/062/063/064/084-MUSIC-20261128",
+  "format": "44.1 kHz stereo 16-bit PCM WAV",
+  "boss_source": {
+    "title": "Throne Under Siege",
+    "asset_id": 120016858360297,
+    "max_reconstruction_error_pcm_steps": 0
+  },
+  "td_source_sha256": {
+    "throne-under-siege.wav": "1f23cc64d2585c3f79bdcd3f6a699ac46fcd9077601fc0e28d85babb7c2bffd4",
+    "generate-boss-bgm.py": "6ae3fddb20c1abb51c1a3d11e8da561a62ae387f7a996d6f7c9b23366f9a02f8",
+    "map-themes-v2/scores.json": "2cf430e545893ea54becc00b730fcf21153d28c62bfb12dd593b48dc5ee8ffa4",
+    "map-chapters-v1/generate-map-bgm.py": "9525e756dfeecf479fc1f30d28dbbbf4e8b8c7f75c793cb38c104158026ef268"
+  },
+  "tracks": [
+    {
+      "map": "Deepwood",
+      "title": "Paths Beneath the Leaves (Siege Mix)",
+      "source_map_asset_id": 75927987438822,
+      "source_map_file": "throne-forest-v2.wav",
+      "source_map_sha256": "e8185065acd1b2bbe724e969aa433b6eb6980970eca818ee2d973da2acf75059",
+      "file": "deepwood-siege-mix.wav",
+      "sha256": "a8e1298bf9d5b511b6fd9bd94f98b7c179818ca9120679f6f42ce89f65c54127",
+      "seconds": 65.45453514739229,
+      "bpm": 132,
+      "meter": "6/8",
+      "frames": 2886545,
+      "peak_dbfs": -6.17,
+      "true_peak_dbtp": -6.17,
+      "rms_dbfs": -19.44,
+      "source_rms_dbfs": -15.92,
+      "low_band_change_db": 9.31,
+      "loop_step_dbfs": -38.47,
+      "nearby_sample_step_p995_dbfs": -34.02,
+      "clipped_samples": 0,
+      "layer_rms_dbfs": {
+        "original_map_pcm": -23.48,
+        "map_melody_double": -28.87,
+        "tension_score": -24.44,
+        "original_boss_percussion": -29.9
+      }
+    },
+    {
+      "map": "Frozen Vale",
+      "title": "Where the Snow Remembers (Siege Mix)",
+      "source_map_asset_id": 125591915467925,
+      "source_map_file": "throne-snow-v2.wav",
+      "source_map_sha256": "4d954f1e6976ebbaca96acbb2b239a1860a606fafc154bfccff408442f4f69ba",
+      "file": "frozen-vale-siege-mix.wav",
+      "sha256": "2d886378ba3495600e70ec0930f077d53ed93b4a1cd755039264dc080fbcd528",
+      "seconds": 73.84614512471656,
+      "bpm": 104,
+      "meter": "4/4",
+      "frames": 3256615,
+      "peak_dbfs": -6.54,
+      "true_peak_dbtp": -6.53,
+      "rms_dbfs": -19.13,
+      "source_rms_dbfs": -15.92,
+      "low_band_change_db": 4.64,
+      "loop_step_dbfs": -58.49,
+      "nearby_sample_step_p995_dbfs": -39.02,
+      "clipped_samples": 0,
+      "layer_rms_dbfs": {
+        "original_map_pcm": -23.1,
+        "map_melody_double": -28.18,
+        "tension_score": -24.58,
+        "original_boss_percussion": -30.46
+      }
+    },
+    {
+      "map": "Ember Caldera",
+      "title": "Heart of the Caldera (Siege Mix)",
+      "source_map_asset_id": 133002206384547,
+      "source_map_file": "throne-volcano-v2.wav",
+      "source_map_sha256": "4ad2943669c34e580707586c81adb81f696f039a3f85e70917eda6ee720e044b",
+      "file": "ember-caldera-siege-mix.wav",
+      "sha256": "3dcd31f4024ccd7f188d105db078f452b8cdd549000f7e0ee9a26d0ad351e0bd",
+      "seconds": 64.86487528344671,
+      "bpm": 148,
+      "meter": "4/4",
+      "frames": 2860541,
+      "peak_dbfs": -5.57,
+      "true_peak_dbtp": -5.56,
+      "rms_dbfs": -18.64,
+      "source_rms_dbfs": -15.92,
+      "low_band_change_db": 2.98,
+      "loop_step_dbfs": -62.7,
+      "nearby_sample_step_p995_dbfs": -37.27,
+      "clipped_samples": 0,
+      "layer_rms_dbfs": {
+        "original_map_pcm": -24.58,
+        "map_melody_double": -27.96,
+        "tension_score": -23.48,
+        "original_boss_percussion": -26.56
+      }
+    },
+    {
+      "map": "Haunted Graveyard",
+      "title": "The Lantern Keeper's Waltz (Siege Mix)",
+      "source_map_asset_id": 87214425116358,
+      "source_map_file": "throne-cemetery-v2.wav",
+      "source_map_sha256": "d62b2787948980d9e5cd17ac1606093d10c527f071bd682f4e51aa6004ad28a6",
+      "file": "haunted-graveyard-siege-mix.wav",
+      "sha256": "7837f95ec0685cd272e761a04a411aed0a8c069c889b9c28444bf569cb1c8c94",
+      "seconds": 64.0,
+      "bpm": 90,
+      "meter": "3/4",
+      "frames": 2822400,
+      "peak_dbfs": -7.16,
+      "true_peak_dbtp": -7.16,
+      "rms_dbfs": -19.09,
+      "source_rms_dbfs": -15.92,
+      "low_band_change_db": 8.69,
+      "loop_step_dbfs": -61.37,
+      "nearby_sample_step_p995_dbfs": -39.14,
+      "clipped_samples": 0,
+      "layer_rms_dbfs": {
+        "original_map_pcm": -24.01,
+        "map_melody_double": -27.54,
+        "tension_score": -23.88,
+        "original_boss_percussion": -30.46
+      }
+    },
+    {
+      "map": "Gloamwood",
+      "title": "Between Seven Silver Threads (Siege Mix)",
+      "source_map_asset_id": 135245618012178,
+      "source_map_file": "throne-gloamwood-v2.wav",
+      "source_map_sha256": "e64f099c7ae708ca10c9524203e31cd652d797aace59eed38d9c2a0b6c63347e",
+      "file": "gloamwood-siege-mix.wav",
+      "sha256": "90e2c645a1e3fca57c00f37561f08488a697fd693be4999d3106e5fbe4456ae8",
+      "seconds": 66.66666666666667,
+      "bpm": 126,
+      "meter": "7/8",
+      "frames": 2940000,
+      "peak_dbfs": -5.36,
+      "true_peak_dbtp": -5.35,
+      "rms_dbfs": -19.18,
+      "source_rms_dbfs": -16.14,
+      "low_band_change_db": 11.62,
+      "loop_step_dbfs": -59.43,
+      "nearby_sample_step_p995_dbfs": -40.54,
+      "clipped_samples": 0,
+      "layer_rms_dbfs": {
+        "original_map_pcm": -23.74,
+        "map_melody_double": -28.18,
+        "tension_score": -23.74,
+        "original_boss_percussion": -29.12
+      }
+    }
+  ]
+}
