@@ -1,6 +1,7 @@
 -- Authored visual water on the existing server-owned ground.
 local Kit = require(script.Parent.EpicEnvironmentKit)
 local Motion = require(script.Parent.ScenicFlowMarkers)
+local CreekCurrent = require(script.Parent.CreekCurrent)
 local Water = {}
 local V = Vector3.new
 local C = Color3.fromRGB
@@ -53,14 +54,6 @@ local function runnel(parent, points, widths)
 			joint.Transparency = .42
 			joint.CastShadow = false
 		end
-		for lane = -1, 1, 2 do
-			local height = lane == -1 and .11 or .14
-			local offset = cross * (width * .21 * lane) + V(0, height, 0)
-			local phase = (i * .31 + lane * .15) % 1
-			current(parent, 'RunnelCurrent', from:Lerp(to, .13) + offset, from:Lerp(to, .87) + offset,
-				V(lane == -1 and .51 or .31, .055, math.min(3.9, (to - from).Magnitude * .35)),
-				lane == -1 and shallowWater:Lerp(foam, .62) or shallowWater, .12, 4.8 + lane * .6, phase)
-		end
 	end
 end
 
@@ -71,7 +64,9 @@ function Water.creek(parent, center, width, depth, palette)
 	for _, at in ipairs({{-.43, -.35}, {-.29, -.29}, {-.13, -.16}, {0, 0}, {.18, .07}, {.29, .24}, {.40, .35}}) do
 		table.insert(points, center + V(at[1] * width, .096, at[2] * depth))
 	end
-	runnel(group, points, {6.6, 7.5, 7.8, 8.4, 7.2, 5.9})
+	local widths = {6.6, 7.5, 7.8, 8.4, 7.2, 5.9}
+	runnel(group, points, widths)
+	CreekCurrent.build(group, center, points, widths)
 	for i = -1, 1 do
 		Kit.part(group, 'CreekCrossingStone', V(7, .25, 5),
 			CFrame.new(center + V(i * 6, .12, i * 3)) * CFrame.Angles(0, i * .1, 0),
@@ -81,11 +76,6 @@ function Water.creek(parent, center, width, depth, palette)
 		local gravel = Kit.ellipsoid(group, 'CreekGravelPatch', V(1.8 + i * .19, .10, .51 + i * .09),
 			CFrame.new(center + bed) * CFrame.Angles(0, i * -.15, 0), wetSilt:Lerp(palette.trim, .47), M.Pebble)
 		gravel.CastShadow = false
-	end
-	for i, side in ipairs({-1, 1}) do
-		local edge = center + V(3.2, .23, side * 1.65)
-		current(group, 'CrossingStoneWake', edge, edge + V(3.0, 0, .7 + side * .8),
-			V(.38, .055, 1.45), foam, .28, 3.5, .29 * i)
 	end
 	group.Parent = parent
 end
