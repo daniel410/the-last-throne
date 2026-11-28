@@ -29,9 +29,9 @@ flowchart LR
 
 `TeleportService`는 다른 게임으로의 이동을 지원하지만, `TeleportAsync` 단체 이동은 같은 Experience 안에서만 가능하다. 따라서 초기 TD↔RPG 동선은 개인 이동으로 한정한다. 한 게임 안의 파티/원정은 기존 1~4인 규칙을 유지하며, Experience 간 파티 보존·예약 서버 동행은 후속 별도 결정이다. TeleportData는 클라이언트가 볼 수 있는 보조 정보일 뿐 재화·아이템·권리의 근거가 될 수 없다. 이동은 게시된 각 테스트 Experience의 Roblox 클라이언트에서만 수용한다. [Teleport 공식 문서](https://create.roblox.com/docs/projects/teleport)
 
-### Dawnspire → League of Throne
+### Dawnspire → League of Throne / Throne Defense
 
-2026-11-23 사용자 지시에 따라 Dawnspire 왼쪽 원정 포탈 자리를 **LEAGUE OF THRONE** 포탈로 교체한다. 간판은 **5V5 MOBA · SOLO TRAVEL**로 표시한다. F·패드 X·터치 입력을 서버에서 검증하고 RPG 진행 저장을 확인한 뒤 플레이어 한 명만 League of Throne의 시작 Place로 보낸다. 출발을 완료하지 못한 플레이어는 계정 잠금을 복구한 뒤 재시도할 수 있다. 원정은 로비 **Play**에서 선택한다. [시작 Place](https://create.roblox.com/dashboard/creations/experiences/10778387851/places/100539309098013/configure) · [구현 및 검증](evidence/league-of-throne-portal-20261123/README.md)
+Dawnspire 왼쪽은 **LEAGUE OF THRONE**, 오른쪽은 **THRONE DEFENSE** 포탈이다. 각 포탈 위 배너는 공식 Experience 아이콘과 영문 목적지·장르, **Travel alone / Regroup on arrival.** 안내를 나란히 표시한다. F·패드 X·터치 입력을 서버에서 검증하고 RPG 진행 저장을 확인한 뒤 플레이어 한 명만 해당 시작 Place로 보낸다. 출발을 완료하지 못한 플레이어는 계정 잠금을 복구한 뒤 재시도할 수 있다. 원정은 로비 **Play**에서 선택한다. [League of Throne 포탈 검증](evidence/league-of-throne-portal-20261123/README.md) · [두 포탈 배너 검증](evidence/dawnspire-portal-banners-20261128/README.md)
 
 ## 3. 데이터·상품 경계
 
