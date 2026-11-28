@@ -1,0 +1,452 @@
+{
+  "repository": "https://github.com/sgossner/VSCO-2-CE",
+  "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "license": "CC0-1.0",
+  "instruments": {
+    "cello_short": [
+      {
+        "path": "Strings/Cello Section/spic/spic_D2_v2_RR1.wav",
+        "midi": 50,
+        "git_blob": "feaa6ecee38e4b5dd478aaf88c2cb1264cc45c4c"
+      },
+      {
+        "path": "Strings/Cello Section/spic/spic_D2_v2_RR2.wav",
+        "midi": 50,
+        "git_blob": "7566f8e267570edcdcf2e1b8069b4e30baaef610"
+      },
+      {
+        "path": "Strings/Cello Section/spic/spic_A2_v2_RR1.wav",
+        "midi": 57,
+        "git_blob": "6023bf05728d62289c152b3deb52f0e194dbf146"
+      },
+      {
+        "path": "Strings/Cello Section/spic/spic_E3_v2_RR1.wav",
+        "midi": 64,
+        "git_blob": "fd37800c131511727ba9f633b14e3d6ddd9bd472"
+      },
+      {
+        "path": "Strings/Cello Section/spic/spic_B3_v2_RR2.wav",
+        "midi": 71,
+        "git_blob": "aee9180f6955adcbb3a616772a53ef898824cb81"
+      }
+    ],
+    "cello_bow": [
+      {
+        "path": "Strings/Cello Section/susvib/susvib_D2_v3_1.wav",
+        "midi": 50,
+        "git_blob": "fdb46242bb68876ad275b9b8ed10c4b8508b9292"
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_A2_v3_1.wav",
+        "midi": 57,
+        "git_blob": "ad696c6ad3cbacb37b6d9cf4f26da4a54521e7ce"
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_E3_v3_1.wav",
+        "midi": 64,
+        "git_blob": "7711cb67795d692b0d732eb8fd234c41d5980f42"
+      },
+      {
+        "path": "Strings/Cello Section/susvib/susvib_B3_v3_1.wav",
+        "midi": 71,
+        "git_blob": "3b1685e657db57bd71c979da8c2d9d35d2d0d197"
+      }
+    ],
+    "low_tremolo": [
+      {
+        "path": "Strings/Cello Section/trem/trem_D2_v2_1.wav",
+        "midi": 50,
+        "git_blob": "6ecbe9a4436e2e523dd33a17417370c3d4aee1c4"
+      },
+      {
+        "path": "Strings/Cello Section/trem/trem_A2_v2_1.wav",
+        "midi": 57,
+        "git_blob": "b3cd3fa75e3e3c811dd961e7d76886a4713c7f62"
+      },
+      {
+        "path": "Strings/Cello Section/trem/trem_E3_v2_1.wav",
+        "midi": 64,
+        "git_blob": "074c54e05e9f6a5a4912636a5cb5596c39ee1871"
+      },
+      {
+        "path": "Strings/Cello Section/trem/trem_B3_v2_1.wav",
+        "midi": 71,
+        "git_blob": "1a20c03fbf3a28d806683ba439e6917235a062bd"
+      }
+    ],
+    "high_tremolo": [
+      {
+        "path": "Strings/Violin Section/Trem/VlnEns_Trem_C4_v2.wav",
+        "midi": 72,
+        "git_blob": "1e3ff9d3bfbada89c199fed5ec2ce59f00161d9c"
+      },
+      {
+        "path": "Strings/Violin Section/Trem/VlnEns_Trem_G4_v2.wav",
+        "midi": 79,
+        "git_blob": "773928f8f54d93b099250e1c70901928b8681f83"
+      },
+      {
+        "path": "Strings/Violin Section/Trem/VlnEns_Trem_D5_v2.wav",
+        "midi": 86,
+        "git_blob": "2cc6241c28707d5b7628347f0d49bd5d2311acec"
+      }
+    ],
+    "viola_pizz": [
+      {
+        "path": "Strings/Viola Section/pizz/ViolaEns_pizz_B2_v2_rr1.wav",
+        "midi": 59,
+        "git_blob": "f173ceb40736998973ab4337bbdd465eca7f56c7"
+      },
+      {
+        "path": "Strings/Viola Section/pizz/ViolaEns_pizz_B2_v2_rr2.wav",
+        "midi": 59,
+        "git_blob": "250c435360d6a963254fd57b01dbce0ba760ab2d"
+      },
+      {
+        "path": "Strings/Viola Section/pizz/ViolaEns_pizz_A3_v2_rr1.wav",
+        "midi": 69,
+        "git_blob": "9de4d07c67de4dca6f27cf2327ebb6c08c1b94f3"
+      },
+      {
+        "path": "Strings/Viola Section/pizz/ViolaEns_pizz_C4_v2_rr1.wav",
+        "midi": 72,
+        "git_blob": "925a67d46b76698778086c3654f89c75c4bea758"
+      },
+      {
+        "path": "Strings/Viola Section/pizz/ViolaEns_pizz_G4_v2_rr1.wav",
+        "midi": 79,
+        "git_blob": "f965b64b0a3df20c90778abe2bc20be6f5eabb5a"
+      }
+    ],
+    "bassoon": [
+      {
+        "path": "Woodwinds/Bassoon/sus/PSBassoon_G2_v2_1.wav",
+        "midi": 55,
+        "git_blob": "95a39a3c70c033e7167792f0e9d7f592a252044f"
+      },
+      {
+        "path": "Woodwinds/Bassoon/sus/PSBassoon_C3_v2_1.wav",
+        "midi": 60,
+        "git_blob": "7778b0fa352d6466272f2e0a7b053ca38ac1e35f"
+      },
+      {
+        "path": "Woodwinds/Bassoon/sus/PSBassoon_A3_v2_1.wav",
+        "midi": 69,
+        "git_blob": "b0056a9582d14d97ca93d3c0b3b67637ad444bfe"
+      },
+      {
+        "path": "Woodwinds/Bassoon/sus/PSBassoon_C4_v2_1.wav",
+        "midi": 72,
+        "git_blob": "0c1d22dd2f18c5dabfcb6a5d6ac694f3f0c8dd71"
+      },
+      {
+        "path": "Woodwinds/Bassoon/sus/PSBassoon_D#4_v2_1.wav",
+        "midi": 75,
+        "git_blob": "1302bf15411e3bc017686c9094c6bfa1563ed176"
+      }
+    ],
+    "horn": [
+      {
+        "path": "Brass/F Horn/sus/MOHorn_sus_A2_v3_1.wav",
+        "midi": 57,
+        "git_blob": "d4088d29905d60944c524d443f66c55035301e47"
+      },
+      {
+        "path": "Brass/F Horn/sus/MOHorn_sus_C3_v4_1.wav",
+        "midi": 60,
+        "git_blob": "98bc7d3d4709c8d7a240a1f39c615bef3af7e5b0"
+      },
+      {
+        "path": "Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav",
+        "midi": 74,
+        "git_blob": "0d13acd769ecdfc234c416fe859a4eda9aac2f22"
+      },
+      {
+        "path": "Brass/F Horn/sus/MOHorn_sus_F4_v1_1.wav",
+        "midi": 77,
+        "git_blob": "3061198e82995900230e9ddde1138a076d8dca9f"
+      }
+    ],
+    "trombone": [
+      {
+        "path": "Brass/Tenor Trombone/stac/tenortbn_stac_F2_v4_rr1.wav",
+        "midi": 53,
+        "git_blob": "1ccb564b7564df62ac16af6947e1216489730941"
+      },
+      {
+        "path": "Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v4_r2.wav",
+        "midi": 58,
+        "git_blob": "df7df76b2dc43e31e2848b5942b91ffcc4da6548"
+      },
+      {
+        "path": "Brass/Tenor Trombone/stac/tenortbn_stac_D3_v4_rr1.wav",
+        "midi": 62,
+        "git_blob": "3806b91e69df67b6c065fe80fd629df65b5391d4"
+      },
+      {
+        "path": "Brass/Tenor Trombone/stac/tenortbn_stac_F3_v4_rr1.wav",
+        "midi": 65,
+        "git_blob": "eca22d71889ee09f22e91af77b4a1dd8d6305758"
+      }
+    ],
+    "tuba": [
+      {
+        "path": "Brass/Tuba/sus/Tuba3_sus_F1_v3_rr1_Mid.wav",
+        "midi": 41,
+        "git_blob": "73a0b9f07af11d3e2404a652e0d66c3a7c8aebab"
+      },
+      {
+        "path": "Brass/Tuba/sus/Tuba3_sus_A#1_v3_rr1_Mid.wav",
+        "midi": 46,
+        "git_blob": "4ad920dc5600f8d5cafa85cc2ac20d000e8603c5"
+      },
+      {
+        "path": "Brass/Tuba/sus/Tuba3_sus_F2_v3_rr1_Mid.wav",
+        "midi": 53,
+        "git_blob": "81cf9852f41b351a49ab2831f7cbb73fd283de3b"
+      }
+    ],
+    "bass": [
+      {
+        "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_E1_v3_rr1.wav",
+        "midi": 40,
+        "git_blob": "bfb7197f57602935e10486ad753a4bc20220bb2e"
+      },
+      {
+        "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_A1_v3_rr1.wav",
+        "midi": 45,
+        "git_blob": "1931bca16de18f5a7f4f3d36334b8d49bbfd935f"
+      },
+      {
+        "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_C#2_v3_rr1.wav",
+        "midi": 49,
+        "git_blob": "2e6da6b6e76e5eb396bf7203f847413f344202cf"
+      },
+      {
+        "path": "Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_G#2_v3_rr1.wav",
+        "midi": 56,
+        "git_blob": "95169c0f1fb4287e2b9bafb006912ba524dddac1"
+      }
+    ],
+    "organ": [
+      {
+        "path": "Keys/Organ/Quiet/NT5_Man3Quiet_122_rr1.wav",
+        "midi": 36,
+        "git_blob": "674ed832a1540ba7c881fa6e8a584c4a324bdcc4"
+      },
+      {
+        "path": "Keys/Organ/Quiet/NT5_Man3Quiet_134_rr1.wav",
+        "midi": 48,
+        "git_blob": "2dc720c4f80f912ede3f3ac138b1f40e0215c450"
+      },
+      {
+        "path": "Keys/Organ/Quiet/NT5_Man3Quiet_146_rr1.wav",
+        "midi": 60,
+        "git_blob": "862175f3f2ad7da84ba00509bbc63b1e72227d1a"
+      },
+      {
+        "path": "Keys/Organ/Quiet/NT5_Man3Quiet_158_rr1.wav",
+        "midi": 72,
+        "git_blob": "aaf898acca4946752d6ef5ddde411638fa28784d"
+      }
+    ],
+    "war_drum": [
+      {
+        "path": "VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_f_1.wav",
+        "midi": null,
+        "git_blob": "7022ad161451093e1c7d6e38cf2064be035c4fd2"
+      },
+      {
+        "path": "VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_ff_2.wav",
+        "midi": null,
+        "git_blob": "40a718cf6085d8547d9fdd63ca516bd71f94560f"
+      }
+    ],
+    "wood": [
+      {
+        "path": "VSCO 1 Percussion/varWood/log_drum/slitdrum2_ff_2.wav",
+        "midi": null,
+        "git_blob": "d64963d77a29b6f7fee0f56d2b941d8285823307"
+      },
+      {
+        "path": "VSCO 1 Percussion/varWood/log_drum/slitdrum2_ff_4.wav",
+        "midi": null,
+        "git_blob": "a58b35eb06cfad96a7d25d15514eb7ae0ec90380"
+      }
+    ],
+    "timpani": [
+      {
+        "path": "Percussion/Timpani/Timpani2_Hit_v4_rr1_Sum.wav",
+        "midi": null,
+        "git_blob": "9ea50b2bf3a7c6d438e939e348a698d93f30f1f3"
+      },
+      {
+        "path": "Percussion/Timpani/Timpani2_Hit_v4_rr2_Sum.wav",
+        "midi": null,
+        "git_blob": "31908758783ecec5d24643310fbca5057764ae77"
+      }
+    ],
+    "gong": [
+      {
+        "path": "VSCO 1 Percussion/varMetal/Gong/gong_hit_mf_2.wav",
+        "midi": null,
+        "git_blob": "a42f6d0b3ee33f45a8ce6bc2d04646e2f29257c8"
+      }
+    ],
+    "anvil": [
+      {
+        "path": "VSCO 1 Percussion/varMetal/various/brake_fff.wav",
+        "midi": null,
+        "git_blob": "f22d0e67b3523bb531775c850dae92a9a827f633"
+      },
+      {
+        "path": "VSCO 1 Percussion/varMetal/various/brake_mf_1.wav",
+        "midi": null,
+        "git_blob": "f16c7dfeb049f9a7b3c86a51761d81dc68f85b3b"
+      }
+    ],
+    "bell": [
+      {
+        "path": "Miscellania Raw/Misc 2/NepaleseBells/fx_long_1_main.wav",
+        "midi": null,
+        "git_blob": "5a5aaf5c900c5ea19e00ebe4f429775d3c982661"
+      }
+    ],
+    "bass_drum": [
+      {
+        "path": "VSCO 1 Percussion/drums/bass/bdrum_ff_1.wav",
+        "midi": null,
+        "git_blob": "e6de1eec18fea0f4c766ee266d0bb8db1c91b144"
+      },
+      {
+        "path": "VSCO 1 Percussion/drums/bass/bdrum_fff_2.wav",
+        "midi": null,
+        "git_blob": "64766485cdf31ea0b0df3fad9d4dfe4d27aff593"
+      }
+    ],
+    "violin_short": [
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr2.wav",
+        "midi": 66,
+        "git_blob": "2e51e90cf6031974c73c1045a7c97f1e6587140b"
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr1.wav",
+        "midi": 72,
+        "git_blob": "ae3b8629fbbdb12ca1c6627ecdc5c0228ecb9ed0"
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr2.wav",
+        "midi": 79,
+        "git_blob": "56f44b7808cbb5570dbdc90487f1dc1a5b398326"
+      },
+      {
+        "path": "Strings/Violin Section/Spic/VlnEns_Spic_D5_v2_rr1.wav",
+        "midi": 86,
+        "git_blob": "8eb20bdd3d40ecfc18e2e9c3e59a299710e86d60"
+      }
+    ],
+    "violin": [
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v2.wav",
+        "midi": 66,
+        "git_blob": "33a19df9d89a5dbb174b9f72e6ae79a07327b2b6"
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav",
+        "midi": 72,
+        "git_blob": "1c8e05059b270f870342a03e19b93882d6dd1e1b"
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav",
+        "midi": 79,
+        "git_blob": "c36674326c6d0b6ae8bf5d20b52b6ddd005719bb"
+      },
+      {
+        "path": "Strings/Violin Section/susVib/VlnEns_susVib_D5_v2.wav",
+        "midi": 86,
+        "git_blob": "804a72a49c07eed754e377b354f8e54a4805476d"
+      }
+    ],
+    "viola": [
+      {
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v2_1.wav",
+        "midi": 55,
+        "git_blob": "e8b4cc651229723bc4dcb781d715d6b995b5589d"
+      },
+      {
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_A3_v2_1.wav",
+        "midi": 69,
+        "git_blob": "b479361fe3bed076db011092b8d48bca54daf83f"
+      },
+      {
+        "path": "Strings/Viola Section/susvib/ViolaEns_susvib_E4_v2_1.wav",
+        "midi": 76,
+        "git_blob": "c0e669461ba50854dd80e68767604a6f57471cc2"
+      }
+    ],
+    "trumpet": [
+      {
+        "path": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v2_rr2.wav",
+        "midi": 70,
+        "git_blob": "eed06e0833c95cf381ec231b1d737e2eba82d14f"
+      },
+      {
+        "path": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr1.wav",
+        "midi": 74,
+        "git_blob": "f1fe8074459f0c37f6212f296f299ff4416da09c"
+      },
+      {
+        "path": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v3_rr2.wav",
+        "midi": 77,
+        "git_blob": "e8363c0ab182b9eae55c3d79f855f67ca585b08f"
+      },
+      {
+        "path": "Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v3_rr1.wav",
+        "midi": 81,
+        "git_blob": "756e786aeabfe7b27f1b66c212ce824d5608de4e"
+      }
+    ],
+    "oboe": [
+      {
+        "path": "Woodwinds/Oboe/Sus/Oboe_Sus_D3_v3_Main.wav",
+        "midi": 62,
+        "git_blob": "807d1b60150381bcbbfa7adba01f6c9d1d9e56f2"
+      },
+      {
+        "path": "Woodwinds/Oboe/Sus/Oboe_Sus_F3_v3_Main.wav",
+        "midi": 65,
+        "git_blob": "2024bd3888a256f86d7b9c1fdf7f06fc0877135e"
+      },
+      {
+        "path": "Woodwinds/Oboe/Sus/Oboe_Sus_A#3_v3_Main.wav",
+        "midi": 70,
+        "git_blob": "a647e2253125834b891e8eedb594a3902c8a1def"
+      },
+      {
+        "path": "Woodwinds/Oboe/Sus/Oboe_Sus_D4_v3_Main.wav",
+        "midi": 74,
+        "git_blob": "c2d464efea3547555666a781f4873c7f80dd1393"
+      }
+    ],
+    "snare": [
+      {
+        "path": "VSCO 1 Percussion/drums/snare/drum3_marching/snare3_f_1.wav",
+        "midi": null,
+        "git_blob": "186c6ea2555b04b944bdb61a8382e49721822172"
+      },
+      {
+        "path": "VSCO 1 Percussion/drums/snare/drum3_marching/snare3_f_2.wav",
+        "midi": null,
+        "git_blob": "fccd3a63b7f4b984457004f9a643353eda97c6c8"
+      }
+    ],
+    "cymbals": [
+      {
+        "path": "VSCO 1 Percussion/varMetal/Cymbals/clash/crash_hit_ff_loose.wav",
+        "midi": null,
+        "git_blob": "9c0d334e7fce7288a3f2082266fee037cb360957"
+      }
+    ]
+  }
+}

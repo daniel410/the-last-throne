@@ -1,0 +1,403 @@
+{
+  "task": "TLT-061/062/063/064/084-ORCHESTRA-20261128",
+  "format": "44.1 kHz stereo 16-bit PCM WAV",
+  "score_sha256": "3d1b85724cc1404e76e8464f912450ef81467561c36b8b99ac65be7557bf7f71",
+  "instrument_manifest_sha256": "77cbf70e049162229daf17a4b33c721e0c3dcc4ebdc7b896accf53848e832917",
+  "instrument_recordings": {
+    "repository": "https://github.com/sgossner/VSCO-2-CE",
+    "commit": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+    "license": "CC0-1.0"
+  },
+  "tracks": [
+    {
+      "map": "Deepwood",
+      "title": "The Hunt Wakes",
+      "file": "deepwood-orchestra.wav",
+      "sha256": "f7e0afeafc83d5b28c03e4648cab190faca77818ca7ebc573f05ec3eaeb0d600",
+      "bpm_quarter_note": 168,
+      "meter": "12/8",
+      "bars": 28,
+      "sections": [
+        {
+          "bar": 1,
+          "name": "Scent"
+        },
+        {
+          "bar": 5,
+          "name": "Pursuit"
+        },
+        {
+          "bar": 13,
+          "name": "Canopy closes"
+        },
+        {
+          "bar": 17,
+          "name": "Break the line"
+        },
+        {
+          "bar": 25,
+          "name": "Turn"
+        }
+      ],
+      "score_events": 974,
+      "peak_ensemble_parts": [
+        "bass",
+        "bassoon",
+        "cello_bow",
+        "cello_short",
+        "cymbals",
+        "horn",
+        "oboe",
+        "trombone",
+        "trumpet",
+        "tuba",
+        "viola",
+        "violin",
+        "violin_short",
+        "war_drum",
+        "wood"
+      ],
+      "instrument_parts": [
+        "bass",
+        "bass_drum",
+        "bassoon",
+        "cello_bow",
+        "cello_short",
+        "cymbals",
+        "high_tremolo",
+        "horn",
+        "oboe",
+        "snare",
+        "trombone",
+        "trumpet",
+        "tuba",
+        "viola",
+        "violin",
+        "violin_short",
+        "war_drum",
+        "wood"
+      ],
+      "frames": 2646000,
+      "seconds": 60.0,
+      "true_peak_dbtp": -2.14,
+      "rms_dbfs": -17.55,
+      "loop_step_dbfs": -50.4,
+      "clipped_samples": 0
+    },
+    {
+      "map": "Gloamwood",
+      "title": "A Net of Knives",
+      "file": "gloamwood-orchestra.wav",
+      "sha256": "58c40fb724f8bf7dd8b71ba5bc06edf3ec381ebf07ebd6fc9fb4aa54b7b5aa1f",
+      "bpm_quarter_note": 148,
+      "meter": "7/8",
+      "bars": 44,
+      "sections": [
+        {
+          "bar": 1,
+          "name": "Stalk"
+        },
+        {
+          "bar": 9,
+          "name": "The trap"
+        },
+        {
+          "bar": 21,
+          "name": "Stillness"
+        },
+        {
+          "bar": 29,
+          "name": "Unravel"
+        },
+        {
+          "bar": 41,
+          "name": "Recoil"
+        }
+      ],
+      "score_events": 1216,
+      "peak_ensemble_parts": [
+        "anvil",
+        "bass",
+        "bass_drum",
+        "bassoon",
+        "cello_bow",
+        "cello_short",
+        "gong",
+        "high_tremolo",
+        "horn",
+        "oboe",
+        "snare",
+        "trombone",
+        "trumpet",
+        "tuba",
+        "viola",
+        "viola_pizz",
+        "violin_short"
+      ],
+      "instrument_parts": [
+        "anvil",
+        "bass",
+        "bass_drum",
+        "bassoon",
+        "cello_bow",
+        "cello_short",
+        "cymbals",
+        "gong",
+        "high_tremolo",
+        "horn",
+        "oboe",
+        "snare",
+        "trombone",
+        "trumpet",
+        "tuba",
+        "viola",
+        "viola_pizz",
+        "violin_short",
+        "war_drum",
+        "wood"
+      ],
+      "frames": 2753270,
+      "seconds": 62.432426303854875,
+      "true_peak_dbtp": -1.85,
+      "rms_dbfs": -17.74,
+      "loop_step_dbfs": -44.07,
+      "clipped_samples": 0
+    },
+    {
+      "map": "Frozen Vale",
+      "title": "Whiteout Warning",
+      "file": "frozen-vale-orchestra.wav",
+      "sha256": "798d300297abfb7ad3d0fb5bea0996b9bb4a9f491e64028d93df82c4dc736012",
+      "bpm_quarter_note": 126,
+      "meter": "4/4",
+      "bars": 36,
+      "sections": [
+        {
+          "bar": 1,
+          "name": "Warning"
+        },
+        {
+          "bar": 9,
+          "name": "Whiteout"
+        },
+        {
+          "bar": 17,
+          "name": "The ice waits"
+        },
+        {
+          "bar": 25,
+          "name": "Collapse"
+        },
+        {
+          "bar": 33,
+          "name": "Last signal"
+        }
+      ],
+      "score_events": 939,
+      "peak_ensemble_parts": [
+        "bass",
+        "bassoon",
+        "cello_bow",
+        "cello_short",
+        "cymbals",
+        "gong",
+        "high_tremolo",
+        "horn",
+        "low_tremolo",
+        "oboe",
+        "timpani",
+        "trombone",
+        "trumpet",
+        "tuba",
+        "viola",
+        "violin",
+        "violin_short"
+      ],
+      "instrument_parts": [
+        "bass",
+        "bass_drum",
+        "bassoon",
+        "cello_bow",
+        "cello_short",
+        "cymbals",
+        "gong",
+        "high_tremolo",
+        "horn",
+        "low_tremolo",
+        "oboe",
+        "snare",
+        "timpani",
+        "trombone",
+        "trumpet",
+        "tuba",
+        "viola",
+        "violin",
+        "violin_short",
+        "war_drum"
+      ],
+      "frames": 3024000,
+      "seconds": 68.57142857142857,
+      "true_peak_dbtp": -2.56,
+      "rms_dbfs": -17.44,
+      "loop_step_dbfs": -78.27,
+      "clipped_samples": 0
+    },
+    {
+      "map": "Ember Caldera",
+      "title": "Furnace Gate",
+      "file": "ember-caldera-orchestra.wav",
+      "sha256": "3bb58f0f9c991d43ecc3c69e87b7cb6242413062c08b809e4c647bab2862a0ed",
+      "bpm_quarter_note": 156,
+      "meter": "4/4",
+      "bars": 40,
+      "sections": [
+        {
+          "bar": 1,
+          "name": "Ignition"
+        },
+        {
+          "bar": 9,
+          "name": "Hammer line"
+        },
+        {
+          "bar": 17,
+          "name": "Forge drive"
+        },
+        {
+          "bar": 25,
+          "name": "Pressure lock"
+        },
+        {
+          "bar": 33,
+          "name": "Gatefall"
+        }
+      ],
+      "score_events": 1690,
+      "peak_ensemble_parts": [
+        "bass",
+        "bassoon",
+        "cello_bow",
+        "cello_short",
+        "cymbals",
+        "horn",
+        "oboe",
+        "snare",
+        "trombone",
+        "trumpet",
+        "tuba",
+        "viola",
+        "violin",
+        "violin_short",
+        "war_drum"
+      ],
+      "instrument_parts": [
+        "anvil",
+        "bass",
+        "bass_drum",
+        "bassoon",
+        "cello_bow",
+        "cello_short",
+        "cymbals",
+        "gong",
+        "high_tremolo",
+        "horn",
+        "oboe",
+        "snare",
+        "timpani",
+        "trombone",
+        "trumpet",
+        "tuba",
+        "viola",
+        "violin",
+        "violin_short",
+        "war_drum"
+      ],
+      "frames": 2713846,
+      "seconds": 61.53845804988662,
+      "true_peak_dbtp": -2.15,
+      "rms_dbfs": -17.41,
+      "loop_step_dbfs": -32.05,
+      "clipped_samples": 0
+    },
+    {
+      "map": "Haunted Graveyard",
+      "title": "The Bell Calls Below",
+      "file": "haunted-graveyard-orchestra.wav",
+      "sha256": "3423f8892d02883ec92e38a180f019277e514b603698d94a289ac6a027410c67",
+      "bpm_quarter_note": 126,
+      "meter": "3/4",
+      "bars": 44,
+      "sections": [
+        {
+          "bar": 1,
+          "name": "Bell tower"
+        },
+        {
+          "bar": 9,
+          "name": "Procession"
+        },
+        {
+          "bar": 21,
+          "name": "Crypt"
+        },
+        {
+          "bar": 29,
+          "name": "The dead advance"
+        },
+        {
+          "bar": 41,
+          "name": "Buried light"
+        }
+      ],
+      "score_events": 1231,
+      "peak_ensemble_parts": [
+        "bass",
+        "bassoon",
+        "bell",
+        "cello_bow",
+        "cello_short",
+        "cymbals",
+        "high_tremolo",
+        "horn",
+        "oboe",
+        "organ",
+        "trombone",
+        "trumpet",
+        "tuba",
+        "viola",
+        "violin",
+        "violin_short",
+        "war_drum"
+      ],
+      "instrument_parts": [
+        "bass",
+        "bass_drum",
+        "bassoon",
+        "bell",
+        "cello_bow",
+        "cello_short",
+        "cymbals",
+        "high_tremolo",
+        "horn",
+        "oboe",
+        "organ",
+        "snare",
+        "timpani",
+        "trombone",
+        "trumpet",
+        "tuba",
+        "viola",
+        "viola_pizz",
+        "violin",
+        "violin_short",
+        "war_drum"
+      ],
+      "frames": 2772000,
+      "seconds": 62.857142857142854,
+      "true_peak_dbtp": -2.45,
+      "rms_dbfs": -17.06,
+      "loop_step_dbfs": -48.23,
+      "clipped_samples": 0
+    }
+  ]
+}
