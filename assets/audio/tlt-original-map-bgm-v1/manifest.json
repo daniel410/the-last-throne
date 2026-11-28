@@ -1,0 +1,238 @@
+{
+  "task": "TLT-061/062/063/064/084-ORIGINAL-MUSIC-20261128",
+  "format": "44.1 kHz stereo 16-bit PCM WAV",
+  "boss_asset_id": 120016858360297,
+  "td_source_sha256": {
+    "throne-under-siege.wav": "1f23cc64d2585c3f79bdcd3f6a699ac46fcd9077601fc0e28d85babb7c2bffd4",
+    "generate-boss-bgm.py": "6ae3fddb20c1abb51c1a3d11e8da561a62ae387f7a996d6f7c9b23366f9a02f8"
+  },
+  "boss_master_reconstruction_error_pcm_steps": 0,
+  "tracks": [
+    {
+      "map": "Deepwood",
+      "title": "Hounds Below the Roots",
+      "file": "deepwood-original-bgm.wav",
+      "sha256": "c2d74efb38d82d1769b2d6a0898bfcb61096cd552d1551f263dbbdef7fa61775",
+      "map_source_asset_id": 75927987438822,
+      "map_source_sha256": "e8185065acd1b2bbe724e969aa433b6eb6980970eca818ee2d973da2acf75059",
+      "map_texture_slice_seconds": [
+        1.32,
+        0.36
+      ],
+      "tempo": 144,
+      "meter": "6/8",
+      "form": [
+        {
+          "section": "hunt",
+          "first_bar": 1
+        },
+        {
+          "section": "call",
+          "first_bar": 9
+        },
+        {
+          "section": "crossing",
+          "first_bar": 17
+        },
+        {
+          "section": "break",
+          "first_bar": 25
+        },
+        {
+          "section": "chase",
+          "first_bar": 33
+        },
+        {
+          "section": "return",
+          "first_bar": 41
+        }
+      ],
+      "new_lead_notes": 156,
+      "new_percussion_hits": 196,
+      "boss_percussion_hits": 78,
+      "map_texture_grains": 30,
+      "frames": 2646000,
+      "seconds": 60.0,
+      "true_peak_dbtp": -3.63,
+      "rms_dbfs": -17.7,
+      "loop_step_dbfs": -53.41,
+      "clipped_samples": 0
+    },
+    {
+      "map": "FrozenVale",
+      "title": "The Ice Gives Way",
+      "file": "frozen-vale-original-bgm.wav",
+      "sha256": "274e492e351351c1fa8b3c5283a1145b3a7f7b7c2135dcdd217e9f8328940e28",
+      "map_source_asset_id": 125591915467925,
+      "map_source_sha256": "4d954f1e6976ebbaca96acbb2b239a1860a606fafc154bfccff408442f4f69ba",
+      "map_texture_slice_seconds": [
+        9.1,
+        0.47
+      ],
+      "tempo": 116,
+      "meter": "4/4",
+      "form": [
+        {
+          "section": "fracture",
+          "first_bar": 1
+        },
+        {
+          "section": "warning",
+          "first_bar": 9
+        },
+        {
+          "section": "break",
+          "first_bar": 17
+        },
+        {
+          "section": "collapse",
+          "first_bar": 25
+        }
+      ],
+      "new_lead_notes": 96,
+      "new_percussion_hits": 124,
+      "boss_percussion_hits": 50,
+      "map_texture_grains": 20,
+      "frames": 2919724,
+      "seconds": 66.20689342403628,
+      "true_peak_dbtp": -3.5,
+      "rms_dbfs": -17.18,
+      "loop_step_dbfs": -54.75,
+      "clipped_samples": 0
+    },
+    {
+      "map": "EmberCaldera",
+      "title": "Below the Red Fault",
+      "file": "ember-caldera-original-bgm.wav",
+      "sha256": "83f66d2edfc374db31ddff931ce3620745014d0d68e368dfc411b1a82b5b795d",
+      "map_source_asset_id": 133002206384547,
+      "map_source_sha256": "4ad2943669c34e580707586c81adb81f696f039a3f85e70917eda6ee720e044b",
+      "map_texture_slice_seconds": [
+        4.25,
+        0.3
+      ],
+      "tempo": 152,
+      "meter": "4/4",
+      "form": [
+        {
+          "section": "forge",
+          "first_bar": 1
+        },
+        {
+          "section": "pressure",
+          "first_bar": 9
+        },
+        {
+          "section": "surge",
+          "first_bar": 17
+        },
+        {
+          "section": "break",
+          "first_bar": 25
+        },
+        {
+          "section": "eruption",
+          "first_bar": 33
+        }
+      ],
+      "new_lead_notes": 158,
+      "new_percussion_hits": 232,
+      "boss_percussion_hits": 74,
+      "map_texture_grains": 25,
+      "frames": 2785263,
+      "seconds": 63.15789115646258,
+      "true_peak_dbtp": -3.31,
+      "rms_dbfs": -16.98,
+      "loop_step_dbfs": -50.31,
+      "clipped_samples": 0
+    },
+    {
+      "map": "HauntedGraveyard",
+      "title": "March of the Unburied",
+      "file": "haunted-graveyard-original-bgm.wav",
+      "sha256": "89f08fcb8332f64e13ad3ace424fe96fac7a65dcd0665701a71d60a2e4ad6986",
+      "map_source_asset_id": 87214425116358,
+      "map_source_sha256": "d62b2787948980d9e5cd17ac1606093d10c527f071bd682f4e51aa6004ad28a6",
+      "map_texture_slice_seconds": [
+        6.9,
+        0.52
+      ],
+      "tempo": 120,
+      "meter": "3/4",
+      "form": [
+        {
+          "section": "procession",
+          "first_bar": 1
+        },
+        {
+          "section": "toll",
+          "first_bar": 9
+        },
+        {
+          "section": "pursuit",
+          "first_bar": 17
+        },
+        {
+          "section": "break",
+          "first_bar": 25
+        },
+        {
+          "section": "rising",
+          "first_bar": 33
+        }
+      ],
+      "new_lead_notes": 120,
+      "new_percussion_hits": 160,
+      "boss_percussion_hits": 72,
+      "map_texture_grains": 25,
+      "frames": 2646000,
+      "seconds": 60.0,
+      "true_peak_dbtp": -3.18,
+      "rms_dbfs": -17.51,
+      "loop_step_dbfs": -44.87,
+      "clipped_samples": 0
+    },
+    {
+      "map": "Gloamwood",
+      "title": "The Web Draws Tight",
+      "file": "gloamwood-original-bgm.wav",
+      "sha256": "aed9b9118dc497453575b3b7cab34d54965fea53aba62da12a929e79095d5ac8",
+      "map_source_asset_id": 135245618012178,
+      "map_source_sha256": "e64f099c7ae708ca10c9524203e31cd652d797aace59eed38d9c2a0b6c63347e",
+      "map_texture_slice_seconds": [
+        5.75,
+        0.28
+      ],
+      "tempo": 146,
+      "meter": "5/4",
+      "form": [
+        {
+          "section": "prowl",
+          "first_bar": 1
+        },
+        {
+          "section": "trap",
+          "first_bar": 9
+        },
+        {
+          "section": "break",
+          "first_bar": 17
+        },
+        {
+          "section": "chase",
+          "first_bar": 25
+        }
+      ],
+      "new_lead_notes": 136,
+      "new_percussion_hits": 124,
+      "boss_percussion_hits": 50,
+      "map_texture_grains": 20,
+      "frames": 2899726,
+      "seconds": 65.75342403628117,
+      "true_peak_dbtp": -2.3,
+      "rms_dbfs": -17.77,
+      "loop_step_dbfs": -55.19,
+      "clipped_samples": 0
+    }
+  ]
+}
