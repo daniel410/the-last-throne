@@ -68,6 +68,7 @@
 
 - 2026-11-15 사용자 지시: TD 신규 맵별5곡을 TLT의 대응 에픽에 재사용한다. 기존 일반곡 Riftstorm은 로비/로딩, 기존 보스곡 Throne Under Siege는 보스전에 유지한다. [매핑·원본·연결 상태](evidence/epic-music-20261115/README.md).
 - 2026-11-28 사용자 지시: 에픽 배경음악은 맵별 신곡 5곡을 처음부터 쓴다. 현악·목관·금관·타악의 대규모 합주로 공성전의 긴장감을 만들고 각 곡에 독립적인 선율·화성·리듬·구성을 둔다. 새 악보를 개별 악기 녹음으로 연주한다. [악보·음원·검증](evidence/orchestral-map-bgm-20261128/README.md).
+- 2026-11-28 후속 사용자 지시: 첨부한 MP3 4곡을 Deepwood·Gloamwood·Frozen Vale·Ember Caldera의 기본 배경음악으로 먼저 적용한다. Haunted Graveyard의 기본곡은 The Lantern Keeper's Waltz다. [음원 매핑·권한·검증](evidence/user-map-bgm-20261128/README.md).
 
 - **2026-11-01 UI 지시:** UI 구현과 미리보기에는 항상 승인된 TD 공통 룩앤필(원본 프레임·버튼·아이콘·영웅 초상)을 적용한다. 로비·배틀 기본 메뉴와 아이콘의 기존 이미지·배치·기능은 사용자 변경 지시를 반영해 유지한다. 상세 메뉴 화면은 데스크톱/모바일 가로에 맞게 구분한다. 로비 왼쪽 아이콘은 TD의 현재 크기 규칙을 기본값으로 사용하고, [2026-11-26에 지정한 두 열 배치](production/lobby-economy-and-expeditions.md#솔로와-파티)를 따른다. 단순 와이어프레임을 최종 미리보기처럼 제시하지 않는다.
 - UI는 [승인 v2](../assets/concepts/2026-10-27-shared-ui-v2/approved-baseline.json)의9개 파일을 비교 기준으로 쓴다. 생성 이미지의 글자/수치를 런타임 데이터나 최종 영어 문구로 추출하지 않는다.

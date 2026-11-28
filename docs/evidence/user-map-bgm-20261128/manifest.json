@@ -1,0 +1,146 @@
+{
+  "task": "TLT-061/062/063/084-USER-BGM-20261128",
+  "universeId": 10773575153,
+  "assetOwnerUserId": 9156786071,
+  "sourceFormat": "MP3, 44.1 kHz stereo",
+  "studio": {
+    "placeId": 70829337938054,
+    "mode": "Edit",
+    "probe": "Temporary Sound under SoundService",
+    "control": {
+      "assetId": 87214425116358,
+      "region": "HauntedGraveyard",
+      "advanced": false,
+      "isLoaded": true,
+      "seconds": 64,
+      "fetch": "Success"
+    }
+  },
+  "usePermission": {
+    "successAssetIds": [
+      108283995084441,
+      98998936359568,
+      105867638667764,
+      96937496968160
+    ],
+    "errors": []
+  },
+  "tracks": [
+    {
+      "region": "Deepwood",
+      "title": "Teeth in the Undergrowth",
+      "sourceFile": "Deepwood_Teeth_In_The_Undergrowth.mp3",
+      "sourceSha256": "ad8e21d617f90b042978bfe6992c7c0ff3d59dfa1b8ecf9888d8ab7c3bad0900",
+      "sourceBytes": 1555628,
+      "sourceSeconds": 64.49625,
+      "previousAssetId": 75927987438822,
+      "assetId": 108283995084441,
+      "uploadOperationId": "9d27441b-1ac0-4615-a528-feefa4e915a7",
+      "assetRevision": "1",
+      "assetType": "Audio",
+      "assetState": "Active",
+      "moderationState": "Approved",
+      "studio": {
+        "assetId": 108283995084441,
+        "region": "Deepwood",
+        "advanced": false,
+        "isLoaded": true,
+        "seconds": 64.49632653061225,
+        "fetch": "Success"
+      }
+    },
+    {
+      "region": "FrozenVale",
+      "title": "Beneath the Whiteout",
+      "sourceFile": "FrozenVale_Beneath_the_Whiteout.mp3",
+      "sourceSha256": "1e3ee203fefc112fd4d51b691845e448216fb69d1b3e3e081a71faf2b4df0986",
+      "sourceBytes": 1759384,
+      "sourceSeconds": 72.986083,
+      "previousAssetId": 125591915467925,
+      "assetId": 98998936359568,
+      "uploadOperationId": "2292ac71-3063-4210-a1de-528dc6fdeea4",
+      "assetRevision": "1",
+      "assetType": "Audio",
+      "assetState": "Active",
+      "moderationState": "Approved",
+      "studio": {
+        "assetId": 98998936359568,
+        "region": "FrozenVale",
+        "advanced": false,
+        "isLoaded": true,
+        "seconds": 72.98612244897959,
+        "fetch": "Success"
+      }
+    },
+    {
+      "region": "EmberCaldera",
+      "title": "Storming the Bastion",
+      "sourceFile": "EmberCaldera_Storming_the_Bastion.mp3",
+      "sourceSha256": "a0d1ce24e8c28ce164dfcd4e5910e999435023be38ed64d34dacee5fb031ea64",
+      "sourceBytes": 1637130,
+      "sourceSeconds": 67.892167,
+      "previousAssetId": 133002206384547,
+      "assetId": 105867638667764,
+      "uploadOperationId": "5b332308-35b6-4a8b-afc1-7b139ad49cc9",
+      "assetRevision": "1",
+      "assetType": "Audio",
+      "assetState": "Active",
+      "moderationState": "Approved",
+      "studio": {
+        "assetId": 105867638667764,
+        "region": "EmberCaldera",
+        "advanced": false,
+        "isLoaded": true,
+        "seconds": 67.89224489795919,
+        "fetch": "Success"
+      }
+    },
+    {
+      "region": "Gloamwood",
+      "title": "The Weaver Tightening Grip",
+      "sourceFile": "Gloamwood_The_Weaver_Tightening_Grip.mp3",
+      "sourceSha256": "a7dbfcd3d9313829bc2659380909d6e9b11af748ec501bbbf77cc8e592be7d07",
+      "sourceBytes": 1622711,
+      "sourceSeconds": 67.291375,
+      "previousAssetId": 135245618012178,
+      "assetId": 96937496968160,
+      "uploadOperationId": "330f5c0b-0c2b-4445-8c06-e5141eeacd0c",
+      "assetRevision": "1",
+      "assetType": "Audio",
+      "assetState": "Active",
+      "moderationState": "Approved",
+      "studio": {
+        "assetId": 96937496968160,
+        "region": "Gloamwood",
+        "advanced": false,
+        "isLoaded": true,
+        "seconds": 67.29142857142857,
+        "fetch": "Success"
+      }
+    }
+  ],
+  "additionalUsePermissions": [
+    {
+      "experience": "Throne Defense",
+      "universeId": 10770905829,
+      "successAssetIds": [
+        108283995084441,
+        98998936359568,
+        105867638667764,
+        96937496968160
+      ],
+      "errors": []
+    },
+    {
+      "experience": "League of Throne",
+      "universeId": 10778387851,
+      "successAssetIds": [
+        108283995084441,
+        98998936359568,
+        105867638667764,
+        96937496968160
+      ],
+      "errors": []
+    }
+  ]
+}

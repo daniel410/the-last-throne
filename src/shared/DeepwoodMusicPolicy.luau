@@ -1,7 +1,12 @@
--- Verified TD originals; RPG playback permissions are checked separately.
 local Policy={normalId=73105938035554,bossId=120016858360297,volume=.20,fade=1.5}
--- Approved TD map-themes-v2 originals; TLT Experience use grant recorded 2026-11-15.
-Policy.epicIds={Deepwood=75927987438822,FrozenVale=125591915467925,EmberCaldera=133002206384547,HauntedGraveyard=87214425116358,Gloamwood=135245618012178}
+-- Four user-supplied tracks and the approved Haunted Graveyard theme.
+Policy.epicIds={
+ Deepwood=108283995084441,
+ FrozenVale=98998936359568,
+ EmberCaldera=105867638667764,
+ HauntedGraveyard=87214425116358,
+ Gloamwood=96937496968160,
+}
 function Policy.normalFor(session)
  if session.loading or session.mode~='Tutorial' or session.route=='Training' or not session.alive then return Policy.normalId end
  local id=Policy.epicIds[session.region]

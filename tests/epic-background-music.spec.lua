@@ -5,9 +5,9 @@ local Content=dofile('src/shared/CampaignContent.luau')
 local checks=0
 local function check(v,m)checks=checks+1;assert(v,m)end
 local regions={'Deepwood','FrozenVale','EmberCaldera','HauntedGraveyard','Gloamwood'}
-local uploaded={75927987438822,125591915467925,133002206384547,87214425116358,135245618012178}
+local uploaded={108283995084441,98998936359568,105867638667764,87214425116358,96937496968160}
 for i,region in ipairs(regions)do
- check(Policy.epicIds[region]==uploaded[i],'exact issued TD upload ID '..region)
+ check(Policy.epicIds[region]==uploaded[i],'exact issued upload ID '..region)
 end
 local function signal()
  local callbacks={}
@@ -56,6 +56,7 @@ check(controller.normal==sounds.TLTBackgroundMusic and controller.normal.plays==
 for i,region in ipairs(regions)do
  local id=uploaded[i];local expected=sounds['TLTEpicMusic_'..region]
  check(controller.select(nil,id)==expected,'epic theme '..region)
+ check(expected.SoundId=='rbxassetid://'..id and expected.Looped,'assigned looping SoundId '..region)
  expected.TimePosition=23;local plays=expected.plays
  check(controller.select(nil,id)==expected and expected.TimePosition==23 and expected.plays==plays,'repeat observation preserves theme position')
  check(controller.select('boss-a',id)==controller.boss,'boss takes priority')
