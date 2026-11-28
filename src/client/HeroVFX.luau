@@ -155,6 +155,13 @@ local function debris(r,center,count,kind,scale)
   table.insert(r.chips,{part=p,center=center,offset=offset,size=p.Size,spin=angle});chips+=1
  end
 end
+local function flashLight(r,attachment,range,brightness)
+ if r.light or lightCount>=(Input.TouchEnabled and 1 or 3)then return end
+ local light=Instance.new("PointLight")
+ light.Name="ReflectedFlash";light.Shadows=false;light.Color=r.color;light.Range=range
+ light.Brightness=brightness;light.Parent=attachment
+ r.light,r.lightPeak=light,brightness;lightCount+=1
+end
 -- Engine-bundled textures avoid a new asset upload/permission dependency.
 local function flourish(r,position,scale,key,strong)
  if r.compact then return end
@@ -170,12 +177,7 @@ local function flourish(r,position,scale,key,strong)
  -- Bounce the flash off nearby armour and terrain. Only luminous materials
  -- receive a light, and simultaneous party casts share the same small cap.
  local emissive=key=="fire" or key=="bomb" or key=="lightning" or key=="holy" or key=="arcane"
- if emissive and not r.light and lightCount<(Input.TouchEnabled and 1 or 3)then
-  local light=Instance.new("PointLight")
-  light.Name="ReflectedFlash";light.Shadows=false;light.Color=r.color;light.Range=math.min(13,4+scale*1.6)
-  r.lightPeak=strong and 2.4 or 1.25
-  light.Brightness=r.lightPeak;light.Parent=a;r.light=light;lightCount+=1
- end
+ if emissive then flashLight(r,a,math.min(13,4+scale*1.6),strong and 2.4 or 1.25)end
  local function burst(name,texture,count,size,speed,smoke)
   local available=(Input.TouchEnabled and 96 or 192)-particleCount
   count=math.min(count,available);if count<=0 then return end
@@ -197,6 +199,72 @@ local function flourish(r,position,scale,key,strong)
  burst("ElementalSparks","rbxasset://textures/particles/sparkles_main.dds",strong and 16 or 8,scale*.13,scale*2.2,false)
  if key=="fire"or key=="bomb"or key=="earth"then
   burst("ElementalPlume",key=="earth"and"rbxasset://textures/particles/smoke_main.dds"or"rbxasset://textures/particles/fire_main.dds",strong and 7 or 4,scale*.65,scale*.8,true)
+ end
+end
+local function bombBurst(r,floor,radius,path,flat,right)
+ local at=floor+Vector3.yAxis*Bomb.radius
+ local size=math.clamp(radius*1.05,4.5,6.4)
+ local flash=Surfaces.volume(r,"BombContactFlash",at,Vector3.one*.6,WHITE,.18,"ball")
+ if flash then r.faces[#r.faces].fadeDuration=.09 end
+
+ local origin=Instance.new("Attachment")
+ origin.Name="BombBlastOrigin";origin.Parent=r.carrier;origin.WorldPosition=at
+ if not r.compact then flashLight(r,origin,math.min(13,radius*2),3.5)end
+ local function emit(name,texture,count,properties)
+  count=math.min(count,(Input.TouchEnabled and 96 or 192)-particleCount)
+  if count<=0 then return end
+  local e=Instance.new("ParticleEmitter")
+  e.Name=name;e.Texture="rbxasset://textures/particles/"..texture
+  e.Enabled=false;e.Rate=0;e.EmissionDirection=Enum.NormalId.Top
+  for property,value in pairs(properties)do e[property]=value end
+  e.Rotation=NumberRange.new(0,360);e.RotSpeed=NumberRange.new(-110,110)
+  e:SetAttribute("ReviewBurstCount",count);e.Parent=origin;e:Emit(count)
+  r.particles+=count;particleCount+=count
+ end
+ -- The fire front expands quickly, with sparks leading and smoke rising behind it.
+ emit("BombFireball","explosion01_core_main.dds",r.compact and 4 or 7,{
+  Speed=NumberRange.new(8,16),Lifetime=NumberRange.new(.24,.39),SpreadAngle=Vector2.new(72,72),
+  Drag=7,Acceleration=Vector3.yAxis*5,LightEmission=.65,LightInfluence=0,
+  Color=ColorSequence.new(Color3.fromRGB(255,239,185),Color3.fromRGB(232,96,40)),
+  Size=NumberSequence.new({NumberSequenceKeypoint.new(0,size*.42),NumberSequenceKeypoint.new(.24,size),NumberSequenceKeypoint.new(1,size*.68)}),
+  Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,.04),NumberSequenceKeypoint.new(.36,.12),NumberSequenceKeypoint.new(1,1)}),
+ })
+ emit("BombEmbers","sparkles_main.dds",r.compact and 4 or 10,{
+  Speed=NumberRange.new(15,25),Lifetime=NumberRange.new(.21,.38),SpreadAngle=Vector2.new(85,85),
+  Drag=3,Acceleration=-Vector3.yAxis*18,LightEmission=.9,LightInfluence=0,
+  Color=ColorSequence.new(Color3.fromRGB(255,221,103),Color3.fromRGB(223,64,20)),
+  Size=NumberSequence.new(.42,0),
+  Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,.1),NumberSequenceKeypoint.new(.48,.16),NumberSequenceKeypoint.new(1,1)}),
+ })
+ emit("BombGroundSmoke","explosion01_smoke_main.dds",r.compact and 2 or 5,{
+  Speed=NumberRange.new(3,6),Lifetime=NumberRange.new(.45,.62),SpreadAngle=Vector2.new(47,47),
+  Drag=4,Acceleration=Vector3.yAxis*4,LightInfluence=.4,
+  Color=ColorSequence.new(Color3.fromRGB(123,102,88),Color3.fromRGB(70,66,63)),
+  Size=NumberSequence.new({NumberSequenceKeypoint.new(0,size*.4),NumberSequenceKeypoint.new(.68,size*.82),NumberSequenceKeypoint.new(1,size)}),
+  Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(.22,.48),NumberSequenceKeypoint.new(1,1)}),
+ })
+
+ local start=#r.lines
+ curve(r,"BombPressureWave",function(t,u)
+  local angle=t*2*math.pi
+  local front=1-(1-math.min(1,u*r.life/.23))^3
+  local distance=radius*(.18+.76*front)
+  return floor+Vector3.new(math.cos(angle)*distance,.12,math.sin(angle)*distance)
+ end,r.compact and 5 or 8,.27,Color3.fromRGB(255,170,71),true)
+ for i=start+1,#r.lines do r.lines[i].fadeDuration=.28 end
+
+ local rolling=path=="roll"
+ local fragments=r.compact and 3 or path=="scatter" and 7 or rolling and 4 or 5
+ for i=1,fragments do
+  local angle=rolling and math.rad(-67+134*(i-1)/(fragments-1)) or i*2*math.pi/fragments
+  local direction=rolling and (flat*math.cos(angle)+right*math.sin(angle)+Vector3.yAxis*.13)
+   or Vector3.new(math.cos(angle),path=="scatter" and .48 or .2,math.sin(angle))
+  local fragment=Surfaces.volume(r,"BombCasingFragment",at+direction*.25,Vector3.new(.15,.3,.6),Color3.fromRGB(95,75,58),.15,"wedge",Enum.Material.Slate)
+  if fragment then
+   local face=r.faces[#r.faces]
+   face.cf=CFrame.lookAt(fragment.Position,fragment.Position+direction);fragment.CFrame=face.cf
+   face.drift=direction*4;face.fadeDuration=.36
+  end
  end
 end
 local function edgePressure(t,front)
@@ -1446,7 +1514,7 @@ function FX.skill(character,id,first,last,pulse,points,muzzle,castDirection,fanE
    local heading=flat*math.cos(a)+right*math.sin(a)
    return muzzle+heading*reach-Vector3.yAxis*(.12+.38*u)
   end,r.compact and 1 or 4,.37,r.color:Lerp(r.hot,.3),true)
- elseif shape=="blast"or shape=="earth"or shape=="lava"then
+ elseif (shape=="blast" and not bomb)or shape=="earth"or shape=="lava"then
   local at=floor
   if area or angle>=359 then ring(r,"GroundPressure",at,radius,width*.6,false,false)
   else sector("GroundSector",at,radius,angle,1,true)end
@@ -1670,7 +1738,9 @@ function FX.skill(character,id,first,last,pulse,points,muzzle,castDirection,fanE
  IconVFX.draw(r,id,{first=first,last=last,flat=flat,right=right,floor=floor,radius=radius,area=area,definition=d,points=type(points)=='table' and points or {},pulse=pulse},line,curve)
  -- Filled silhouettes carry the effect; narrow beams remain as edge highlights.
  local surfaceOrigin=shape=="low"and floor or first
- if Polish.surfaces(r,artContext)then
+ if bomb then
+  bombBurst(r,floor,radius,bomb.path,flat,right)
+ elseif Polish.surfaces(r,artContext)then
  elseif Art.surfaces(r,artContext)then
   -- ART owns this primary silhouette. Existing range geometry remains separate.
  elseif profile.signature then
@@ -1852,23 +1922,7 @@ function FX.skill(character,id,first,last,pulse,points,muzzle,castDirection,fanE
   end
  elseif shape=="earth"or shape=="lava"or shape=="blast"or shape=="mortar"then
   if shape=="blast"or shape=="mortar"then
-   local at=area and floor+Vector3.yAxis*(bomb and Bomb.radius or 1) or first+flat*2
-   if bomb then
-    local flash=Surfaces.volume(r,'BombContactFlash',at,Vector3.one*.6,WHITE,.18,'ball')
-    if flash then r.faces[#r.faces].fadeDuration=.09 end
-   local fragments=r.compact and 3 or bomb.path=="scatter" and 7 or rollingCharge and 4 or 5
-    for i=1,fragments do
-     local a=rollingCharge and math.rad(-67+134*(i-1)/(fragments-1)) or i*math.pi*2/fragments
-     local direction=rollingCharge and (flat*math.cos(a)+right*math.sin(a)+Vector3.yAxis*.13)
-      or Vector3.new(math.cos(a),bomb.path=="scatter" and .48 or .2,math.sin(a))
-     local fragment=Surfaces.volume(r,'BombCasingFragment',at+direction*.25,Vector3.new(.15,.3,.6),Color3.fromRGB(95,75,58),.15,'wedge',Enum.Material.Slate)
-     if fragment then
-      local face=r.faces[#r.faces];face.cf=CFrame.lookAt(fragment.Position,fragment.Position+direction);fragment.CFrame=face.cf
-      face.drift=direction*2.4
-     end
-    end
-    atmosphere(r,"BombGroundSmoke",at,false,rollingCharge and 3 or 6,1.4)
-   else
+   local at=area and floor+Vector3.yAxis or first+flat*2
    local flash=Surfaces.volume(r,"BlastCore",at,Vector3.one*.9,r.hot,.2,'ball')
    if flash then r.faces[#r.faces].fadeDuration=.09 end
    local start=#r.faces
@@ -1877,7 +1931,6 @@ function FX.skill(character,id,first,last,pulse,points,muzzle,castDirection,fanE
     Surfaces.ribbon(r,'BlastForwardPressure',function(t)local a=math.rad(-angle*.5+angle*t);return waveAt+(flat*math.cos(a)+right*math.sin(a))*math.min(radius*.55,4)end,Vector3.yAxis,.4,.55,nil,6)
    else Surfaces.arc(r,"BlastShockwave",waveAt,math.min(radius,emphasis and 5.5 or 4),emphasis and .8 or .55,nil,.48)end
    Surfaces.animate(r,start,waveAt,Vector3.yAxis,.4,true,math.min(r.life,.32))
-   end
   else
    if area then
     local start=#r.faces

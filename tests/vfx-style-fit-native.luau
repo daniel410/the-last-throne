@@ -6,6 +6,7 @@ local Hero=require(Client.HeroVFX)
 local Curated=require(Client.CuratedVFX)
 local report={checks=0,failures={}}
 local function check(v,m)report.checks+=1;assert(v,m)end
+local isOtherHero=Hero.isOtherHero
 local camera=workspace.CurrentCamera;local old=camera.CFrame;camera.CFrame=CFrame.new(0,8,12)
 local floor=Instance.new('Part');floor.Size=Vector3.new(100,.5,100);floor.Position=Vector3.new(0,-.25,0);floor.Anchored=true;floor.Parent=workspace
 local from=Vector3.new(0,3,0);local target=Vector3.new(0,3,-6)
@@ -36,15 +37,31 @@ local ok,err=xpcall(function()
  m=assert(Hero.skill(char,'dwarf.gunner.bomb_toss',from,target,1,{}))
  check(not m:FindFirstChild('BlastVolume',true)and not m:FindFirstChild('BlastCore',true),'Bomb Toss does not leave large spherical shells')
  local flash=assert(m:FindFirstChild('BombContactFlash',true));check(flash.Size.X<=.61,'small contact flash')
+ local fire=assert(m:FindFirstChild('BombFireball',true))
+ local embers=assert(m:FindFirstChild('BombEmbers',true))
+ local smoke=assert(m:FindFirstChild('BombGroundSmoke',true))
+ local wave=assert(m:FindFirstChild('BombPressureWave',true))
+ check(not fire.Enabled and fire.Size.Keypoints[2].Value>=6,'large fireball is emitted in a burst')
+ check(embers.Speed.Min>fire.Speed.Min and smoke.Lifetime.Min>fire.Lifetime.Max,'embers lead the blast and smoke trails it')
+ local waveStart=wave.Attachment0.WorldPosition
  local fragments={}
  for _,p in ipairs(m:GetDescendants())do if p.Name=='BombCasingFragment'then table.insert(fragments,{part=p,at=p.Position})end end
  check(#fragments==5,'five bounded casing fragments')
  Hero.step(workspace:GetServerTimeNow()+.1)
  check(flash.Transparency==1,'contact flash gone by 100ms')
+ check((wave.Attachment0.WorldPosition-waveStart).Magnitude>2,'pressure wave expands rapidly from the landing')
  for _,entry in ipairs(fragments)do check((entry.part.Position-entry.at).Magnitude>.2,'casing moves outward after contact')end
+ Hero.step(workspace:GetServerTimeNow()+.7)
+ check(not m.Parent and select(5,Hero.count())==0,'blast and particle reservations expire')
+ Hero.isOtherHero=function()return true end
+ local ally=assert(Hero.skill(char,'dwarf.gunner.bomb_toss',from,target,1,{}))
+ local allyFire=assert(ally:FindFirstChild('BombFireball',true))
+ check(allyFire.Size==fire.Size and allyFire:GetAttribute('ReviewBurstCount')<fire:GetAttribute('ReviewBurstCount'),'ally bomb keeps the fireball size with fewer particles')
+ check(not ally:FindFirstChildWhichIsA('PointLight',true),'ally bomb skips reflected lighting')
+ Hero.isOtherHero=isOtherHero
  Hero.clear()
  local control=assert(Hero.skill(char,'dwarf.gunner.shell_burst',from,target,1,{}))
- check(control:FindFirstChild('BlastShockwave',true)~=nil and not control:FindFirstChild('BlastVolume',true),'other explosions use open pressure waves instead of spherical shells')
+ check(control:FindFirstChild('ShellBurstPressure',true)~=nil and not control:FindFirstChild('BombFireball',true),'Shell Burst uses its dedicated cannon pressure wave')
  Hero.clear();Pixel.support(char,'Heal')
  local plus
  for _,p in ipairs(workspace:GetChildren())do if p:GetAttribute('CuratedVFXKey')=='heal'then plus=p:FindFirstChild('Plus',true)end end
@@ -54,7 +71,7 @@ local ok,err=xpcall(function()
  check(Curated.count()==12,'healing particle reservation reduced')
  Pixel.clear();check(Curated.count()==0,'style changes release every reservation')
 end,debug.traceback)
-Pixel.clear();Hero.clear();char:Destroy();floor:Destroy();camera.CFrame=old
+Pixel.clear();Hero.clear();Hero.isOtherHero=isOtherHero;char:Destroy();floor:Destroy();camera.CFrame=old
 if not ok then table.insert(report.failures,err)end
 report.pass=ok
 print('VFX_STYLE_FIT_NATIVE '..game.HttpService:JSONEncode(report));assert(ok,err)

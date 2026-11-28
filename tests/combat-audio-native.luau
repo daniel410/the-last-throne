@@ -68,6 +68,13 @@ local ok,err=xpcall(function()
   check(sound.RollOffMaxDistance==70,"original contact falloff")
  end
  clean()
+ local bombId="dwarf.gunner.shrapnel_toss"
+ local firstBlast,firstEmitter=Audio.play("impact",Vector3.zero,"dwarf",bombId,c,true)
+ local secondBlast=Audio.play("impact",Vector3.zero,"dwarf",bombId,c,true)
+ check(firstBlast and secondBlast and firstEmitter.K0HitSound.SoundId=="rbxasset://sounds/impact_explosion_03.mp3",
+  "distinct confirmed bombs in the same sound cell each get a boom")
+ check(Catalog.get("dwarf","dwarf.gunner.shell_burst","impact").id=="rbxassetid://9118598279","artillery keeps its dedicated impact clip")
+ clean()
  local played,holder=Audio.play("impact",Vector3.zero,"knight","knight.common.bash")
  check(played,"shield contact plays")
  check(not Audio.play("impact",Vector3.zero,"knight","knight.common.bash"),"AoE contact collapsed")

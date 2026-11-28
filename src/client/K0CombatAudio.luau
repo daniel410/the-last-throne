@@ -26,7 +26,8 @@ function Audio.play(kind, position, classId, skillId, source, own)
         for sourceKey, at in pairs(sources) do if now - at >= .07 then sources[sourceKey] = nil end end
         if next(sources) == nil then impactCells[key] = nil end
     end
-    if kind == "impact" then
+    -- Bomb contacts are already unique per confirmed pulse, including empty landings.
+    if kind == "impact" and not Bomb.get(skillId) then
         local cell = clip.id .. ":" .. math.floor(position.X / 8) .. ":" .. math.floor(position.Z / 8)
         local sources = impactCells[cell]
         local key = source or "legacy"

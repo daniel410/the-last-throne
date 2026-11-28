@@ -38,6 +38,14 @@ local function await(deadline,predicate)
   task.wait()
  until workspace:GetServerTimeNow()>=deadline
 end
+local function explosionSounds()
+ local sounds={}
+ for _,part in workspace:GetChildren() do
+  local sound=part.Name=="K0CombatAudioEmitter" and part:FindFirstChild("K0HitSound")
+  if sound and sound.SoundId=="rbxasset://sounds/impact_explosion_03.mp3" then sounds[part]=sound end
+ end
+ return sounds
+end
 local function cast(actor,d,started)
  sequence+=1
  actor:SetAttribute("K0State","Attack")
@@ -83,7 +91,11 @@ local ok,err=xpcall(function()
     id.." releases a physical bomb before landing")
    local thrown=flight.ThrownBomb.BombBody
    check(flight:GetAttribute("PayloadPath")==path and thrown.Shape==Enum.PartType.Ball,id.." uses its authored trajectory")
-   check(not flight:FindFirstChildWhichIsA("Beam",true),id.." no full-length shot line during flight")
+   for _,beam in flight:GetDescendants() do
+    if beam:IsA("Beam") then
+     check(path=="roll" and beam.Name=="RollingFuseSkid",id.." only the rolling fuse may leave a short trail")
+    end
+   end
    if pulse==1 then check(body.LocalTransparencyModifier==1,id.." leaves the casting hand") end
    local floorY=Bomb.floor(aim,actor).Y+Bomb.radius
    local function height(fraction)
@@ -104,12 +116,24 @@ local ok,err=xpcall(function()
    height(.988)
    check((thrown.Position-Vector3.new(aim.X,floorY,aim.Z)).Magnitude<.75,id.." arrives at the correct pulse destination")
    check(not find("HeroVFX",id,pulse),id.." never detonates from the flight timer")
+   local before=explosionSounds()
    Visual.play(actor,id,origin,aim,pulse,{},sequence,workspace:GetServerTimeNow(),started)
    check(not flight.Parent,id.." server pulse consumes the flight")
    local impact=assert(find("HeroVFX",id,pulse))
    check(impact:FindFirstChild("BombCasingFragment",true) and impact:FindFirstChild("BombContactFlash",true),id.." throws casing outward")
+   check(impact:FindFirstChild("BombFireball",true) and impact:FindFirstChild("BombPressureWave",true),id.." confirmed landing bursts into fire")
    check(not impact:FindFirstChild("IconBallisticEcho",true) and not impact:FindFirstChild("RifleTracer",true),id.." no post-impact shot line")
    check(math.abs(impact:FindFirstChild("BombContactFlash",true).Position.Y-floorY)<.01,id.." blast stays at terrain height")
+   Visual.play(actor,id,origin,aim,pulse,{},sequence,workspace:GetServerTimeNow(),started)
+   local fresh=0
+   for emitter,sound in explosionSounds() do
+    if not before[emitter] then
+     fresh+=1
+     check((emitter.Position-Vector3.new(aim.X,floorY,aim.Z)).Magnitude<.01 and not sound.Looped,id.." plays a spatial one-shot at the landing")
+     emitter:Destroy()
+    end
+   end
+   check(fresh==1,id.." plays exactly one boom per confirmed pulse even with no targets")
    FX.clear()
   end
   actor:SetAttribute("K0State","Dodge")
@@ -139,7 +163,9 @@ local ok,err=xpcall(function()
     Visual.play(shooter,id,origin,target,1,{},sequence,workspace:GetServerTimeNow(),started)
     check(not flight.Parent,id.." confirmation clears falling shell")
     local effect=assert(find("HeroVFX",id,1))
-    check(effect:FindFirstChild("BlastShockwave",true) or effect:FindFirstChild("SiegeLandingSpark",true),id.." grounded cannon impact")
+    check(effect:FindFirstChild("BlastShockwave",true) or effect:FindFirstChild("SiegeLandingSpark",true)
+     or effect:FindFirstChild("ShellBurstPressure",true),id.." grounded cannon impact")
+    check(not effect:FindFirstChild("BombFireball",true),id.." uses its dedicated cannon impact")
    elseif id=="dwarf.gunner.blast_step" then
     local effect=assert(FX.skill(shooter,id,origin,target,1,{}))
     check(effect:FindFirstChild("BlastForwardPressure",true),id.." keeps its directed discharge")
@@ -162,6 +188,7 @@ local ok,err=xpcall(function()
  FX.step(workspace:GetServerTimeNow())
  check(not prop.Parent and not flight.Parent,"Death clears the held and airborne bombs")
  check(not find("HeroVFX",caught.id,1),"Cancelled flight cannot fabricate an explosion")
+ check(not next(explosionSounds()),"Cancelled flight cannot play an explosion")
 
  local rolling=Catalog.byId["dwarf.gunner.rolling_charge"].definition
  local function enemy(id,position)

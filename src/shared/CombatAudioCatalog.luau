@@ -37,7 +37,10 @@ Catalog.profiles = {
     lightning = {release = zap, impact = zap},
     earth = {release = heavySwing, impact = thud},
     gun = {release = gun, impact = steel},
-    bomb = {release = heavySwing, impact = clip("9118598279", .30, .65, .85)},
+    shell = {release = heavySwing, impact = clip("9118598279", .30, .65, .85)},
+    bomb = {release = heavySwing, impact = {
+        id = "rbxasset://sounds/impact_explosion_03.mp3", volume = .58, speed = 1.05, duration = 2.65, maxDistance = 105,
+    }},
 }
 function Catalog.get(classId, skillId, kind)
     local row = FXCatalog.get(classId, skillId)
@@ -52,6 +55,7 @@ function Catalog.get(classId, skillId, kind)
     -- Physical axe descendants and common ground attacks keep a heavy contact.
     if row.effect == "earth" or skillId == "dwarf.common.ground" then key = "earth"
     elseif classId == "dwarf" and key == "steel" then key = "axe" end
+    if row.definition and row.definition.element == "shell" then key = "shell" end
     if classId == "mage" and not row.definition then
         return kind == "release" and swing or thud
     end
