@@ -1,0 +1,26 @@
+{
+  "version": "0.117.19",
+  "sourceCommit": "4ff40a591475c2312c33e6993b1fda80a557e49c",
+  "freeze": "/var/folders/j3/13wj_sb54mbfn15pfphgy8tm0000gn/T/tlt-game-freeze-4ff40a59-xa69wpr6",
+  "lfsVerified": [],
+  "published": false,
+  "releaseTag": null,
+  "outputs": [
+    {
+      "role": "Game",
+      "command": [
+        "rojo",
+        "build",
+        "/var/folders/j3/13wj_sb54mbfn15pfphgy8tm0000gn/T/tlt-game-freeze-4ff40a59-xa69wpr6/default.project.json",
+        "-o",
+        "/Users/daniel/Workspace/project/roblox/the-last-throne/builds/0.117.19/TheLastThrone-0.117.19.rbxlx"
+      ],
+      "status": "success",
+      "stdout": "Building project 'the-last-throne'\nBuilt project to TheLastThrone-0.117.19.rbxlx\n",
+      "stderr": "",
+      "path": "builds/0.117.19/TheLastThrone-0.117.19.rbxlx",
+      "sha256": "bbc814060f915e3d2dc6bc2a51eea8a4e6fd5a33782b4da081471d670648b16c",
+      "bytes": 27111182
+    }
+  ]
+}

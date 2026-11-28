@@ -1,0 +1,63 @@
+{
+  "version": "0.117.19",
+  "sourceCommit": "4ff40a591475c2312c33e6993b1fda80a557e49c",
+  "mode": "Isolated Roblox Studio, candidate place with automatic scripts disabled",
+  "verifiedModuleSha256": {
+    "src/client/HeroVFX.luau": "e132796818db8be293159222b6e363d5ad0d5573c0b2974d4c5c09af8638d16f",
+    "src/client/K0CombatAudio.luau": "b4c269f2a3eacaf5242edf2d46bac26ed55b1292f67161bb95dc112f770343df",
+    "src/client/SkillVFXProfiles.luau": "d2aa9a7adde30ee52eae259be8ce9a05dabc9300417cb9c7453e38dcb1bf4700",
+    "src/shared/CombatAudioCatalog.luau": "3da1bdaccb8dc69c1259569beb087d7bafd1a49125a6c6cb7eaf8a97a7b59cc6"
+  },
+  "native": {
+    "hero-skill-impact": {
+      "checks": 761,
+      "pass": true
+    },
+    "gunner-payload": {
+      "checks": 205,
+      "pass": true
+    },
+    "vfx-style-fit": {
+      "checks": 64,
+      "pass": true
+    },
+    "combat-audio": {
+      "checks": 827,
+      "pass": true,
+      "skills": 128,
+      "pulses": 199,
+      "explosionAsset": {
+        "loaded": true,
+        "id": "rbxasset://sounds/impact_explosion_03.mp3",
+        "length": 2.5861224489795918,
+        "status": "Success"
+      }
+    },
+    "curated-vfx": {
+      "checks": 31,
+      "pass": false
+    },
+    "hero-weighted-releases": {
+      "checks": 50,
+      "pass": false
+    },
+    "hero-vfx": {
+      "checks": 437,
+      "pass": false
+    }
+  },
+  "baseline": {
+    "sourceCommit": "12c0b1b1d6da505c7877f627773549ed9b5afd7f",
+    "reproducedFailures": {
+      "curated-vfx": "frost created",
+      "hero-weighted-releases": "Shatter Dart folds then snaps the free elbow",
+      "hero-vfx": "elemental contact dwarf.iron_axe.mountain_sweep",
+      "advanced-mode-damage": "new runs pin rules18; saved rules17 accepted"
+    }
+  },
+  "cpu": {
+    "skill-effects": 12422,
+    "advanced-skills": 1435
+  },
+  "published": false
+}
