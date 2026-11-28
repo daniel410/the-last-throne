@@ -21,7 +21,7 @@ end
 function A.destinationBanner(part,spec,height)
  local background=Color3.fromRGB(17,23,46)
  local banner=Instance.new('BillboardGui');banner.Name='DestinationBanner';banner.Size=UDim2.fromOffset(280,84)
- banner.StudsOffsetWorldSpace=Vector3.new(0,height,0);banner.AlwaysOnTop=true;banner.MaxDistance=100;banner.AutoLocalize=false
+ banner.StudsOffsetWorldSpace=Vector3.new(0,height,0);banner.LightInfluence=0;banner.MaxDistance=100;banner.AutoLocalize=false
  local icon=Instance.new('ImageLabel');icon.Name='DestinationIcon';icon.Position=UDim2.fromOffset(0,4);icon.Size=UDim2.fromOffset(76,76)
  icon.Image=('rbxthumb://type=GameIcon&id=%d&w=150&h=150'):format(spec.universeId);icon.ScaleType=Enum.ScaleType.Fit
  icon.BackgroundColor3=background;icon.BackgroundTransparency=.15;icon.Parent=banner

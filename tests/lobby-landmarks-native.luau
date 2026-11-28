@@ -32,7 +32,7 @@ local ok,err=xpcall(function()
   {portal=defenseVeil,model=facilities.defense,id=10770905829,title='THRONE DEFENSE',genre='Tower Defense'},
  }) do
   local banner=expect.portal:FindFirstChild('DestinationBanner')
-  check(banner and banner:IsA('BillboardGui') and banner.AlwaysOnTop and banner.MaxDistance==100,'nearby camera-facing destination banner')
+  check(banner and banner:IsA('BillboardGui') and not banner.AlwaysOnTop and banner.MaxDistance==100,'nearby camera-facing banner respects world occlusion')
   local boundsFrame,bounds=expect.model:GetBoundingBox()
   check(expect.portal.Position.Y+banner.StudsOffsetWorldSpace.Y>boundsFrame.Position.Y+bounds.Y/2,'banner sits above the portal model')
   check(not expect.model:FindFirstChild('FacilitySign',true),'portal has one destination description')
