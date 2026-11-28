@@ -5,6 +5,28 @@
   "lfsVerified": [],
   "published": false,
   "releaseTag": null,
+  "studioPublication": {
+    "date": "2026-11-28",
+    "universeId": 10773575153,
+    "audience": "Private",
+    "battle": {
+      "placeId": 129388473517823,
+      "publishedVersion": 47,
+      "dashboardUpdatedAt": "2026-11-28T18:31-05:00",
+      "verifiedStudioVersion": 47
+    },
+    "lobby": {
+      "placeId": 70829337938054,
+      "publishedVersion": 121,
+      "savedVersion": 124,
+      "dashboardUpdatedAt": "2026-11-28T18:32-05:00",
+      "verifiedStudioVersion": 124
+    },
+    "verifiedScriptCountPerPlace": 594,
+    "emptyScriptCountPerPlace": 0,
+    "scriptManifestFingerprints": [895414066, 2106410194],
+    "publishedClientVerified": false
+  },
   "outputs": [
     {
       "role": "Game",
