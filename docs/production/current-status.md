@@ -50,7 +50,7 @@
 
 - HG 모델: TD 최신 Zombie·Ghoul을 연결하고, 0.110.13에서 종별 보행·양팔 공격·강공격 준비와 손 접지를 개선했다. [전후 포즈·고정 빌드 모션/표면/방향 검증·게시/미술 수용 후속](../evidence/undead-motion-review-20261115/README.md).
 
-- 에픽 음악: 0.110.10 단일 빌드에 TD 원곡 5개의 ID를 연결했고 TLT Experience 사용권한 기록을 확인했다. 신규 Siege Mix 5곡의 WAV를 제작했으며 Roblox 업로드와 TLT 청취 수용은 대기 중이다. [기존 ID/권한](../evidence/epic-music-20261115/README.md) · [신규 편곡/검증](../evidence/map-siege-mixes-20261128/README.md).
+- 에픽 음악: 0.110.10 단일 빌드에 TD 원곡 5개의 ID를 연결했고 TLT Experience 사용권한 기록을 확인했다. 보스곡 중심으로 재편곡한 Siege Assault 5곡은 Roblox 업로드와 TLT 청취 수용 대기 중이다. [기존 ID/권한](../evidence/epic-music-20261115/README.md) · [신규 편곡/검증](../evidence/map-siege-mixes-20261128/README.md).
 
 - 난이도별 캠페인: 0.110.7에서 로비 퀘스트·지도는 활성 난이도의 실제 진도로 표시하고, 숨긴 로비 갱신이 필드의 미완료 장면을 공통 완료 모습으로 덮지 않도록 수정했다. [고정 빌드·9,319개 엔진 검사·미게시/일반 입력 수용 후속](../evidence/campaign-mode-consumer-fix-20261115/README.md).
 

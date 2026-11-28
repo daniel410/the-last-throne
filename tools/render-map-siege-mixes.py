@@ -69,11 +69,14 @@ def read_wav(path):
         return np.frombuffer(wav.readframes(wav.getnframes()), dtype="<i2").reshape(-1, 2)
 
 
-def boss_material(td):
+def boss_material(td, *, include_pitched=False):
     boss_wav = td / "throne-under-siege.wav"
     boss_source = td / "generate-boss-bgm.py"
     samples = {("drum", 30, 16): "downbeat", ("drum", 37, 17): "answer",
                ("drum", 35, 31.5): "fill", ("snare", 38, 17): "snare"}
+    if include_pitched:
+        samples.update({("strings", 62, 16): "bow", ("horn", 38, 16): "low_horn",
+                        ("horn", 62, 16.25): "high_horn"})
     captured = {}
     motif = []
 
@@ -98,20 +101,20 @@ def boss_material(td):
     if error > 2 or len(captured) != len(samples) or len(motif) != 4:
         raise ValueError(f"Boss reconstruction mismatch: {error} PCM steps")
 
-    percussion = {}
+    isolated = {}
     scale = render["master_gain"]
     for name, (beat, dry_event) in captured.items():
         start = round(beat * render["BEAT"] * SR)
         section = slice(start, start + len(dry_event))
         # Undo mastering on the original PCM and subtract the score-reconstructed
-        # accompaniment. This retains the original recording's isolated hit.
+        # accompaniment. This retains the original recording's isolated event.
         original_section = np.arctanh(original[section] / (32767 * scale)) / 1.1
         modeled_section = np.arctanh(render["mix"][section] / scale) / 1.1
         hit = original_section - (modeled_section - dry_event)
         hit *= np.minimum(np.arange(len(hit), 0, -1) / (.025 * SR), 1)[:, None]
-        percussion[name] = hit / np.max(np.abs(hit))
+        isolated[name] = hit / np.max(np.abs(hit))
 
-    return percussion, tuple(note - motif[0] for note in motif), error
+    return isolated, tuple(note - motif[0] for note in motif), error
 
 
 def put(layer, at, signal):
