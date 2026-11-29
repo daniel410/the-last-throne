@@ -7,6 +7,7 @@ local Catalog=require(game.ReplicatedStorage.Shared.PixelFXCatalog)
 local Bomb=require(Client.BombVisual)
 local FX=require(Client.HeroVFX)
 local Visual=require(Client.AdvancedSkillVisual)
+local WeaponVisual=require(Client.K0SwordVisual)
 local Motion=require(Client.AdvancedSkillMotion)
 local Appearance=require(game.ServerScriptService.Server.Cosmetics.WeaponAppearance)
 local Combat=require(game.ServerScriptService.Server.Combat.AdvancedCombat)
@@ -46,6 +47,11 @@ local function explosionSounds()
  end
  return sounds
 end
+local function releaseEmitter()
+ for _,part in workspace:GetChildren() do
+  if part.Name=="K0CombatAudioEmitter" and part:FindFirstChild("K0ReleaseSound") then return part end
+ end
+end
 local function cast(actor,d,started)
  sequence+=1
  actor:SetAttribute("K0State","Attack")
@@ -66,6 +72,20 @@ local function rig(rigType)
  local appearance=Instance.new("Model",actor)
  Appearance.attachInto(appearance,actor,"dwarf")
  return actor,assert(appearance:FindFirstChild("Weapon"))
+end
+local function posedHand(actor, hand, at)
+ WeaponVisual.renderArms(actor,1/60,at)
+ local joints={}
+ for _,joint in actor:GetDescendants() do
+  if (joint:IsA("Motor6D") or joint:IsA("AnimationConstraint")) and joint.Part0 and joint.Part1 then
+   joints[joint.Part1]=joint
+  end
+ end
+ local function frame(part)
+  local joint=joints[part]
+  return joint and frame(joint.Part0)*joint.C0*joint.Transform*joint.C1:Inverse() or part.CFrame
+ end
+ return frame(hand)
 end
 local ok,err=xpcall(function()
  local actor,axe=rig(Enum.HumanoidRigType.R15)
@@ -141,6 +161,28 @@ local ok,err=xpcall(function()
   check(not prop.Parent and axe.LocalTransparencyModifier==0,id.." cancel removes the left prop only")
  end
 
+ local shellBurst=Catalog.byId["dwarf.gunner.shell_burst"].definition
+ local shellStart=workspace:GetServerTimeNow()
+ local shellProp=cast(actor,shellBurst,shellStart)
+ local landing=shellStart+shellBurst.windup
+ local shellRelease=assert(await(landing-.03,releaseEmitter),"Shell Burst releases a sound before landing")
+ check((shellRelease.Position-shellProp.Barrel.SkillMuzzle.WorldPosition).Magnitude<.05,
+  "Shell Burst starts its shot at the left-hand muzzle")
+ check(not next(explosionSounds()),"Artillery landing is silent until confirmation")
+ await(landing,function()return workspace:GetServerTimeNow()>=landing end)
+ Visual.play(actor,shellBurst.id,origin,target,1,{},sequence,workspace:GetServerTimeNow(),shellStart)
+ Visual.play(actor,shellBurst.id,origin,target,1,{},sequence,workspace:GetServerTimeNow(),shellStart)
+ local blast=explosionSounds()
+ local emitter=next(blast)
+ check(emitter and not next(blast,emitter),"Shell Burst has exactly one confirmed detonation")
+ emitter:Destroy()
+ shellRelease:Destroy()
+ cast(actor,shellBurst,workspace:GetServerTimeNow())
+ actor:SetAttribute("K0State","Dodge")
+ task.wait(shellBurst.windup)
+ check(not releaseEmitter() and not next(explosionSounds()),"Cancelled artillery emits neither shot nor detonation")
+ FX.clear()
+
  for _,rigType in {Enum.HumanoidRigType.R6,Enum.HumanoidRigType.R15} do
   local shooter,heldAxe=rig(rigType)
   local left=shooter:FindFirstChild("LeftHand") or shooter["Left Arm"]
@@ -152,6 +194,22 @@ local ok,err=xpcall(function()
    local prop=cast(shooter,d,started)
    local piece=Bomb.get(id) and prop.BombBody or prop.Barrel
    check(piece.WeldConstraint.Part0==left and heldAxe.LocalTransparencyModifier==0,id.." "..rigType.Name.." dual wield")
+   if not Bomb.get(id) then
+    local muzzle=piece.SkillMuzzle
+    local grip=left.LeftGripAttachment
+    check((prop.Grip.Position-grip.WorldPosition).Magnitude<.025,id.." grip meets the palm socket")
+    check(muzzle.WorldCFrame.LookVector:Dot(piece.CFrame.RightVector)>.999,id.." socket faces out of the bore")
+    local localMuzzle=left.CFrame:ToObjectSpace(muzzle.WorldCFrame)
+    local localGun=left.CFrame:ToObjectSpace(piece.CFrame)
+    for pulse=1,d.pulses do
+     local at=started+d.windup+(d.hitDelay or 0)+(pulse-1)*d.interval+.016
+     local handFrame=posedHand(shooter,left,at)
+     local heading=(handFrame*localMuzzle).LookVector
+     local upright=(handFrame*localGun).UpVector
+     check(heading:Dot(shooter.HumanoidRootPart.CFrame.LookVector)>.85 and upright.Y>.8,
+      id.." "..rigType.Name.." fires forward with the sight up on pulse "..pulse)
+    end
+   end
    count+=1
    if FX.groundLead(d) then
     local flight=assert(FX.incoming(shooter,d,target,sequence,1,started+.24,function()return true end))
@@ -166,6 +224,14 @@ local ok,err=xpcall(function()
     check(effect:FindFirstChild("BlastShockwave",true) or effect:FindFirstChild("SiegeLandingSpark",true)
      or effect:FindFirstChild("ShellBurstPressure",true),id.." grounded cannon impact")
     check(not effect:FindFirstChild("BombFireball",true),id.." uses its dedicated cannon impact")
+    local blasts=explosionSounds()
+    local fresh=0
+    for emitter in pairs(blasts) do
+     fresh+=1
+     check((emitter.Position-(target-Vector3.yAxis*2.3)).Magnitude<.1,id.." has a ground impact with no target")
+     emitter:Destroy()
+    end
+    check(fresh==1,id.." has one artillery impact")
    elseif id=="dwarf.gunner.blast_step" then
     local effect=assert(FX.skill(shooter,id,origin,target,1,{}))
     check(effect:FindFirstChild("BlastForwardPressure",true),id.." keeps its directed discharge")

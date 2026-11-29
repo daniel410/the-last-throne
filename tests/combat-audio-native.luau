@@ -1,5 +1,7 @@
 -- Run against the local artifact, or use the isolated source factories in deps.
 assert(game.PlaceId == 0 and #game:GetService("Players"):GetPlayers() == 0, "Empty local place required")
+if not game.RunService:IsRunning() then game.RunService:Run() end
+task.wait(.3)
 local deps = deps
 if not deps then
  local client=game.StarterPlayer.StarterPlayerScripts.Client
@@ -24,6 +26,7 @@ local ok,err=xpcall(function()
   for _,d in ipairs(list) do
    index+=1;result.skills+=1
    local releaseExpected = classId ~= "mage"
+   local attributeRelease = releaseExpected and (d.branch ~= "gunner" or d.element == "bomb")
    check((Catalog.get(classId,d.id,"release")~=nil)==releaseExpected,d.id.." release profile or requested silence")
    check(Catalog.get(classId,d.id,"impact")~=nil,d.id.." impact profile")
    c:SetAttribute("K0State","Attack");c:SetAttribute("K0AttackSeq",index)
@@ -33,7 +36,7 @@ local ok,err=xpcall(function()
     clean()
     local bomb=Bomb.get(d.id)
     local at=100+d.windup+(d.hitDelay or 0)+(beat-1)*(d.shotInterval or d.interval or .3)+.001-(bomb and bomb.flight or 0)
-    check((Audio.renderCharacter(c,at)==true)==releaseExpected,d.id.." pulse "..beat)
+    check((Audio.renderCharacter(c,at)==true)==attributeRelease,d.id.." timed or visual release "..beat)
     check(not Audio.renderCharacter(c,at),d.id.." dedup "..beat)
     result.pulses+=1
    end
@@ -73,7 +76,38 @@ local ok,err=xpcall(function()
  local secondBlast=Audio.play("impact",Vector3.zero,"dwarf",bombId,c,true)
  check(firstBlast and secondBlast and firstEmitter.K0HitSound.SoundId=="rbxasset://sounds/impact_explosion_03.mp3",
   "distinct confirmed bombs in the same sound cell each get a boom")
- check(Catalog.get("dwarf","dwarf.gunner.shell_burst","impact").id=="rbxassetid://9118598279","artillery keeps its dedicated impact clip")
+ local shellId="dwarf.gunner.shell_burst"
+ local shell=Catalog.get("dwarf",shellId,"impact")
+ check(shell.id==firstEmitter.K0HitSound.SoundId and shell.speed<firstEmitter.K0HitSound.PlaybackSpeed,
+  "artillery has a deeper detonation")
+ check(Catalog.usesGroundImpact(shellId) and not Catalog.usesGroundImpact("dwarf.gunner.blast_step"),
+  "only ground artillery owns its timed impact")
+ local sparkId="elf.magic_archer.spark_volley"
+ check(Catalog.get("elf",sparkId,"release")==Catalog.get("elf",nil,"release")
+  and Catalog.get("elf",sparkId,"impact")==Catalog.profiles.lightning.impact,"elemental arrows keep bow release and elemental impact")
+ local verdict="knight.paladin.shield_verdict"
+ check(Catalog.get("knight",verdict,"release")==Catalog.profiles.shield.release
+  and Catalog.get("knight",verdict,"impact")==Catalog.profiles.holy.impact,"holy shield strikes retain its physical release")
+ local gunId="dwarf.gunner.gunner_shot"
+ local gun=Catalog.get("dwarf",gunId,"release")
+ local fired,fallback=Audio.play("release",Vector3.zero,"dwarf",gunId,c,true)
+ check(fired and fallback.K0ReleaseSound.SoundId==gun.fallback.id,"cold firearm gets an immediate bundled sound")
+ check(gun.volume>Catalog.get("dwarf","dwarf.gunner.quickfire","release").volume
+  and gun.speed>Catalog.get("dwarf","dwarf.gunner.scatter_shot","release").speed,"single shot, burst and spread have different weights")
+ Audio.start()
+ local deadline=os.clock()+5
+ local primary
+ repeat
+  local _,emitter=Audio.play("release",Vector3.zero,"dwarf",gunId,c,true)
+  if emitter and emitter.K0ReleaseSound.SoundId==gun.id then primary=emitter;break end
+  if emitter then emitter:Destroy() end
+  task.wait(.05)
+ until os.clock()>=deadline
+ local playback=primary and primary.K0ReleaseSound
+ local playbackDeadline=os.clock()+.35
+ while playback and playback.Parent and playback.TimePosition==0 and os.clock()<playbackDeadline do task.wait() end
+ check(playback and playback.IsLoaded and playback.IsPlaying and playback.TimePosition>0,
+  "runtime preloads the firearm as Audio and advances playback")
  clean()
  local played,holder=Audio.play("impact",Vector3.zero,"knight","knight.common.bash")
  check(played,"shield contact plays")

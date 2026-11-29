@@ -121,7 +121,10 @@ local ok, err = xpcall(function()
     for _, compact in {false,true} do
         FX.isOtherHero = function() return compact end
         Visual.play(swordActor,sword.id,origin,origin+forward*3.8,1,{},nil,nil,nil,forward)
-        Visual.play(gunActor,gun.id,origin,gunEnd,1,{})
+        local shotSeq = compact and 2 or 1
+        local firedAt = workspace:GetServerTimeNow()
+        Visual.play(gunActor,gun.id,origin,gunEnd,1,{},shotSeq,firedAt)
+        Visual.play(gunActor,gun.id,origin,gunEnd,1,{},shotSeq,firedAt)
         Visual.play(bowActor,spark.id,origin,bowEnd,1,{})
         FX.skill(swordActor,mana.id,gunEnd,gunEnd,1,nil,nil,forward)
         local cut = find(model(sword.id),"OathbreakerEdge")
@@ -140,6 +143,9 @@ local ok, err = xpcall(function()
         end
         check(#find(model(gun.id),"GunnerShotMuzzle")==(compact and 0 or 1),"Only the firing player gets the muzzle flash")
         check(#find(workspace,"RifleTracer")==0 and #find(workspace,"CompactMuzzleFlash")==0,"No duplicate rifle layer")
+        local shots = find(workspace,"K0ReleaseSound")
+        check(#shots==1 and near(shots[1].Parent.Position,muzzle.WorldPosition) and shots[1].IsPlaying,
+            "One spatial gunshot plays at the muzzle on the confirmed discharge")
         local arrowWake = find(model(spark.id),"SparkVolleyWake")[1]
         check(arrowWake and near(arrowWake.Attachment0.WorldPosition,nock.Position)
             and near(arrowWake.Attachment1.WorldPosition,bowEnd),"Spark leaves the nock and stops at cover")
@@ -177,6 +183,9 @@ local ok, err = xpcall(function()
     local tracer = find(model(gun.id),"GunnerShotTracer")[1]
     check(tracer and near(tracer.Attachment0.WorldPosition,origin) and near(tracer.Attachment1.WorldPosition,close),
         "Point-blank cover switches to the server origin when it sits before the muzzle")
+    local closeShot = find(workspace,"K0ReleaseSound")
+    check(#closeShot==1 and near(closeShot[1].Parent.Position,origin),
+        "Point-blank cover uses the same safe origin for the report")
     clearEffects()
 
     local description = Instance.new("HumanoidDescription")

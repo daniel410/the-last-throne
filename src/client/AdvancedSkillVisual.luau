@@ -12,6 +12,7 @@ local HeroVFX=require(script.Parent.HeroVFX)
 local VFXProfiles=require(script.Parent.SkillVFXProfiles)
 local Bomb=require(script.Parent.BombVisual)
 local Audio=require(script.Parent.K0CombatAudio)
+local AudioCatalog=require(RS.Shared.CombatAudioCatalog)
 local Players=game:GetService("Players")
 local Palette=require(RS.Shared.CombatVFXPalette)
 local Visual={}
@@ -109,6 +110,9 @@ local function source(character,origin,d)
  end
  local prop=character:FindFirstChild("BranchSkillProp")
  local tip=prop and prop:FindFirstChild("SkillMuzzle",true)
+ if d.branch=="gunner" then
+  return tip and tip:IsA("Attachment") and tip.WorldPosition or origin
+ end
  if not tip then
   local grip=character:FindFirstChild("WeaponGrip",true) or character:FindFirstChild("SwordGrip",true)
   tip=grip and grip:FindFirstChild("WeaponTip")
@@ -144,27 +148,34 @@ local function branchProp(character,d,seq)
  if d.branch~="gunner" then return end
  clearProp(character)
  local arm=character:FindFirstChild("LeftHand") or character:FindFirstChild("Left Arm")
- if not arm then return end
+ if not arm or not arm:IsA("BasePart") then return end
  local model=Instance.new("Model");model.Name="BranchSkillProp";model.Parent=character
  local record={model=model,connections={},seq=seq,id=d.id};props[character]=record
- local function piece(name,size,offset,color,shape)
-  local p=Instance.new("Part");p.Name=name;p.Size=size;p.Shape=shape or Enum.PartType.Block;p.Color=color;p.Material=Enum.Material.Metal
-  p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.Massless=true;p.CFrame=arm.CFrame*CFrame.new(0,-.25,0)*CFrame.Angles(-math.pi/2,0,0)*offset;p.Parent=model
-  local weld=Instance.new("WeldConstraint");weld.Part0=arm;weld.Part1=p;weld.Parent=p;return p
- end
  local bomb=Bomb.get(d.id)
  if bomb then
   Bomb.mount(model,Bomb.handFrame(arm),arm)
  else
   local heavy=d.element=="shell";local length=heavy and 2.3 or 1.7
   local diameter=heavy and .6 or .28
+  local socket=arm:FindFirstChild("LeftGripAttachment")
+  local gripAt=socket and socket:IsA("Attachment") and socket.Position or Vector3.new(0,-arm.Size.Y*.5,0)
+  local gripOffset=Vector3.new(0,-.68,.1)
+  -- The R15 forearm bends at the elbow. R6 carries the prop on the whole arm.
+  local pitch=d.form=="ground" and 0 or (arm.Name=="LeftHand" and .23 or -.08)
+  local gunFrame=arm.CFrame*CFrame.new(gripAt)*CFrame.Angles(-math.pi/2+pitch,0,0)*CFrame.new(-gripOffset)
+  local function piece(name,size,offset,color,shape)
+   local p=Instance.new("Part");p.Name=name;p.Size=size;p.Shape=shape or Enum.PartType.Block;p.Color=color;p.Material=Enum.Material.Metal
+   p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.Massless=true;p.CFrame=gunFrame*offset;p.Parent=model
+   local weld=Instance.new("WeldConstraint");weld.Part0=arm;weld.Part1=p;weld.Parent=p;return p
+  end
   local barrel=piece("Barrel",Vector3.new(length,diameter,diameter),CFrame.new(0,-.35,-.7)*CFrame.Angles(0,math.pi/2,0),Color3.fromRGB(68,83,99),Enum.PartType.Cylinder)
   piece("Breech",Vector3.new(.45,.42,.4),CFrame.new(0,-.35,.05),Color3.fromRGB(48,58,68))
   piece("Foregrip",Vector3.new(.38,.22,.65),CFrame.new(0,-.58,-.6),Color3.fromRGB(111,68,39))
-  piece("Sight",Vector3.new(.08,.15,.14),CFrame.new(0,-.1,-1.1),colors.gun)
-  piece("Grip",Vector3.new(.23,.5,.25),CFrame.new(0,-.68,.1)*CFrame.Angles(math.rad(-15),0,0),Color3.fromRGB(85,53,34))
+  piece("Sight",Vector3.new(.08,.15,.14),CFrame.new(0,-.34+diameter*.5+.07,-1.1),colors.gun)
+  piece("Grip",Vector3.new(.23,.5,.25),CFrame.new(gripOffset)*CFrame.Angles(math.rad(-15),0,0),Color3.fromRGB(85,53,34))
   piece("Stock",Vector3.new(.45,.4,.7),CFrame.new(0,-.35,.35),Color3.fromRGB(111,68,39))
-  local muzzle=Instance.new("Attachment");muzzle.Name="SkillMuzzle";muzzle.Position=Vector3.new(length/2,0,0);muzzle.Parent=barrel
+  local muzzle=Instance.new("Attachment");muzzle.Name="SkillMuzzle"
+  muzzle.CFrame=CFrame.new(length/2,0,0)*CFrame.Angles(0,-math.pi/2,0);muzzle.Parent=barrel
  end
  local function matches()
   return character:GetAttribute("K0State")=="Attack" and character:GetAttribute("K0AttackSeq")==seq
@@ -199,6 +210,10 @@ local function spikes(center,direction,radius,angle,color,kind)
 end
 local function scatterOffset(pulse)
  return Vector3.new((pulse%2==0 and 1 or -1)*3,0,(pulse-2)*2)
+end
+local function ownCharacter(character)
+ local player=Players.LocalPlayer
+ return player~=nil and player.Character==character
 end
 local function groundTarget(d,center,pulse)
  return d.scatter and center+scatterOffset(pulse) or center
@@ -274,6 +289,15 @@ local function queueIncoming(character,d,center,seq,firstContact,now)
     prop.releasedPulse=pulse
     showProp(prop,false)
     HeroVFX.bombFlight(character,d,bomb,launch,target,seq,pulse,landingAt,valid)
+   end)
+  elseif AudioCatalog.usesGunnerPropRelease(d) then
+   task.delay(math.max(0,waitTime),function()
+    if not valid() or workspace:GetServerTimeNow()>=landingAt then return end
+    local root=character:FindFirstChild("HumanoidRootPart")
+    if root and root:IsA("BasePart") then
+     Audio.play("release",source(character,root.Position,d),"dwarf",d.id,character,ownCharacter(character))
+    end
+    HeroVFX.incoming(character,d,target,seq,pulse,landingAt,valid)
    end)
   else
    task.delay(math.max(0,waitTime),HeroVFX.incoming,character,d,target,seq,pulse,landingAt,valid)
@@ -367,6 +391,10 @@ function Visual.play(character,id,origin,center,pulse,points,attackSeq,firedAt,s
   return
  end
  local first=source(character,origin,d)
+ local own=ownCharacter(character)
+ if d.form~="ground" and AudioCatalog.usesGunnerPropRelease(d) then
+  Audio.play("release",Geometry.fanLaunch(origin,first,center),"dwarf",id,character,own)
+ end
  local prop=props[character]
  if bomb and prop and prop.seq==attackSeq and prop.id==id and (prop.releasedPulse or 0)<pulse then
   prop.releasedPulse=pulse
@@ -433,10 +461,12 @@ function Visual.play(character,id,origin,center,pulse,points,attackSeq,firedAt,s
   elseif effect=="steam" then
    -- HeroVFX owns short translucent rising vapor.
   end
+  if AudioCatalog.usesGroundImpact(id) then
+   local burst=targetFloor+Vector3.yAxis*(bomb and Bomb.radius or .2)
+   Audio.play("impact",burst,"dwarf",id,character,own)
+  end
   if bomb then
-   local burst=targetFloor+Vector3.yAxis*Bomb.radius
-   if not primary then impact(burst,color,.75) end
-   Audio.play("impact",burst,"dwarf",id,character,Players.LocalPlayer~=nil and Players.LocalPlayer.Character==character)
+   if not primary then impact(targetFloor+Vector3.yAxis*Bomb.radius,color,.75) end
   elseif decorate and not ultimateSignature and not ((d.element=="frost" or steamBurst or groundBurst or stormArrow or froststorm or groundShape
    or vfxProfile and vfxProfile.authoredRelease) and primary) then
    impact(center,color,2)
