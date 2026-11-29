@@ -1,0 +1,75 @@
+{
+  "version": "0.117.20",
+  "sourceCommit": "bfe727cfde4199a96077a0f9d8e56e6f8af75386",
+  "mode": "Isolated Studio copy of fixed build with automatic scripts disabled",
+  "verifiedModuleSha256": {
+    "src/client/AdvancedSkillVisual.luau": "df61e81da793884194c3ef29379ac3d3cfc9cdc3e0722027566a523ae0ff8685",
+    "src/client/EnemySpellArt.luau": "c2fa0db48fc694dd8fba01dd38b08584a00c1a22ee357b56830effe384465d81",
+    "src/client/EnemySpellVFX.luau": "4d2a2ec6a54c4f48906b07f8456186a4d46300a52911d6ed57fba23aaef5fcf6",
+    "src/client/HeroVFX.luau": "86fd5c7b8ac8465a10bc8b8aebb0369d448e6b8bae03132490d39c2a1679670f",
+    "src/client/HeroVFXArt.luau": "e37cb5ac335c7cd584cf4771c86e1f6d6873348473fd5f896eb9863cb5b67ee8"
+  },
+  "native": {
+    "frost-readability": {
+      "checks": 21,
+      "pass": true
+    },
+    "rpg-element-motion": {
+      "checks": 42,
+      "pass": true
+    },
+    "vfx-style-fit": {
+      "checks": 64,
+      "pass": true
+    },
+    "skill-vfx-art": {
+      "checks": 44,
+      "pass": true
+    },
+    "hero-cast-shapes": {
+      "checks": 148,
+      "pass": true
+    },
+    "hero-skill-impact": {
+      "checks": 761,
+      "pass": true
+    },
+    "enemy-combat-presentation": {
+      "checks": 15904,
+      "pass": true
+    },
+    "gunner-payload": {
+      "checks": 205,
+      "pass": true
+    },
+    "element-vfx": {
+      "checks": 24,
+      "pass": false
+    },
+    "rpg-vfx-gap": {
+      "checks": 16,
+      "pass": false
+    },
+    "hero-burst-contact": {
+      "checks": 56,
+      "pass": false
+    }
+  },
+  "cpu": {
+    "skill-effects": 12422,
+    "advanced-skills": 1435
+  },
+  "baseline": {
+    "sourceCommit": "6d0e16f2162f2c4aeb25d1fd02085f772b7a6130",
+    "reproducedFailures": {
+      "element-vfx": "legacy Lightning Line branch name",
+      "rpg-vfx-gap": "CalderaCentralPlume BillboardGui assertion",
+      "hero-burst-contact": "R6 and R15 Shell Burst rear-leg brace"
+    }
+  },
+  "matchedCaptureCounts": {
+    "mage": 10,
+    "iceElfAndQueen": 5
+  },
+  "published": false
+}

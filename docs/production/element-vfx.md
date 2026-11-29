@@ -14,6 +14,8 @@ TLT-033/057 · 2026-11-12 사용자 지시: 불·물·바람·번개·얼음·�
 
 준비광·시전·접촉은 `CombatVFXPalette`의 단일 팔레트를 사용한다. 드워프의 물리 강철 기술은 도끼의 따뜻한 색을 이어가며, 기술의 실제 속성 판정은 바꾸지 않는다.
 
+Mage의 냉기 주문은 청백색 모서리와 선명한 청색 결정 면을 사용한다. 지면 주문은 바닥을 타는 서리 결, 솟는 결정, 짧은 냉기 안개를 사용한다. Frozen Vale의 Ice Elf와 Queen Ice Elf는 각진 얼음 탄과 착탄에서 흩어지는 단단한 파편으로 구분한다. [전후 화면과 검증](../evidence/mage-ice-elf-vfx-20261128/README.md).
+
 Gunner의 Bomb Toss, Shrapnel Toss, Skipping Charge, Rolling Charge는 서버가 확정한 착탄마다 주황색 화염구, 바닥으로 퍼지는 충격파, 불티와 잔연기를 낸다. 같은 지점에서 내장 공간 폭발음을 한 번 재생하며, 적을 맞히지 않은 착탄도 같은 연출을 사용한다. [빌드·착탄 화면·검증](../evidence/dwarf-bomb-blast-20261128/README.md).
 
 구현 위치: `HeroVFX`의 계열 형상/입자/장식, `AdvancedSkillVisual`의 기본 선/면, `PixelFXCatalog`의 속성 선택, `K0HitEffects`의 기존 명중 표현. 바람은 검증된 `WindLanceVisual` 전용 렌더러를 보존한다. 성속성13기술은 스킬/명중/강조빛까지 금빛으로 연결한다. 일반 물리 방패·비전 방어·Selene의 별도 지원 액션은 기술 정의의 속성과 구별해 취급한다.
