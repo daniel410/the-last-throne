@@ -45,7 +45,7 @@ local function fixture()
  function rs:FindFirstChild()return remotes end
  local env=setmetatable({
   script={Parent={InventoryRules=R,AccountStore=Store,ExplorationSaveBuffer=Buffer,
-   Parent={Lobby={DeliveryRules=dofile('src/server/Lobby/DeliveryRules.luau'),DeliveryCatalog=dofile('src/server/Lobby/DeliveryCatalog.luau')}}}},
+   Parent={Lobby={DiamondReceiptRules=dofile('src/server/Lobby/DiamondReceiptRules.luau'),DeliveryRules=dofile('src/server/Lobby/DeliveryRules.luau'),DeliveryCatalog=dofile('src/server/Lobby/DeliveryCatalog.luau')}}}},
   os={clock=function()return f.now end,time=function()return 100+math.floor(f.now)end},
   require=function(module)assert(module,'missing fixture dependency');return module end,
   Instance={new=function()return {OnServerEvent={Connect=function()end},FireClient=function()end}end},
@@ -151,6 +151,20 @@ f=fixture();f.reveal(1);f.unknown=true;f.advance(6.3)
 check(not f.S.available(f.player),'unknown map save suspends authority')
 f.unknown=false;f.advance(1.1)
 check(f.S.available(f.player) and f.data.heroes.hero.deepwood.explored['DW-01']['1'],'idempotent map recovery')
+
+-- The same owner recovers even when an exploration outage outlasts its lease.
+f=fixture();f.reveal(1);f.offline=true;f.advance(130)
+check(not f.S.available(f.player),'outage leaves the exploration write pending')
+f.offline=false;f.advance(5)
+check(f.S.available(f.player) and f.data.heroes.hero.deepwood.explored['DW-01']['1'],'expired owner lease recovers and saves the same observations')
+check(f.data.lease.epoch==1,'recovery retains the original ownership epoch')
+
+-- A newly acquired fence must never be renewed by the old discovery worker.
+f=fixture();f.reveal(1);f.offline=true;f.advance(130)
+f.offline=false;f.data.epoch=2;f.data.lease={token='other-owner',epoch=2,expiresAt=500}
+f.advance(5)
+check(not f.S.available(f.player) and f.data.lease.token=='other-owner'
+ and not f.data.heroes.hero.deepwood,'stale worker cannot write past a replaced fence')
 
 -- New rewards cannot prevent recovery of an already submitted story write.
 f=fixture();f.delay=.1;f.unknown=true;f.story();f.reward();f.advance(2)

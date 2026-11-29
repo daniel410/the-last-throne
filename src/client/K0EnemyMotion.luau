@@ -201,11 +201,15 @@ function Motion.step(s,dt,current)
      rotations[ch]=rotations[ch]*PatternPose.joint(s.model,ch,attackPhase,gesture,load,drive)
     end
    end
-  else
-   rootFrame=reaction
+   s.quadrupedRootPose=rootFrame*reaction:Inverse()
   end
-  s.joint.Transform=rootFrame
   QuadrupedMotion.step(s.quadruped,dt,current+s.seed,s.phase,s.move,rotations)
+  local weight=s.quadruped.combatWeight
+  if weight>0 then
+   s.joint.Transform=reaction:Lerp(s.quadrupedRootPose*reaction,weight)
+  else
+   s.joint.Transform=reaction
+  end
   return
  end
  local bodyInRoot=s.joint.C0*rootFrame*s.joint.C1:Inverse()

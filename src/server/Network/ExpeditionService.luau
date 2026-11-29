@@ -188,6 +188,17 @@ local function recoverTravel(p,attempt)
   task.delay(2,function()recoverTravel(p,attempt)end)
   return
  end
+ local rejoinError
+ if resumed and attempt.kind=='return' and admitted[p] and battleRun then
+  local _,reason=store.restoreRejoin(p.UserId,battleRun.id,admitted[p].ticket)
+  if travel[p]~=attempt or p.Parent~=Players then return end
+  if reason=='NetworkUnavailable' then
+   task.delay(2,function()recoverTravel(p,attempt)end)
+   return
+  end
+  rejoinError=reason
+ end
+ if attempt.kind=='return' then leaving[p]=nil end
  travel[p]=nil
  p:SetAttribute('TLTAdventureStarting',false)
  if admitted[p] then updateBattleLock(p) else p:SetAttribute('TLTTravelLock',false) end
@@ -195,16 +206,13 @@ local function recoverTravel(p,attempt)
  o.heroSession.refresh(p)
  if attempt.kind=='gather' and parties[p] then
   local party=parties[p];store.remove(party.id,p.UserId,party.token);store.releaseMembership(p.UserId,party.id,party.token);parties[p]=nil;advertise(party.id)
- elseif attempt.kind=='return' then
-  leaving[p]=nil
-  if admitted[p] and battleRun then local m=admitted[p];store.offer(p.UserId,battleRun,m.heroId,m.ticket,true)end
  elseif attempt.kind=='external' then
   local notice=RS.Remotes:FindFirstChild('LobbyFacilityState')
   if notice then notice:FireClient(p,{error=attempt.destination..'TravelFailed'}) end
  elseif attempt.partyId then
   advertise(attempt.partyId)
  end
- publish(p,'TravelFailed')
+ publish(p,rejoinError or 'TravelFailed')
 end
 local function cancelTransfer(p,kind)
  if p.Parent~=Players or travel[p] then return end

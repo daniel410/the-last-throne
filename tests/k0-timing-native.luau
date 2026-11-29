@@ -159,6 +159,7 @@ return {
  setClock=function(value) now=function() return value end end,
 	setResolver=function(value) contextResolver=value end,
  startAttack=startAttack, beginEnemyAttack=beginEnemyAttack, acceptAction=acceptAction,
+ goblinTimestamp=function() return lastGoblinStart end,
  stepPlayer=stepPlayer, stepEnemy=stepEnemy, processCombatSamples=processCombatSamples,
  clearAction=clearAction, markDead=markDead, resetEnemyAttack=resetEnemyAttack,
  remote=qaRemote, heartbeat=qaHeartbeat
@@ -212,6 +213,27 @@ return {
 		or "isolated Run: zero real Player coverage; strict player identity mocks with native Model/Humanoid/physics APIs"
 	near(api.Rules.MaxLateHit, 0.25, "late hit experimental cap")
 	near(api.Rules.MaxLateBuffer, 0.25, "late buffer experimental cap")
+
+	case("enemy-attack-start-spacing-and-pattern", function()
+		local target = playerState(false)
+		local orc = enemyState("Orc")
+		api.beginEnemyAttack(orc, target, 10)
+		equal(api.goblinTimestamp(), -math.huge, "Orc does not start the Goblin spacing clock")
+		equal(orc.attack.definition, orc.config.attacks[1], "Orc uses its own attack")
+		equal(orc.mode, "Windup", "Orc enters windup")
+		equal(orc.model:GetAttribute("K0AttackRange"), 5, "Orc telegraph publishes its own range")
+
+		local goblin, ogre = enemyState("Goblin"), enemyState("Ogre")
+		api.beginEnemyAttack(goblin, target, 10.1)
+		near(api.goblinTimestamp(), 10.1, "Goblin starts the spacing clock")
+		api.beginEnemyAttack(orc, target, 10.2)
+		near(api.goblinTimestamp(), 10.1, "later Orc attack preserves the spacing clock")
+		for index, expected in ipairs({ 1, 1, 2 }) do
+			api.beginEnemyAttack(ogre, target, 11 + index)
+			equal(ogre.attack.definition, ogre.config.attacks[expected], "Ogre attack order " .. index)
+		end
+		near(api.goblinTimestamp(), 10.1, "Ogre attacks preserve the spacing clock")
+	end)
 
 	for index = 1, 3 do
 		case("R1-sword-" .. index .. "-skip-active-and-deduplicate", function()

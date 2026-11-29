@@ -66,8 +66,12 @@ for _, kind in ipairs({ "IceWolf", "IceBear", "KingIceBear", "Hellhound" }) do
 	rig:SetAttribute("K0EnemyState", "Exposed")
 	motion.step(state, .1, now + 2.8)
 	check(skin.combatWeight == 1, kind .. " exposed pose")
+	local exposed = state.joint.Transform
 	rig:SetAttribute("K0EnemyState", "Idle")
-	motion.step(state, .1, now + 2.9)
+	motion.step(state, 1 / 60, now + 2.8 + 1 / 60)
+	check(skin.combatWeight > 0 and skin.combatWeight < 1, kind .. " transitions over multiple frames")
+	check(state.joint.Transform:FuzzyEq(CFrame.identity:Lerp(exposed, skin.combatWeight), .001), kind .. " torso and legs share the recovery blend")
+	for i = 2, 7 do motion.step(state, 1 / 60, now + 2.8 + i / 60) end
 	check(skin.combatWeight == 0 and state.joint.Transform == CFrame.identity, kind .. " recovers to TD idle")
 	motion.unbind(state)
 	for _, bone in pairs(skin.bones) do

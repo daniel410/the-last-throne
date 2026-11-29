@@ -334,6 +334,14 @@ function Store.new(map,clock,config)
   if r.finished then return nil,'RejoinExpired'end
   return r.runId and r or nil
  end
+ function S.restoreRejoin(uid,id,ticket)
+  return update('rejoin:'..uid,C.rejoinSeconds,function(old)
+   if not old or old.runId~=id or old.ticket~=ticket then return nil,'RejoinExpired' end
+   old.finished=nil
+   old.expiresAt=clock()+C.rejoinSeconds
+   return old
+  end)
+ end
  function S.finish(uid,id,ticket)
   return update('rejoin:'..uid,C.rejoinSeconds,function(old)
    if not old or old.runId~=id or old.ticket~=ticket then return nil,'RejoinExpired' end

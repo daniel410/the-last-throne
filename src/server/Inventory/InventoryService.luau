@@ -63,7 +63,7 @@ function Service.open(player)
 		store = Store.new(adapter, Rules, Catalog, os.time, task.wait, HttpService:GenerateGUID(false)),
 		delivered = {}, tokens = 12, refillAt = os.clock(),
 	}
- if not previous then require(script.Parent.ExplorationSaveBuffer).attach(state,Rules) end
+ if not previous then state.flushReveals=require(script.Parent.ExplorationSaveBuffer).attach(state,Rules) end
 	state.busy, state.valid = true, false
 	accounts[player] = state
 	local profile, errorCode = state.store:open(player.UserId)
@@ -129,10 +129,9 @@ function Service.close(player)
 		end
         while accounts[player]==state and state.revealJobs and #state.revealJobs>0 and os.clock()<deadline do
             state.busy=true
-            local profile,reason=state.store:transact(player.UserId,function(current) return current end)
-            if profile then state.profile,state.valid,state.errorCode=profile,true,nil
-            elseif reason~='SaveUnknown' and reason~='AccountBusy' then break end
-            state.busy=false;if reason then task.wait(.5) end
+            local _,reason=state.flushReveals(player.UserId)
+            state.busy=false
+            if reason then task.wait(.5) end
         end
         state.busy=false
 		while accounts[player]==state and state.rewards and #state.rewards>0 and os.clock()<deadline do
@@ -469,12 +468,8 @@ function Service.reveal(player,heroId,zone,x,z)
    local gameplayPending=state.rewards and #state.rewards>0 or options.storyPending and options.storyPending(player)
    if state.busy or not state.valid and state.revealPending~=job.key or state.valid and gameplayPending then task.wait(.25)
    else
-    state.busy=true;state.revealPending=job.key
-    local profile,reason=state.store:transact(player.UserId,function(current) return current end)
-    if profile then
-     state.profile,state.valid,state.errorCode=profile,true,nil;state.revealPending=nil
-    elseif reason=='SaveUnknown' or reason=='AccountBusy' then state.valid,state.errorCode=false,reason
-    else state.revealPending=nil;state.revealKeys[job.key]=nil;table.remove(state.revealJobs,1) end
+    state.busy=true
+    local profile,reason=state.flushReveals(player.UserId)
     state.busy=false
     if profile then publish(player) end
     task.wait(reason and 1 or 5)
@@ -724,10 +719,9 @@ function Service.prepareTransfer(player)
  end
  while s.revealJobs and #s.revealJobs>0 and os.clock()<deadline do
   s.busy=true
-  local p,e=s.store:transact(player.UserId,function(current) return current end);s.busy=false
+  local p=s.flushReveals(player.UserId);s.busy=false
   if s.closeStarted then return false end
-  if not p then s.closing=false;s.valid=false;s.errorCode=e;return false end
-  s.profile=p
+  if not p then s.closing=false;return false end
  end
  if s.rewards and #s.rewards>0 or s.revealJobs and #s.revealJobs>0 or not s.valid then s.closing=false;return false end
  local vitalsError=Service.captureVitals(player)

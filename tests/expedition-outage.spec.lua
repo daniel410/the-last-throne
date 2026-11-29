@@ -64,4 +64,38 @@ assert(rejoin()=='RejoinExpired' and not sent,'absent member cannot rejoin')
 run.members['1']=m
 assert(rejoin()==nil and sent.placeId==123 and sent.reservedId=='reserved' and sent.data.ticket=='original'
  and sent.data.runId=='existing','rejoin uses the validated manifest without reading it again')
-print('Expedition outage: 12 checks passed')
+-- Exercise recovery with the real ticket store and a failed first restore.
+local recoverFirst=assert(source:find('local function recoverTravel',1,true))
+local recoverLast=assert(source:find('local function cancelTransfer',recoverFirst,true))
+local recover=assert(load(source:sub(recoverFirst,recoverLast-1)..'return recoverTravel','return recovery','t',env))()
+local Store=dofile('src/server/Network/ExpeditionStore.luau')
+local Config=dofile('src/shared/ExpeditionConfig.luau')
+local copy=dofile('src/server/Inventory/InventoryRules.luau').copy
+local rows,outage={},false
+local store=Store.new({GetAsync=function(_,key)return copy(rows[key])end,
+ UpdateAsync=function(_,key,transform)
+  if outage then error('store unavailable before write')end
+  local row=transform(copy(rows[key]));if row then rows[key]=copy(row)end;return row
+ end},function()return 100 end,Config)
+local returning={kind='return'}
+local member={heroId='hero',ticket='current-ticket'}
+local battle={id='battle'}
+assert(store.offer(p.UserId,battle,member.heroId,member.ticket,true))
+assert(store.finish(p.UserId,battle.id,member.ticket))
+p.Parent={};p.SetAttribute=function()end
+local retry,notice
+env.Players=p.Parent;env.travel={[p]=returning};env.leaving={[p]=true}
+env.admitted={[p]=member};env.battleRun=battle;env.store=store
+env.task={delay=function(_,fn)retry=fn end};env.publish=function(_,code)notice=code end
+env.o={inventory={resumeTransfer=function()return true end},heroSession={refresh=function()end}}
+env.updateBattleLock=function()end;env.parties={}
+outage=true;recover(p,returning)
+assert(retry and env.travel[p]==returning and env.leaving[p] and not notice,'restore outage retains the return recovery')
+outage=false;retry()
+assert(not env.travel[p] and not env.leaving[p] and notice=='TravelFailed','confirmed restoration finishes recovery')
+assert(store.rejoin(p.UserId).ticket==member.ticket,'failed Lobby return remains rejoinable')
+assert(store.stageOffer(p.UserId,{id='next'},member.heroId,'pending-ticket'))
+assert(store.restoreRejoin(p.UserId,battle.id,member.ticket).pending.ticket=='pending-ticket','idempotent restore preserves a pending departure')
+assert(store.offer(p.UserId,{id='next'},member.heroId,'new-ticket',true))
+assert(not store.restoreRejoin(p.UserId,battle.id,member.ticket) and store.rejoin(p.UserId).ticket=='new-ticket','stale restore cannot overwrite a promoted ticket')
+print('Expedition outage: 17 checks passed')
