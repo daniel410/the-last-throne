@@ -1,0 +1,17 @@
+{
+  "weapons": [],
+  "fvS1": {
+    "surface": "SnowGround",
+    "center": [
+      -412.85000000000014,
+      92,
+      -8937.9
+    ],
+    "hitY": 92
+  },
+  "checks": 4463,
+  "scope": "motion-and-story",
+  "kind": "FROZEN_VALE_NATIVE",
+  "pass": true,
+  "failures": []
+}
