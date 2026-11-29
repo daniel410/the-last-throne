@@ -49,7 +49,7 @@ Studio는 실제 DataStore를 호출하지 않는 명시적 세션 어댑터다.
 
 ## 최종 고정 빌드와 수용 범위
 
-최신 로컬 빌드는 `0.19.3`, 입력 `1eebb93f41c303be765d7e12d21855078f69b33b`, 1,005,956 bytes, SHA-256 `a10e9dd493b42e0183c9a4dd183aadf7305d60b38f0c15770693a33440672de6`다. 소스/버전 커밋·원격 일치 확인 후 `rojo build default.project.json --output builds/0.19.3/TheLastThrone-0.19.3.rbxlx`가 종료0이었다. [로컬 파일](../../../builds/0.19.3/TheLastThrone-0.19.3.rbxlx), 중간 버전별 커밋/해시/결과는 [빌드 기록](../k0/build.md)에 보존했다.
+최신 로컬 빌드는 `0.19.3`, 입력 `1eebb93f41c303be765d7e12d21855078f69b33b`, 1,005,956 bytes, SHA-256 `a10e9dd493b42e0183c9a4dd183aadf7305d60b38f0c15770693a33440672de6`다. 소스/버전 커밋·원격 일치 확인 후 `rojo build default.project.json --output builds/0.19.3/TheLastThrone-0.19.3.rbxlx`가 종료0이었다. `builds/0.19.3/TheLastThrone-0.19.3.rbxlx`, 중간 버전별 커밋/해시/결과는 [빌드 기록](../k0/build.md)에 보존했다.
 
 | 명령/조건 | 결과 | 증거 |
 | --- | --- | --- |

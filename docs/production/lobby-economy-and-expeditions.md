@@ -1,15 +1,19 @@
 # 로비 재화·무기 상점·원정 실행 계약
 
 2026-10-30 · TLT-003/016/017/021/028/041/044/045/047/049/050/053/084 · ENG/DES → QA/DIR.
-[조사·TD 원천](../research/2026-10-30-lobby-economy-and-expeditions.md) · [최신 검증](../evidence/lobby-0361/README.md) · [실제 Player 화면](../evidence/lobby-0360/README.md).
+[조사·TD 원천](../research/2026-10-30-lobby-economy-and-expeditions.md) · [초기 시험](../evidence/lobby-0361/README.md) · [초기 Player 화면](../evidence/lobby-0360/README.md).
 
 ## 재화와 무기
 
-RPG 계정 지갑의 표시 재화는 **Gold / Diamonds**다. 종전 Coins/처치 Coins의 금액은 한 번 Gold로 이전하며 저널에는 누적 획득 기록을 보존한다. 승인 보상 JSON의 Coins 키와 XP·일반 재화 금액은 바꾸지 않는다. Gold는 TD 전투 Gold·임무 Command Points와 별개다. Diamonds도 TD 지갑·구매권·Robux 상품과 공유하지 않는다. 2026-11-09 최신 후속 지시로 다른 영웅도 같은 스토리/난이도 최초 보상을 각각 받는다. 다섯 에픽35개 메인 스토리의 Easy/Hard/Insane/Hell마다 영웅당 최초3 Diamonds를 공유 계정 지갑에 지급한다. 새 영웅당420개, 현재4클래스 전체1680개다. 같은 영웅·스토리·난이도 반복과 사이드는 추가0이다. 서버는 wallet.heroClaims[heroId][storyId][mode]를 영속 보존한다. 기존 claims/difficultyClaims에는 영웅 정보가 없으므로 최초 이관 시 ID순으로 해당 완료가 확인된 한 영웅의 지급분으로 귀속하고 다른 영웅의 미수령분을 복구한다. 과거 수령분·소비잔액·DW2개 수령분을 보존하며 소급1개 보충은 없다. 무지갑 구저장은 당시 계정DW2개 지급 이관을 거친다. 이후 완료 영웅의 저널(Easy)·원정 난이도 완료 기록으로 누락된 영웅/스토리/난이도만 복구한다. 저널만으로 상위 난이도 완료를 추정하지 않는다. 잔액 상한에서는 새 영수증을 소비하지 않고 소비 후 계정 로드에서 재시도한다. 지갑/영수증/완료를 계정 단일 키에서 함께 저장한다. 비전투 허브5개의 상위 난이도 직접 출발 제한은 유지하며 본편 연속 진행으로 완료할 수 있다. 신규 원정 규칙11부터 반복 완료Gold는 규칙10의 난이도/레벨 보정 후 정수금액×0.8을 내림한다. 규칙1~10으로 출발한 기존 원정·초회Gold·처치Gold·XP·재료·기존잔액과 가격/환율은 유지한다. 가격·추가 Diamond 지급량은 시험값이다.
+RPG 계정 지갑은 **Gold / Diamonds**를 사용한다. 구저장의 Coins와 처치 Coins는 한 번 Gold로 이전하고 저널의 누적 획득 기록을 보존한다. RPG 지갑과 상품 권리는 TD Gold·TD Diamonds 및 임무 Command Points와 분리한다. [Experience 계약](../experience-integration.md)
 
-로비의 실물 무기 상인과 **ARMORY** 버튼으로 구매·판매한다. TD UI 원본과 실제 TD 무기 전시를 사용한다. 기본 클래스별 상위 무기250 Gold, Lv5 Veteran 무기600 Gold 또는10 Diamonds, 방패250 Gold다. 매각은50/120/50 Gold다. 다른 클래스 장비 구매는 허용하되 소유·클래스·레벨 장착 검사는 유지한다. 잠금·장착·기본 지급 장비는 팔 수 없으며 Diamonds로 샀어도 매각 대금은 Gold다. 두 번 클릭해 가격을 확인하고 확정한다.
+메인 스토리 35개에 Easy/Hard/Insane/Hell 순으로 **3/5/7/10 Diamonds**를 최초 완료한 영웅별로 지급한다. 네 난이도의 메인 스토리를 모두 처음 완료하면 영웅당 875개, 네 영웅 총 3,500개다. 같은 영웅·스토리·난이도의 반복, 선택 퀘스트와 프롤로그에는 Diamonds를 추가 지급하지 않는다. Gold 지급은 원정에 고정한 규칙을 적용한다. [Diamonds 카탈로그](../../src/shared/EconomyCatalog.luau) · [Gold 지급 계약](gold-rewards-2026-11-16.md)
 
-아이템 지급/회수와 지갑 증감은 같은 RPG 계정 키의 UpdateAsync에서 처리한다. 요청ID·revision·요청 내용으로 중복 지급과 충돌을 막는다. 과거 요청 장부96건이 밀려나도 이전 revision은 새 구매가 되지 않는다. 저장 결과가 불명하면 동일 요청만 재시도한다. 로드 실패를0잔액으로 덮어쓰지 않는다. 실제 Robux 결제·상품ID·ProcessReceipt는 이번 구현에 포함하지 않는다.
+서버는 `wallet.heroClaims[heroId][storyId][mode]`와 지갑·완료를 한 계정 키에서 저장한다. 구 계정 공통 영수증은 실제 완료가 확인된 한 영웅에 안정적인 ID 순으로 귀속한다. 다른 영웅의 확인된 미수령분은 복구하고, 과거 Deepwood 2개 수령분과 소비 이력을 보존한다. 구 지갑이 없으면 당시 기록으로 기존 수령분을 이관한다. 구 저널의 완료는 난이도 기록이 없는 경우에만 Easy로 복구할 수 있다. 상위 난이도는 해당 난이도의 완료 기록이 필요하다. 잔액 상한에 걸린 지급은 영수증을 소비하지 않고 이후 로드에서 재시도한다. [이관 및 지급 구현](../../src/shared/EconomyRules.luau)
+
+장비는 대장간에서 구매·판매한다. 장비별 가격·매각가와 클래스·슬롯·귀속·장착 조건은 현재 네 장비 계열을 따른다. 장착·잠금·기본 지급 장비는 판매할 수 없고, Diamonds로 구매한 장비의 매각 대금은 Gold다. 다른 클래스 장비도 구매할 수 있다. [장비 계약](equipment-four-tier-reorganization-2026-11-09.md)
+
+아이템 지급·회수와 지갑 증감은 하나의 RPG 계정 키의 `UpdateAsync`에서 처리한다. 요청ID·revision·요청 내용을 대조해 중복 지급을 막는다. 과거 요청 장부가 밀려나도 이전 revision을 새 구매로 실행하지 않는다. 저장 결과가 불명확하면 동일 요청을 재시도하고 로드 실패를 0잔액으로 덮지 않는다. [RPG Diamonds 결제 및 영수증](../items-and-monetization.md#rpg-diamonds-robux-상품)
 
 ## 솔로와 파티
 

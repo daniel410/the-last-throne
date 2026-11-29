@@ -6,7 +6,7 @@
 
 사용자의 Starter 무기만 요청에 따라 검·활·도끼·지팡이를 각각 하나의 PNG로 별도 전달한다. 방패·방어구·장신구는 포함하지 않는다. 각 파일은 1024×1536 RGBA이며 3D 모델링 참고용 단일 시점 이미지다.
 
-`src/server/Inventory/InventoryRules.luau`의 현재 기본 지급 무기는 `classId .. "_weapon_traveler"`다. [최신 기본 무기 선택 기록](../2026-11-09-basic-weapon-cutouts-v1/README.md)에 따라 Traveler=Tempered 외형을 사용한다. 해당 Traveler PNG 4개를 바이트 단위로 그대로 복사했으며 신규 생성·재해석·리터치·알파 후처리를 하지 않았다. 기존 선택을 보존하기 위해 이전의 장식이 많은4계열 비교 컨셉과 혼합하지 않았다.
+`src/server/Inventory/InventoryRules.luau`의 현재 기본 지급 무기는 `classId .. "_weapon_traveler"`다. [최신 기본 무기 선택 기록](https://github.com/daniel410/the-last-throne/blob/21f35ef42a02e06cad52666434ee398706732502/assets/concepts/2026-11-09-basic-weapon-cutouts-v1/README.md)에 따라 Traveler=Tempered 외형을 사용한다. 해당 Traveler PNG 4개를 바이트 단위로 그대로 복사했으며 신규 생성·재해석·리터치·알파 후처리를 하지 않았다. 기존 선택을 보존하기 위해 이전의 장식이 많은4계열 비교 컨셉과 혼합하지 않았다.
 
 내장 imagegen으로 생성된 기존 선택본을 재사용했다. 이번 작업에는 새 imagegen 호출이 없으며 원본 프롬프트·생성 정보는 위 원본 패키지 manifest/selection-history에 있다. 이번 출처·정의ID·복사 방법·SHA256은 이 폴더 manifest에 기록했다.
 

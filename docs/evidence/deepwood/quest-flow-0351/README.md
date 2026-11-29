@@ -1,7 +1,7 @@
 # 에픽·스토리·퀘스트 방식 개선
 
 2026-10-29 · TLT-001/011/018/025/026/028/050/052/061/084 · ENG/DES/PLAN/RESEARCH → QA.
-[리서치](../../../research/2026-10-29-quest-structure.md) · [실행 계약](../../../production/quest-and-story-flow.md) · [고정 빌드](../../../../builds/0.35.1/TheLastThrone-0.35.1.rbxlx) · [소스 커밋/해시](build.json). 미게시.
+[리서치](../../../research/2026-10-29-quest-structure.md) · [실행 계약](../../../production/quest-and-story-flow.md) · `builds/0.35.1/TheLastThrone-0.35.1.rbxlx` · [소스 커밋/해시](build.json). 미게시.
 
 ## 문제와 변경
 

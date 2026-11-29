@@ -1,6 +1,6 @@
 # Deepwood 보스전 호위·증원 확대
 
-2026-10-29 · TLT-014/027/041/050/052/061/084 · PLAN/ENG → QA. [사용자 요청·조사·구성표](../../../research/2026-10-29-boss-populations.md) · [빌드0.35.2](../../../../builds/0.35.2/TheLastThrone-0.35.2.rbxlx) · [입력/해시](build.json) · [LFS 대조](inputs.json). 미게시·릴리스 태그 없음.
+2026-10-29 · TLT-014/027/041/050/052/061/084 · PLAN/ENG → QA. [사용자 요청·조사·구성표](../../../research/2026-10-29-boss-populations.md) · `builds/0.35.2/TheLastThrone-0.35.2.rbxlx` · [입력/해시](build.json) · [LFS 대조](inputs.json). 미게시·릴리스 태그 없음.
 
 최종 검증/기록 마감: 2026-10-30 America/Toronto.
 

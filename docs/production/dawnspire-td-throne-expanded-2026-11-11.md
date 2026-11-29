@@ -8,7 +8,7 @@
 
 ## 왕좌 원본
 
-`../throne-defense/src/Server/VisualFactoryLobby.lua`의 `ThroneDais`~`RoyalThroneFinial` 구간과 `VisualFactoryLobbyArchitecture.lua`의 beam/arch/crest 함수를 스냅숏한다. [추출 도구](../../tools/snapshot-td-lobby-throne.py)·[출처/현재 해시](../../assets/shared/td-lobby-throne/provenance.json)·[런타임 모듈](../../src/shared/TDLobbyThroneGeometry.luau). 형상을 다시 그리지 않고 TD의 원래 크기·위치 관계를 유지한다. 최종 Gold 패스의 본체 RGB240/175/50·반사0.18과 청색 Fabric RGB37/62/109를 사용한다. 별도 TD 금속 MaterialVariant/얇은 하이라이트 패스와 미게시 Blender 로비 메시까지 가져왔다는 뜻은 아니다.
+`../throne-defense/src/Server/VisualFactoryLobby.lua`의 `ThroneDais`~`RoyalThroneFinial` 구간과 `VisualFactoryLobbyArchitecture.lua`의 beam/arch/crest 함수를 스냅숏한다. [당시 추출 도구](https://github.com/daniel410/the-last-throne/blob/fc7ee80bfbe073c65a81b2666ef1c8d97d05acca/tools/snapshot-td-lobby-throne.py) · [당시 출처와 해시](https://github.com/daniel410/the-last-throne/blob/fc7ee80bfbe073c65a81b2666ef1c8d97d05acca/assets/shared/td-lobby-throne/provenance.json) · [당시 런타임 모듈](https://github.com/daniel410/the-last-throne/blob/fc7ee80bfbe073c65a81b2666ef1c8d97d05acca/src/shared/TDLobbyThroneGeometry.luau). 형상을 다시 그리지 않고 TD의 원래 크기·위치 관계를 유지한다. 최종 Gold 패스의 본체 RGB240/175/50·반사0.18과 청색 Fabric RGB37/62/109를 사용한다. 별도 TD 금속 MaterialVariant/얇은 하이라이트 패스와 미게시 Blender 로비 메시까지 가져왔다는 뜻은 아니다.
 
 RPG 어댑터는 왕좌 좌표를 평행이동해 새 북쪽 단상에 배치한다. 좌석12×2×8, 등받이11×21×2, 청색 방석/등받이, 양쪽 팔걸이·다리·26높이 장식 기둥·뾰족 왕관을 보존한다. 바깥 성소 아치는 높여 의자와 겹치지 않게 한다. 8단 진입 계단은 .225stud 간격으로 TD 단상 상면1.8stud까지 연결한다. 새 계단은 RPG 로비 보행용이다.
 

@@ -1,7 +1,7 @@
 # Deepwood 확장·성장 투자·탐험 지도·거리 처리
 
 2026-10-29 · TLT-014/015/027/028/031/040/042/050/052/061/084 · ENG/DES/PLAN → QA.
-최신 로컬 시험판 **0.33.5**, 미게시. [빌드](../../../../builds/0.33.5/TheLastThrone-0.33.5.rbxlx) · [입력 커밋·크기·해시](builds.json) · [RPG 조사와 적용 근거](../../../research/2026-10-29-rpg-exploration-and-rendering.md).
+최신 로컬 시험판 **0.33.5**, 미게시. `builds/0.33.5/TheLastThrone-0.33.5.rbxlx` · [입력 커밋·크기·해시](builds.json) · [RPG 조사와 적용 근거](../../../research/2026-10-29-rpg-exploration-and-rendering.md).
 
 ## 바뀐 동작
 

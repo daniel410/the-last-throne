@@ -1,5 +1,7 @@
 # 장비 160종 등급과 영웅 클래스 제한 목록
 
+> 160종 아이콘 제작 당시의 분류와 수치다. 라이브 장비군과 착용 조건은 [현행 네 장비 계열](equipment-four-tier-reorganization-2026-11-09.md)을 따른다.
+
 2026-11-05 · TLT-028/029/052/084 · PLAN/DES → ENG/QA
 
 [160종 통합 화면](../../assets/concepts/2026-11-04-equipment-icons/catalog-160.html)에서 이미지·등급·클래스 제한·이름을 한 표로 확인하고 검색/필터할 수 있다. [동일 JSON](../../assets/concepts/2026-11-04-equipment-icons/catalog-160.json)은 generation.json/manifest의 이미지 메타데이터와 현재 재산정 JSON의 레벨에서 생성했다. 아래 목록은 생성한 아이콘160종이며 게임에160종이 모두 구현됐다는 뜻은 아니다. 기존 Common/Uncommon 및 대장간의 별도 런타임 품목은 이160종에 합산하지 않는다.

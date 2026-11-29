@@ -36,7 +36,7 @@ TD ForestKit 포탈을 제단에 추가했다. 완료자의 에너지에만 Loca
 
 소스 `5fa08e54e51503963e377559c9cd6617946637f8`와VERSION을 커밋/원격 고정한 후 `python3 docs/evidence/deepwood/adventure-0410/build.py`로 **Lobby/Battle 둘 다 성공**했다. 빌드는 `build.json`에 정확한소스커밋·명령·산출물SHA-256·성공/실패를 남기며 기존파일을 덮지 않는다. Roblox 게시/릴리스태그는 이번 범위에 포함하지 않는다. 게시판은0.40.2다. [명령/빌드 SHA-256](build.json) · [전투 부트10검사](battle-bootstrap-result.json). 새TD수녀 모델은LFS 포인터로 커밋됐고 원격 전송1/1·7.8KB 성공을 확인했다.
 
-[로비0.41.0](../../../../builds/0.41.0/TheLastThrone-Lobby-0.41.0.rbxlx) · [전투0.41.0](../../../../builds/0.41.0/TheLastThrone-Battle-0.41.0.rbxlx).
+`builds/0.41.0/TheLastThrone-Lobby-0.41.0.rbxlx` · `builds/0.41.0/TheLastThrone-Battle-0.41.0.rbxlx`.
 
 미검증: 네클래스정상 전투입력으로7스토리완주·실제4인+AI1·모바일/패드·기기성능/네트워크·라이브 저장/재접속·초보자의이해도/재미. 수녀의정식 보행/시전 리그·대표선택UI·모든상태정화·다른동료와복합 편성·Dawnspire 프롤로그 습격/첫만남 연출·Frozen Vale입장은 후속이다. 수용 증거 없이 상위티켓을 완료하지 않는다.
 

@@ -4,7 +4,7 @@
 
 [공식 사례와 에픽별 구현·확장 계획](../../research/2026-11-19-epic-quest-variety.md) · [0.114.0 고정 빌드 기록](build.json)
 
-빌드 소스는 `e7574cafafb6bd8f59999c8d43465806100c37eb`이다. Rojo로 만든 단일 Place는 [TheLastThrone-0.114.0.rbxlx](../../../builds/0.114.0/TheLastThrone-0.114.0.rbxlx)이며 26,641,976바이트다. SHA-256은 `54a9e4ab1baf7ae725800b2ef69dd8331f36c1f90a1e9e0048740fb8166baca9`이다.
+빌드 소스는 `e7574cafafb6bd8f59999c8d43465806100c37eb`이다. Rojo로 만든 단일 Place는 `builds/0.114.0/TheLastThrone-0.114.0.rbxlx`이며 26,641,976바이트다. SHA-256은 `54a9e4ab1baf7ae725800b2ef69dd8331f36c1f90a1e9e0048740fb8166baca9`이다.
 
 ## 정적·계정 회귀
 

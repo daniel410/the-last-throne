@@ -1,5 +1,7 @@
 # 장비160종 재산정 전후 전체표
 
+> 2026-11-05의 장비 예산을 보존한 자료다. 현재 능력치·착용·판매에는 [네 장비 계열 사양](equipment-four-tier-reorganization-2026-11-09.md)을 적용한다.
+
 2026-11-05 · TLT-028/029/052/084 · [산정 근거·효과 계약](equipment-recalculation-2026-11-05.md)
 
 현재 시험 제안: Rare10 / Epic20 / Legendary40 / Unique60. Unique60은 사용자 확정이며 나머지는 시험 기준이다. P=Power %p, A=고정 피해 차감. Unique의 이전 수치는 Lv10 참조이며 현재 수치는 Lv60 산정치다. 런타임 미반영.

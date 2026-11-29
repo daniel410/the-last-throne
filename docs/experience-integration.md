@@ -1,16 +1,16 @@
 # Throne Defense ↔ The Last Throne 독립 Experience·경제 연동 설계
 
-버전 0.25 · 2026-10-28 · [기획 본문](game-design.md) · [결정표](decisions.md)
+TLT-016/041/053 · [결정표](decisions.md) · [게시·검증 상태](production/current-status.md)
 
 ## 1. 현재 제품 경계
 
-The Last Throne은 Throne Defense와 세계관·승인 원본 자산을 공유하지만, **분리된 Roblox Experience**로 공개한다. 각 게임은 자체 공개 페이지, Start Place, DataStore, 상품 영수증 처리와 운영 릴리스를 가진다. 이 문서는 아직 Experience를 만들거나 TD 운영 코드·저장·상품을 바꾸지 않는다.
+The Last Throne은 Throne Defense와 세계관·승인 원본 자산을 공유하지만, **분리된 Roblox Experience**로 공개한다. 각 게임은 자체 공개 페이지, Start Place, DataStore, 상품 영수증 처리와 운영 릴리스를 가진다.
 
 | 영역 | 현재 기준 |
 | --- | --- |
 | 게시 | TD Experience와 The Last Throne Experience를 각각 공개·운영 |
 | 진입 | 각 Experience의 Start Place를 유지. 상호 이동은 선택형 개인 이동 |
-| 게임 데이터 | TD 성장/전투와 RPG 클래스/전직/학습/장비/스토리/Coins를 완전 분리 |
+| 게임 데이터 | TD 성장/전투와 RPG 클래스/전직/학습/장비/스토리/Gold·Diamonds를 분리 |
 | Diamonds·공통 권리 | 별도 서버 권위 지갑과 조정 계약이 검증될 때만 공유; 그 전에는 분리 |
 | 기존 TD | 잔액·구매/수령 권리·성장·복구와 공개 페이지를 보존 |
 | 클래스 | RPG 플레이어 4클래스·8전직 계열. 성녀는 NPC/지원 동료 |
@@ -40,7 +40,7 @@ DataStore는 Experience 단위다. TD와 RPG의 DataStore를 서로 직접 읽�
 | 영역 | 소유 Experience | 쓰기 원칙 |
 | --- | --- | --- |
 | TD 프로필·TD Gold·타워/전투·TD 상품 | Throne Defense | 기존 의미와 복구 경로 보존 |
-| RPG 캐릭터·RPG Coins·장비·스토리·RPG 상품 | The Last Throne | RPG 서버 계약에서만 변경 |
+| RPG 캐릭터·RPG Gold와 Diamonds·장비·스토리·RPG 상품 | The Last Throne | RPG 서버 계약에서만 변경 |
 | 공통 Diamonds·명시 업적/외형·공동 이벤트 | 검증된 외부 권위 서비스가 있을 때만 | 양쪽 서버는 인증된 요청과 처리 ID로만 조정 |
 
 공통 계약이 없는 동안에는 Diamonds·외형·업적·공동 이벤트를 자동 복사, 환전, 재지급하거나 다른 게임에서 소유한 것으로 표시하지 않는다. TD에서 구매한 Developer Product가 RPG에서 자동 사용 가능하다고 가정하지 않는다.
@@ -60,7 +60,7 @@ DataStore는 Experience 단위다. TD와 RPG의 DataStore를 서로 직접 읽�
 ## 5. 도입 순서와 수용
 
 1. TD의 지갑·상품·수령·복구 writer를 읽기 전용으로 감사하고, TD 운영 동작을 변경하지 않는다.
-2. The Last Throne Experience의 독립 DataStore·상품·공개 페이지·테스트 환경을 준비한다.
+2. TLT의 독립 저장소·상품·Place 증거는 [원정 Place 생성](evidence/battle-place-provisioning/README.md)과 [RPG 상품](items-and-monetization.md#rpg-diamonds-robux-상품)에서 확인한다.
 3. 공통 지갑을 원하면 외부 권위 서비스와 양쪽 서버 어댑터를 별도 보안 설계/테스트 환경에서 구현한다. 이 단계 전에는 양쪽 재화를 분리한다.
 4. 개인 Experience 간 이동과 각 게임의 저장 후 이동·실패 재시도·복귀 동선을 게시 테스트에서 검증한다.
 5. 공통 지갑을 활성화하기 전 TD 회귀, RPG 회귀, 동시 소비, 중복 영수증, 장애·재접속 복구 및 외부 서비스 장애를 독립 검증한다.
@@ -74,4 +74,4 @@ DataStore는 Experience 단위다. TD와 RPG의 DataStore를 서로 직접 읽�
 | 영수증/권리 지급 중 종료 | 동일 처리 ID로 결과를 조회·복구하며 새 구매를 요구하지 않음 |
 | 외부 지갑 장애 | 신규 0잔액 저장이나 임의 지급 없이 소비/지급을 제한하고 재시도 안내 |
 
-현재 완료 상태는 **문서상 독립 Experience 전환 결정**뿐이다. 새 Experience 생성, 지갑 서비스, 포털, 영수증 조정, Roblox 게시와 실제 클라이언트 검증은 모두 후속 작업이다.
+게시본과 실제 플레이 확인 범위는 [현재 상태](production/current-status.md)에 기록한다. Experience 간 왕복은 각 게시 테스트 Experience의 Player에서 확인한다. 외부 공통 지갑은 제4절의 수용을 거친다.

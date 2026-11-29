@@ -4,6 +4,8 @@
 
 # The Last Throne RPG 통합 제안서
 
+> 초기 통합 제안이다. 현재 플레이 범위와 인물·사건 순서는 [5에픽 본편](docs/production/campaign-context-review-2026-11-10.md), 제작 기준은 [제품 계약](docs/product-contracts.md)을 따른다.
+
 > **2026-10-30 본편 승인 이력 · TLT-001/065:** 10~15세 대상 [다섯 에픽 모험 줄거리](docs/production/five-epic-adventure-story-2026-10-30.md)를 현재 서사 기준으로 삼는다. Deepwood → Frozen Vale → Ember Caldera → 어두운 숲 → Haunted Graveyard 순서로 Veyr의 침공을 막고 왕관의 심장을 되찾아 완결한다. 기존 심오한 서사/에픽1~4 줄거리 보존 조건과 8에픽 계획보다 이 승인이 우선한다. 아래 과거 기록·상세안은 참고 자료이며 세부 시나리오/성장·보상/게임 반영은 후속이다. 기존 보상 정본과 안정ID는 자동 변경하지 않는다.
 
 게임명: **The Last Throne / 최후의 왕좌**  

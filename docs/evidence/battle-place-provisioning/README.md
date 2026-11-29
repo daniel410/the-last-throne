@@ -26,7 +26,7 @@
 
 ## 0.37.2 빌드와 검증
 
-[Lobby](../../../builds/0.37.2/TheLastThrone-Lobby-0.37.2.rbxlx) · [Battle](../../../builds/0.37.2/TheLastThrone-Battle-0.37.2.rbxlx) · [해시/메타데이터](0372-build.json) · [LFS 입력5개](0372-inputs.json). Rojo7.7.1 빌드 둘 모두 종료0. Git archive는 현재 LFS 내보내기 설정으로 실제 자산을 포함하므로 `git show <commit>:<path>` 포인터의 SHA256와 고정 폴더의 실바이트를 대조했다. 최초 검증 스크립트가 archive를 포인터 텍스트로 가정해 실패한 뒤 실제 방식에 맞게 수정했다. 빌드 자체 실패나 산출물 덮어쓰기는 없다.
+`builds/0.37.2/TheLastThrone-Lobby-0.37.2.rbxlx` · `builds/0.37.2/TheLastThrone-Battle-0.37.2.rbxlx` · [해시/메타데이터](0372-build.json) · [LFS 입력5개](0372-inputs.json). Rojo7.7.1 빌드 둘 모두 종료0. Git archive는 현재 LFS 내보내기 설정으로 실제 자산을 포함하므로 `git show <commit>:<path>` 포인터의 SHA256와 고정 폴더의 실바이트를 대조했다. 최초 검증 스크립트가 archive를 포인터 텍스트로 가정해 실패한 뒤 실제 방식에 맞게 수정했다. 빌드 자체 실패나 산출물 덮어쓰기는 없다.
 
 | 명령/조건 | 결과 |
 | --- | --- |

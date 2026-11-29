@@ -3,7 +3,7 @@
 2026-10-30 · TLT-016/041/047/053/084 · ENG → QA/DIR.
 [이전 실제 Player/설정 증거](../lobby-0360/README.md) · [실행 계약](../../production/lobby-economy-and-expeditions.md) · [고정 입력/해시](build.json) · [LFS 대조](inputs.json).
 
-최신 로컬 빌드는 **0.36.1**, 소스 `0c793a08f52cb4d35a0fd379454e73b7df384180`이다. 소스/VERSION 원격 푸시 뒤 Git archive로 분리하고 매핑 LFS5개를 커밋 포인터와 대조해 Rojo7.7.1로 만들었다. [Lobby](../../../builds/0.36.1/TheLastThrone-Lobby-0.36.1.rbxlx) · [Battle](../../../builds/0.36.1/TheLastThrone-Battle-0.36.1.rbxlx). 미게시·릴리스 태그 없음.
+최신 로컬 빌드는 **0.36.1**, 소스 `0c793a08f52cb4d35a0fd379454e73b7df384180`이다. 소스/VERSION 원격 푸시 뒤 Git archive로 분리하고 매핑 LFS5개를 커밋 포인터와 대조해 Rojo7.7.1로 만들었다. `builds/0.36.1/TheLastThrone-Lobby-0.36.1.rbxlx` · `builds/0.36.1/TheLastThrone-Battle-0.36.1.rbxlx`. 미게시·릴리스 태그 없음.
 
 출발 시 MemoryStore/DataStore가 yield하기 전에 전체 로컬 파티원 영웅을 잠근다. 저장 lease 해제 결과가 불명하면 이전 캐시를 계속 사용하지 않고 같은 계정 소유를 안전하게 재확보한다. 다른 서버가 이미 소유하면 입력을 풀지 않는다. 이전0.36.0의 지갑·상점·원정 구현과 UI는 유지한다.
 

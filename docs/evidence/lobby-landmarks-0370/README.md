@@ -3,7 +3,7 @@
 2026-10-30 · TLT-011/028/040/041/042/053/084 · DES/ENG → QA/DIR.
 [컨셉 적용/조사](../../research/2026-10-30-dawnspire-facilities.md) · [재화·원정 계약](../../production/lobby-economy-and-expeditions.md).
 
-최신 로컬 시험판은 **0.37.1**, 소스 `17f49ee8f77af2bbd0bfeb72181597e50711d199`이다. [Lobby](../../../builds/0.37.1/TheLastThrone-Lobby-0.37.1.rbxlx) · [Battle](../../../builds/0.37.1/TheLastThrone-Battle-0.37.1.rbxlx) · [최신 빌드/해시](0371-build.json) · [매핑 LFS5파일 대조](0371-inputs.json). 미게시·릴리스 태그 없음. 이전0.37.0의 [메타데이터](build.json)/[입력](inputs.json)도 보존한다.
+최신 로컬 시험판은 **0.37.1**, 소스 `17f49ee8f77af2bbd0bfeb72181597e50711d199`이다. `builds/0.37.1/TheLastThrone-Lobby-0.37.1.rbxlx` · `builds/0.37.1/TheLastThrone-Battle-0.37.1.rbxlx` · [최신 빌드/해시](0371-build.json) · [매핑 LFS5파일 대조](0371-inputs.json). 미게시·릴리스 태그 없음. 이전0.37.0의 [메타데이터](build.json)/[입력](inputs.json)도 보존한다.
 
 ## 변경과 조작
 

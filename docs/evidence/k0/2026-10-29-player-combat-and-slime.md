@@ -31,7 +31,7 @@
 
 ## 0.18.10 고정 빌드와 실제 Player 재검증
 
-입력 소스는 `a054243d2ce4d4c4aa49075f36525e5869afa2f8`, `VERSION=0.18.10`이다. Rojo 7.7.1로 만든 로컬 빌드의 크기는 907,341 bytes, SHA-256은 `e7e0fdf6ce5ae63ab0be90afa6b06e65515960abbda0449def27a4d90c662b00`이다. 빌드 전 소스 커밋과 `origin/main`의 일치를 확인했다. [빌드 파일](../../../builds/0.18.10/TheLastThrone-0.18.10.rbxlx)은 Git에서 제외된 로컬 산출물이다.
+입력 소스는 `a054243d2ce4d4c4aa49075f36525e5869afa2f8`, `VERSION=0.18.10`이다. Rojo 7.7.1로 만든 로컬 빌드의 크기는 907,341 bytes, SHA-256은 `e7e0fdf6ce5ae63ab0be90afa6b06e65515960abbda0449def27a4d90c662b00`이다. 빌드 전 소스 커밋과 `origin/main`의 일치를 확인했다. `builds/0.18.10/TheLastThrone-0.18.10.rbxlx`은 Git에서 제외된 로컬 산출물이다.
 
 - 고정 빌드의 격리 Studio 서버 fixture: `tests/k0-basic-attacks-native.luau` 466개, `tests/k0-timing-native.luau` 106개, `tests/k0-build-smoke.luau` 458개 통과. 각 명령 종료 0, smoke의 실패 및 수집 런타임 오류 0이다. [서버](slime-01810-server.log) · [타이밍](slime-01810-timing.log) · [smoke](slime-01810-smoke.log). 모두 Player 0명의 서버 검사이며, 다른 플레이어와 Rapid Fire 후속 화살은 fixture 조건에서 확인했다.
 - 독립 비게시 Studio Play의 R15 Player 1명이 도구로 보낸 PC 입력으로 Knight를 조작했다. 시험 서버에서 부모 HP를 75, Player HP를 1000으로 설정하고 기본 공격을 1회 입력하자 시퀀스 1에서 생성된 작은 슬라임 두 마리는 각각 HP 55/55, 크기 0.5로 살아 있었다. 두 번째 공격 시퀀스 2에서는 두 자식이 피해를 받고 사망했다. 자식 생존 및 이후 공격 가능 여부를 실제 Player 경로로 확인한 결과다.

@@ -35,7 +35,7 @@ Blender MCP 내부 API로 새 무기 검토 씬을 가져오기/배치/저장했
 
 ## 빌드와 남은 수용
 
-VERSION0.44.0/소스30074afc2fbc68d7c7c885ef80808333ce9d2c63을 고정해 Rojo7.7.1로 Lobby/Battle을 만들었다. [build.json](build.json)에 명령·산출물 SHA-256·입력 LFS7개를 기록했다. 소스 main 푸시와 새 LFS3개/62MB 전송 및 원격 커밋 일치를 확인했다. [Lobby](../../../builds/0.44.0/TheLastThrone-Lobby-0.44.0.rbxlx) / [Battle](../../../builds/0.44.0/TheLastThrone-Battle-0.44.0.rbxlx). 로컬 시험판이며 이번 작업은 Roblox 게시/릴리스 태그를 만들지 않는다.
+VERSION0.44.0/소스30074afc2fbc68d7c7c885ef80808333ce9d2c63을 고정해 Rojo7.7.1로 Lobby/Battle을 만들었다. [build.json](build.json)에 명령·산출물 SHA-256·입력 LFS7개를 기록했다. 소스 main 푸시와 새 LFS3개/62MB 전송 및 원격 커밋 일치를 확인했다. `builds/0.44.0/TheLastThrone-Lobby-0.44.0.rbxlx` / `builds/0.44.0/TheLastThrone-Battle-0.44.0.rbxlx`. 로컬 시험판이며 이번 작업은 Roblox 게시/릴리스 태그를 만들지 않는다.
 
 실제 게시 RPG 클라이언트의 메시/오디오 권한, 물리적 청취, Lv1 솔로 정상7스토리 전투 시간·사망률,4인+AI1/저사양 FPS, 실제 Gold 구매/판매 입력·모바일 화면, 주관적 무기 자연스러움·최종 미술 수용은 미검증이다. 자동 엔진 fixture의 fake Player/스냅샷은 실제 계정 저장/입력 수용을 대신하지 않는다. 다음 QA/디자인/기획은 이 조건을 같은 고정 빌드로 확인한다.
 

@@ -1,6 +1,6 @@
 # The Last Throne 실행 백로그
 
-2026-11-11 문서 정리. 아래 상세 문서의 과거 기준/상태는 [현재 제품 계약](docs/product-contracts.md)과 최신 작업 증거를 함께 확인한다. 작업ID·수용 조건·게이트 원문은 보존했다. 문서 정리로 티켓 상태를 변경하지 않았다.
+작업ID, 담당, 선행과 수용 조건을 찾는 색인이다. 상태 갱신은 [상태 기준](docs/tasks/03.md)을 따른다.
 
 [현재 상태](docs/production/current-status.md) · [결정 조회](docs/decisions.md)
 

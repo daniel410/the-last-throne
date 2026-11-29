@@ -15,8 +15,8 @@
 
 소스 `2ed79d2b482c115a88f444e566c8ac9fd7d84376`와 VERSION0.43.0을 커밋/원격 고정한 다음 `python3 docs/evidence/npc-cast-0430/build.py`로 두 산출물을 만들었다. Git archive에서 HEAD 입력을 고정하고 정본이 참조한 LFS 자산의 SHA256을 검증해 물질화했다. [명령/크기/해시/성공](build.json).
 
-- [Lobby 0.43.0](../../../builds/0.43.0/TheLastThrone-Lobby-0.43.0.rbxlx): `run-in-roblox --place builds/0.43.0/TheLastThrone-Lobby-0.43.0.rbxlx --script tests/npc-bootstrap-native.luau` **97검사 통과**. [결과](lobby-bootstrap-result.json)·[로그](lobby-bootstrap.log).
-- [Battle 0.43.0](../../../builds/0.43.0/TheLastThrone-Battle-0.43.0.rbxlx): 같은검사에Battle 경로 지정, **94검사 통과**. [결과](battle-bootstrap-result.json)·[로그](battle-bootstrap.log).
+- `builds/0.43.0/TheLastThrone-Lobby-0.43.0.rbxlx`: `run-in-roblox --place builds/0.43.0/TheLastThrone-Lobby-0.43.0.rbxlx --script tests/npc-bootstrap-native.luau` **97검사 통과**. [결과](lobby-bootstrap-result.json)·[로그](lobby-bootstrap.log).
+- `builds/0.43.0/TheLastThrone-Battle-0.43.0.rbxlx`: 같은검사에Battle 경로 지정, **94검사 통과**. [결과](battle-bootstrap-result.json)·[로그](battle-bootstrap.log).
 - 두 실제 산출물의 역할별 초기화,30종서버 템플릿, 대화Remote, Deepwood NPC15개, 로비6명+대장장이·기존서비스 입력 연결, 모든클라이언트/서버 모듈 컴파일을 확인했다. 실제 Player 입력·게시·저장 수용으로 해석하지 않는다. [검사 입력해시/조건](bootstrap-test-manifest.json).
 - [최초 엔진 외형 검토](native-initial-lineup.png) 후 Sphere SpecialMesh와 복장 세부를 수정했다. [최종 근접 화면](native-final-closeup.png)은 실제 native 원형이며 생성된 컨셉 PNG와 완성도 차이를 확인할 수 있다.
 

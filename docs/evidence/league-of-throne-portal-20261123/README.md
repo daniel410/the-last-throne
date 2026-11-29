@@ -2,14 +2,14 @@
 
 2026-11-23 · TLT-023 / TLT-060 · 구현 → QA
 
-[Experience 이동 계약](../../experience-integration.md#dawnspire--league-of-throne) · [포탈 표시 조사](../../research/2026-11-23-lobby-travel-portal.md)
+[Experience 이동 계약](../../experience-integration.md#dawnspire--league-of-throne--throne-defense) · [포탈 표시 조사](../../research/2026-11-23-lobby-travel-portal.md)
 
 Creator Dashboard에서 League of Throne의 Experience `10778387851`과 시작 Place `100539309098013`을 확인했다. 확인 당시 게임 접근은 **Private**이었다. [목적지 대시보드](https://create.roblox.com/dashboard/creations/experiences/10778387851/places/100539309098013/configure)
 
 ## 빌드
 
 - 버전 `0.115.63`, 소스 `368ee315e79a69eef0835a8e30e451274fc1d33c`
-- `python3 tools/build-game.py --source 368ee315 --record <build.json>` 및 Rojo 7.7.1로 생성한 단일 Place. [TheLastThrone-0.115.63.rbxlx](../../../builds/0.115.63/TheLastThrone-0.115.63.rbxlx)
+- `python3 tools/build-game.py --source 368ee315 --record <build.json>` 및 Rojo 7.7.1로 생성한 단일 Place. `builds/0.115.63/TheLastThrone-0.115.63.rbxlx`
 - 26,875,130 bytes, SHA-256 `ad1e6609c2d76c21963487fd8f08843df57896ca304790c34d732e0b50ff233b`
 
 ## 검증

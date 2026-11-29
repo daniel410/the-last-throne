@@ -9,7 +9,7 @@
 사용자는 승인 후드 r3 방향으로 나머지 장비를 제작하고, 아이콘160종과 착용3D도 만들도록 요청했다. 이후 **컨셉 이미지부터 먼저** 만들도록 제작 순서를 바꿨다. 이 묶음은 그 선행 컨셉 단계다.
 
 - 현재 비교 보드40장: 공통11·기사8·엘프7·드워프7·마법사7. 한 장마다 Rare/Epic/Legendary/Unique4개, 총160개 등급 외형 컨셉이다.
-- 신규39장 + [승인된 Wayfarer Hood r3](../2026-11-08-rarity-shapes-v2/hood-comparison-r3.png) 복사1장이다. 수정 과정의20장은 `archive/`에 별도 보존했다. 60장을 최종 품목 수로 세지 않는다.
+- 신규39장 + [승인된 Wayfarer Hood r3](https://github.com/daniel410/the-last-throne/blob/21f35ef42a02e06cad52666434ee398706732502/assets/concepts/2026-11-08-rarity-shapes-v2/hood-comparison-r3.png) 복사1장이다. 수정 과정의20장은 `archive/`에 별도 보존했다. 60장을 최종 품목 수로 세지 않는다.
 - 내장 `image_gen` 사용. 최종 생성 프롬프트는 `generation.json`의 품목별 `prompt`, 후드 원본 입력은 이전 폴더의 `prompt-r3.txt`다. 생성 도구의 원본 절대 경로는 provenance로만 기록하며 갤러리는 저장소 상대 경로로 동작한다.
 - **개별 투명 아이콘160개·실제3D 메시·장착·Studio·빌드·게시는 아직 아니다.** 생성 보드는 Blender Standard 렌더도 아니다. 게임 VERSION/안정ID·수치·드롭·보유품은 변경하지 않았다.
 

@@ -27,7 +27,7 @@
 
 ## 후드 파일럿
 
-[최신 비교 시안 r3](../../assets/concepts/2026-11-08-rarity-shapes-v2/hood-comparison-r3.png) · [수정 입력/출처](../../assets/concepts/2026-11-08-rarity-shapes-v2/manifest-r3.json) · [금속 전환 r2](../../assets/concepts/2026-11-08-rarity-shapes-v2/hood-comparison-r2.png) · [이전 시안 보존](../../assets/concepts/2026-11-08-rarity-shapes-v2/hood-comparison.png)
+[최신 비교 시안 r3](https://github.com/daniel410/the-last-throne/blob/21f35ef42a02e06cad52666434ee398706732502/assets/concepts/2026-11-08-rarity-shapes-v2/hood-comparison-r3.png) · [수정 입력/출처](https://github.com/daniel410/the-last-throne/blob/21f35ef42a02e06cad52666434ee398706732502/assets/concepts/2026-11-08-rarity-shapes-v2/manifest-r3.json) · [금속 전환 r2](https://github.com/daniel410/the-last-throne/blob/21f35ef42a02e06cad52666434ee398706732502/assets/concepts/2026-11-08-rarity-shapes-v2/hood-comparison-r2.png) · [이전 시안 보존](https://github.com/daniel410/the-last-throne/blob/21f35ef42a02e06cad52666434ee398706732502/assets/concepts/2026-11-08-rarity-shapes-v2/hood-comparison.png)
 
 - Rare: 낮고 둥근 가죽 여행 후드.
 - Epic: 사용자 피드백으로 뾰족한 꼭대기를 제거한 낮고 둥근 후드. 여러 겹 측면과 은색 이마 보강으로 Rare와 구분한다.

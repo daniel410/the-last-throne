@@ -13,7 +13,7 @@
 | 일반 | Venomcoil Centipede | [VenomcoilCentipede.png](VenomcoilCentipede.png) |
 | 보스 | Widow Queen | [WidowQueen.png](WidowQueen.png) |
 | 보스 | Ancient Hollowbark | [AncientHollowbark.png](AncientHollowbark.png) |
-| 보스 | Venomcoil King | [VenomcoilKing.png](VenomcoilKing.png) |
+| 보스 | Venomcoil King | [VenomcoilKing.png](https://github.com/daniel410/the-last-throne/blob/21f35ef42a02e06cad52666434ee398706732502/assets/concepts/2026-11-07-gloamwood-individuals-v1/VenomcoilKing.png) |
 
 일괄 전달: [8개 PNG ZIP](gloamwood-8-transparent-png.zip).
 

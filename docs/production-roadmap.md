@@ -1,5 +1,7 @@
 # The Last Throne 제작 로드맵·작업 패키지·검증 기준
 
+> 초기 제작량 산정과 수용 제안이다. 현재 단계·게이트는 [개발 계획](../plan.md), 작업ID·담당·선행은 [백로그](../backlog.md)를 사용한다.
+
 버전0.24 · 2026-10-27 · [기획 본문](game-design.md) · [전직·스킬트리](class-advancement-and-skill-trees.md) · [Experience·공통 지갑 연동](experience-integration.md) · [마법 분류·학습](magic-schools-and-learning.md)
 
 > 2026-10-28 v0.25 통합 실행 기준은 [plan.md](../plan.md)와 [backlog.md](../backlog.md)에 정리했다. 이 문서의 G0~G8와 TLT-001~024 의미를 보존하고 후속 작업을 연결한다. 여섯 역할은 [agent.md](../agent.md), 언어는 한국어 개발 문서/영어 게임을 따른다. 아래 과거의 ‘현지화’는 현재 en-US 제작/검수로 해석한다.
