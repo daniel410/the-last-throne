@@ -1,56 +1,103 @@
--- Level-free higher difficulties retain server-owned story and clear eligibility.
-local R=dofile('src/server/Inventory/InventoryRules.luau')
-local C=dofile('src/shared/ItemCatalog.luau')
-local A=dofile('src/shared/AdventureRules.luau')
-local D=dofile('src/shared/Difficulty.luau')
-local Content=dofile('src/shared/CampaignContent.luau')
-local P=dofile('src/shared/DeepwoodProgress.luau')
-local n=0
-local function check(v,label)n=n+1;assert(v,label)end
-local function eq(a,b,label)check(a==b,label)end
-local function new()return assert(R.addHero(R.new(42),'hero','knight',C))end
-local hero=new().heroes.hero
-for _,mode in ipairs({'Hard','Insane','Hell'})do
- local ok,reason=D.allowed(hero,'DW-01',mode)
- check(mode=='Hard' and ok or mode~='Hard' and not ok and reason=='PreviousDifficulty','only Insane/Hell require previous clear '..mode)
+-- Level-free admission still requires progress in the selected difficulty.
+local Inventory = dofile('src/server/Inventory/InventoryRules.luau')
+local Items = dofile('src/shared/ItemCatalog.luau')
+local Adventure = dofile('src/shared/AdventureRules.luau')
+local Difficulty = dofile('src/shared/Difficulty.luau')
+local Content = dofile('src/shared/CampaignContent.luau')
+local Progress = dofile('src/shared/DeepwoodProgress.luau')
+local GrowthBudget = dofile('src/shared/CampaignGrowthBudget.luau')
+local higherModes = {'Hard', 'Insane', 'Hell'}
+local previousMode = {Insane = 'Hard', Hell = 'Insane'}
+local checks = 0
+
+local function check(condition, label)
+ checks = checks + 1
+ assert(condition, label)
 end
--- Level-free admission applies to every combat mission and pinned balance version.
-for _,c in ipairs(Content.chapters)do if D.combat(c)then
- for _,mode in ipairs({'Hard','Insane','Hell'})do
-  local candidate=new();local h=candidate.heroes.hero
-  h.deepwood=P.new();h.deepwood.main=D.requiredMain(c)
-  h.expeditions={version=1,clears={[c.id]={Easy=true,Hard=true,Insane=true}},cacheProgress={}}
-  eq(D.requiredLevel(c,mode),0,'no mission-level floor '..c.id..' '..mode)
-  check(D.allowed(h,c.id,mode),'level one qualifies after story and prior clear '..c.id..' '..mode)
-  h.expeditions.clears[c.id]={}
-  local ok,reason=D.allowed(h,c.id,mode)
-  check(mode=='Hard' and ok or mode~='Hard' and not ok and reason=='PreviousDifficulty','Hard unlocked, upper gates preserved '..c.id..' '..mode)
-  if D.requiredMain(c)>0 then
-   h.deepwood.main=0
-   ok,reason=D.allowed(h,c.id,mode)
-   check(not ok and reason=='StoryLocked','story still required '..c.id..' '..mode)
+
+local function newProfile()
+ return assert(Inventory.addHero(Inventory.new(42), 'hero', 'knight', Items))
+end
+
+-- Build valid saved journals through the same objective transitions used in play.
+-- A higher main counter alone would leave the required clear and objective records missing.
+local journals = {[0] = assert(Progress.enableExpansion(Progress.new()))}
+for index, chapter in ipairs(Content.mainChapters) do
+ local journal = journals[index - 1]
+ for _, goal in ipairs(chapter.goals) do
+  if Progress.required(journal, goal) then
+   local activity = goal.activity
+   local steps = activity and activity.finish and {activity.finish} or activity and activity.steps or {false}
+   for _, step in ipairs(steps) do
+    local choice = step and step.choices and (step.solution or step.choices[1].id) or goal.choice and 'shared' or nil
+    journal = assert(Progress.apply(journal, chapter.id, goal.id, choice, step and step.id or nil))
+   end
   end
  end
-end end
-for _,mode in ipairs({'Hard','Insane','Hell'})do
- local candidate=new();local h=candidate.heroes.hero
- h.expeditions={version=1,clears={['DW-01']=mode=='Hard' and {} or {Hard=true,Insane=true}},cacheProgress={}}
- for version=1,D.version do
-  local admitted=assert(A.begin(candidate,'hero','DW-01',mode,'level_free',candidate.revision,R,C,version))
-  check(D.verifyRun(admitted.heroes.hero,{id='level_free',missionId='DW-01',difficultyId=mode,rulesVersion=version}),'level one enters and rejoins pinned version '..version..' '..mode)
-  eq(admitted.heroes.hero.level,1,'admission preserves level')
- end
+ check(journal.main == index and journal.clears[chapter.id], 'valid main-story checkpoint: ' .. chapter.id)
+ journals[index] = journal
 end
-for _,c in ipairs(Content.chapters)do
- eq(D.requiredLevel(c,'Easy',15),D.entry(c,15),'saved Easy mission gate preserved '..c.id)
- eq(D.requiredLevel(c,'Easy'),dofile('src/shared/CampaignGrowthBudget.luau').entryLevel(c),'Easy gate follows new growth '..c.id)
- if not D.combat(c)then
-  for _,mode in ipairs({'Hard','Insane','Hell'})do
-   local ok,why=D.allowed(hero,c.id,mode)
-   check(not ok and why=='CombatMissionOnly','noncombat restriction preserved '..c.id..' '..mode)
+
+local noncombatChapters = 0
+for _, chapter in ipairs(Content.chapters) do
+ local required = Difficulty.requiredMain(chapter)
+ if not chapter.side and not Difficulty.combat(chapter) then
+  noncombatChapters = noncombatChapters + 1
+ end
+ for _, mode in ipairs(higherModes) do
+  local profile = newProfile()
+  local hero = profile.heroes.hero
+  local expedition = hero.expeditions
+  local prior = previousMode[mode]
+  local label = mode .. ' ' .. chapter.id
+  expedition.modeJournals[mode] = journals[required]
+  if prior then
+   expedition.clears[chapter.id] = {[prior] = true}
+  end
+
+  check(Inventory.validate(profile, Items), 'valid admission fixture: ' .. label)
+  check(Difficulty.requiredLevel(chapter, mode) == 0, 'no hero-level floor: ' .. label)
+  check(Difficulty.allowed(hero, chapter.id, mode), 'Lv1 qualifies with story and difficulty prerequisites: ' .. label)
+
+  if required > 0 then
+   expedition.modeJournals.Easy = journals[required]
+   expedition.modeJournals[mode] = journals[required - 1]
+   local allowed, reason = Difficulty.allowed(hero, chapter.id, mode)
+   check(not allowed and reason == 'StoryLocked', 'Easy progress cannot supply the selected mode story prerequisite: ' .. label)
+   expedition.modeJournals[mode] = journals[required]
+   expedition.modeJournals.Easy = journals[0]
+  end
+
+  expedition.clears[chapter.id] = nil
+  local unrelated = chapter.id == 'DW-01' and 'DW-02' or 'DW-01'
+  expedition.clears[unrelated] = {Hard = true, Insane = true}
+  local allowed, reason = Difficulty.allowed(hero, chapter.id, mode)
+  if prior then
+   check(not allowed and reason == 'PreviousDifficulty', 'previous difficulty must be cleared on the same mission: ' .. label)
+  else
+   check(allowed, 'Hard requires no previous difficulty clear: ' .. label)
   end
  end
+ check(Difficulty.requiredLevel(chapter, 'Easy', 15) == Difficulty.entry(chapter, 15), 'legacy Easy level floor: ' .. chapter.id)
+ check(Difficulty.requiredLevel(chapter, 'Easy') == GrowthBudget.entryLevel(chapter), 'current Easy level floor: ' .. chapter.id)
 end
-local ok,why=D.allowed(hero,'DW-01','Nightmare')
-check(not ok and why=='InvalidMission','unsupported mode rejected')
-print('Difficulty level-free admission: '..n..' checks passed')
+check(noncombatChapters > 0, 'upper-mode admission includes noncombat main chapters')
+
+for _, mode in ipairs(higherModes) do
+ local profile = newProfile()
+ local prior = previousMode[mode]
+ if prior then
+  profile.heroes.hero.expeditions.clears['DW-01'] = {[prior] = true}
+ end
+ for version = 1, Difficulty.version do
+  local admitted = assert(Adventure.begin(profile, 'hero', 'DW-01', mode, 'level_free', profile.revision, Inventory, Items, version))
+  local hero = admitted.heroes.hero
+  local run = {id = 'level_free', missionId = 'DW-01', difficultyId = mode, rulesVersion = version}
+  check(Difficulty.verifyRun(hero, run), 'Lv1 can enter and rejoin: ' .. mode .. ' rule ' .. version)
+  check(hero.level == 1, 'admission preserves hero level')
+ end
+end
+
+local allowed, reason = Difficulty.allowed(newProfile().heroes.hero, 'DW-01', 'Nightmare')
+check(not allowed and reason == 'InvalidMission', 'unsupported mode rejected')
+print('Difficulty level-free admission: ' .. checks .. ' checks passed')

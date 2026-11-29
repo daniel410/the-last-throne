@@ -12,7 +12,7 @@
 - 저장소의 기존 Markdown 1,414개에서 링크, 제목 앵커, 반복 문단을 정적으로 검사했다. 정리 대상 본문은 현행 계약과 관련 결정·소스·검증 기록을 대조했다. 기준 커밋에서는 추적 대상 경로 24개와 제목 앵커 2개가 끊겼고 정리 후 검사에서 모두 해소했다. 저장소 외부 사이트와 형제 저장소 107개 경로는 별도 범위다.
 - 후반 26개 문서의 제목·목표표·영어 원고·완료 결과와 기존 증거 문서 본문을 전후 대조했다. 갱신한 고정 Git 링크의 커밋·경로를 `git cat-file`로 확인했다. `git diff --cached --check`를 통과했다.
 - Lua 5.5.1에서 경제·초회 Diamonds·보상 배율·Gold·4난이도 진행과 이관·Robux 영수증·리셋·전직·스킬·스탯의 기존 11개 테스트가 통과했다. 합계 20,949개 검사를 통과했으며, 초회 Diamonds 검사는 3,180개였다. 소스 카탈로그의 3/5/7/10 Diamonds와 영웅당 875개·4영웅 총 3,500개, RPG 상품 ID, 첫 임무 입장 및 Lv1/5/10 슬롯을 직접 대조했다.
-- `lua tests/difficulty-level-free.spec.lua`는 현행과 수정 전 커밋 `672821d4`의 분리 실행에서 모두 24행의 구 캠페인 저널 대역이 `CampaignModeProgress`의 `Incompatible` 검증에 걸려 중단됐다. 현행 4난이도 진행 검사는 통과했다.
+- `lua tests/difficulty-level-free.spec.lua`는 현행과 수정 전 커밋 `672821d4`의 분리 실행에서 모두 24행의 구 캠페인 저널 대역이 `CampaignModeProgress`의 `Incompatible` 검증에 걸려 중단됐다. 현행 4난이도 진행 검사는 통과했다. [후속 입장 검사 수정과 재검증](../difficulty-admission-regression-20261129/README.md)
 
 미검증은 Studio·게시 클라이언트·실계정 구매·실기기·사용자 수용이다. 이번 작업은 Markdown으로 한정했으며 게임 소스·VERSION·태그·Roblox 게시와 기존 티켓 수용 상태는 유지했다.
 
