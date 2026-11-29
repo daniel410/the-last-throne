@@ -1,0 +1,13 @@
+{
+  "version": "0.117.23",
+  "sourceCommit": "a4f1d9f1b7179dc287a78b88a3933b69d1b63e49",
+  "published": false,
+  "releaseTag": null,
+  "lfsVerifiedCount": 24,
+  "output": {
+    "path": "builds/0.117.23/TheLastThrone-0.117.23.rbxlx",
+    "sha256": "9c8cf523a9f7bf15f39bbc6c6ebd53dc58c1fbe7aa4ccc7d21fa3a0134c819f9",
+    "bytes": 27629873,
+    "status": "success"
+  }
+}

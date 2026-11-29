@@ -416,16 +416,16 @@ return {
 		equal(state.character:GetAttribute("K0DodgeSeq"), 2, "valid second tap increments the sequence")
 		equal(state.dodge.kind, "SideRoll", "second tap rolls")
 		equal(state.dodge.side, -1, "the roll follows the selected side")
+		local rollOrigin = state.root.Position
 		intent(state, "Dodge", rollAt + 0.01)
 		equal(state.character:GetAttribute("K0DodgeSeq"), 2, "a third quick tap cannot restart the roll")
 
 		-- One late heartbeat consumes the remaining roll distance and exits Dodge.
 		local resetAt = rollAt + dodgeConfig.duration + 0.01
-		local beforeFinalStep = state.root.Position
 		frame(resetAt, resetAt - rollAt)
 		equal(state.mode, "Idle", "late heartbeat finishes the roll")
 		local rollEnd = state.root.Position
-		near((rollEnd - beforeFinalStep).Magnitude, dodgeConfig.sideRoll.distance, "late heartbeat applies full server roll", 0.002)
+		near((rollEnd - rollOrigin).Magnitude, dodgeConfig.sideRoll.distance, "late heartbeat completes the full server roll", 0.002)
 		intent(state, "Dodge", resetAt + 0.01)
 		equal(state.root.Position, rollEnd, "next input preserves the server-approved endpoint")
 		equal(state.character:GetAttribute("K0DodgeSeq"), 3, "dodge becomes available again when the roll ends")

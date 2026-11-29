@@ -12,6 +12,6 @@
 
 [탐색 저장 검사](../../../tests/campaign-save-latency.spec.lua) · [복귀 장애 검사](../../../tests/expedition-outage.spec.lua) · [공격 시작 Studio 검사](../../../tests/k0-enemy-attack-start-native.luau) · [사족보행 Studio 검사](../../../tests/td-quadrupeds-native.luau) · [네 종 실제 교전 결과](quadruped-play.json)
 
-기존 광역 `k0-timing-native.luau` 실행에서 0.117.21과 0.117.22 모두 같은 18개 사례가 실패했다. 이전 Player 대역의 누락 메서드와 회피·입력 버퍼 기대치 사례가 포함되며, 이들에 대한 수용 판정은 보류했다. 별도 Studio 기본 공격 시작 검사는 통과했다.
+기존 광역 `k0-timing-native.luau` 실행에서 0.117.21과 0.117.22 모두 같은 18개 사례가 실패했다. 이전 Player 대역의 누락 메서드와 회피·입력 버퍼 기대치 사례가 포함되며, 이들에 대한 수용 판정은 보류했다. 별도 Studio 기본 공격 시작 검사는 통과했다. 2026-11-29 후속 변경으로 타이밍 사례 39개를 모두 통과했다. [후속 검증](../k0-timing-recovery-20261129/README.md)
 
 QA 후속은 게시 테스트 환경의 DataStore·MemoryStore·Teleport 실제 장애 복구와 실기기 시각 수용이다. Roblox Place 게시는 진행하지 않았다.

@@ -1,0 +1,25 @@
+{
+  "0.117.22": {
+    "pass": false,
+    "checks": 121,
+    "players": 0,
+    "sourceTailOnly": true,
+    "cases": 39,
+    "failures": [
+      "dodge-sequence-advances-only-on-accepted-dodges: RunScript:30: next input preserves the server-approved endpoint: expected 9986, 1000, 10003.5, actual 9999.7451171875, 1000, 10003.5"
+    ]
+  },
+  "0.117.23": {
+    "pass": true,
+    "checks": 123,
+    "players": 0,
+    "sourceTailOnly": true,
+    "cases": 39,
+    "failures": []
+  },
+  "dodgeDoubleTapNative": {
+    "error": "",
+    "pass": true,
+    "checks": 11544
+  }
+}
