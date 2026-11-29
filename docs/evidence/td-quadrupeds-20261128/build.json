@@ -1,0 +1,18 @@
+{
+  "version": "0.117.21",
+  "sourceCommit": "f6b8ae84c550023dc6bcba7283d152ec95dee1f9",
+  "published": false,
+  "releaseTag": null,
+  "rojoVersion": "Rojo 7.7.1",
+  "output": {
+    "path": "builds/0.117.21/TheLastThrone-0.117.21.rbxlx",
+    "sha256": "e38b41661edcd48cfaa9851962adde79bf7084687827879a313ae2560d2a1f5a",
+    "bytes": 27628842,
+    "status": "success"
+  },
+  "quadrupedLfs": {
+    "path": "assets/shared/td-quadrupeds-20261128/runtime.rbxm",
+    "sha256": "9eb0afd104f4536a9e758095fae03b826d7398d41ea5e2576e8514b31380fdd4",
+    "bytes": 69927
+  }
+}

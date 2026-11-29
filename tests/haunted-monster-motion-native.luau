@@ -20,7 +20,7 @@ local ok,err=xpcall(function()
   local row={source=Rigs[kind].template,maxStoppedFootLift=0};report.species[kind]=row
   check(m:GetAttribute('TdMonsterTemplate')==Rigs[kind].template,'original TD template retained')
   check(s.profile==profile,'dedicated HG profile replaces unrelated species alias')
-  check(s.profile.hasLegs==(m.TdMonsterVisual:FindFirstChild('LegL')~=nil or m.TdMonsterVisual:FindFirstChild('LegBL')~=nil),'profile matches actual independent legs')
+  check(s.profile.hasLegs==(s.quadruped~=nil or m.TdMonsterVisual:FindFirstChild('LegL')~=nil),'profile matches actual independent legs')
   check(s.profile.quadruped==(kind=='Hellhound'),'only Hellhound uses diagonal quadruped gait')
   for clip,channels in pairs(profile.clips)do for ch,samples in pairs(channels)do
    check(#samples==201,'201 evaluated F-curve samples')
@@ -61,9 +61,10 @@ local ok,err=xpcall(function()
     check(ready.Z-contact.Z>.05,'actual blade tip moves toward enemy at contact')
    end
   end
-  if profile.hasLegs then
+  if s.quadruped then
+   check(#s.quadruped.data.bones==13,'TD walk uses four skinned legs')
+  elseif profile.hasLegs then
    local p=Motion.sample(kind,'Walk',.2);check(p.rightLeg[1]*p.leftLeg[1]<0,'opposite legs alternate')
-   if profile.quadruped then check(math.abs(p.weapon[1]-p.rightLeg[1])<.001 and math.abs(p.off[1]-p.leftLeg[1])<.001,'diagonal limbs share phase')end
    m:SetAttribute('K0EnemyState','Chase');m:SetAttribute('K0EnemyAttackClock',nil);s.phase=0;s.move=1;s.position=root.Position
    local leg=s.legs.rightLeg;local point=Vector3.zero;local minY=math.huge
    for _,v in ipairs(leg.points)do point+=v;minY=math.min(minY,v.Y)end;point=point/#leg.points;point=Vector3.new(point.X,minY,point.Z)

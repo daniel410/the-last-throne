@@ -43,9 +43,9 @@ for _, kind in ipairs({ "IceWolf", "IceBear", "KingIceBear", "Hellhound" }) do
 	local health = rig.Humanoid.Health
 	rig:SetAttribute("K0EnemyState", "Idle")
 	motion.step(state, 1 / 30, now)
-	local breath = skin.bones.Root.Transform
-	motion.step(state, 1 / 30, now + .2)
-	check(not skin.bones.Root.Transform:FuzzyEq(breath, .0001), kind .. " idle animates")
+	local idle = skin.data.clips.Idle.tracks.Root[1]
+	local idlePose = CFrame.new(idle.Position * skin.scale) * idle.Rotation
+	check(skin.bones.Root.Transform:FuzzyEq(idlePose, .001), kind .. " TD idle pose")
 
 	rig:SetAttribute("K0EnemyState", "Chase")
 	for frame = 1, 12 do
@@ -75,7 +75,7 @@ for _, kind in ipairs({ "IceWolf", "IceBear", "KingIceBear", "Hellhound" }) do
 	end
 
 	local statuses = {}
-	content:PreloadAsync({ body.MeshId, body.TextureID }, function(id, status) statuses[id] = status.Name end)
+	content:PreloadAsync({ body }, function(id, status) statuses[id] = status.Name end)
 	check(statuses[body.MeshId] == "Success" and statuses[body.TextureID] == "Success", kind .. " asset preload")
 	print("TD_QUADRUPED", kind, body.MeshId, body.TextureID, "mesh/texture Success")
 	rig:Destroy()

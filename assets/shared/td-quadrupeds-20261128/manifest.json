@@ -9,9 +9,9 @@
     "IceWolf": {
       "tdTemplate": "ice_wolf",
       "assetIds": {
-        "mesh": 114428400045362,
-        "image": 125411184228785,
-        "model": 77106823267048
+        "mesh": 135284318509648,
+        "image": 94143007230342,
+        "model": 110715648243876
       },
       "tdClip": "src/Client/IceQuadrupedClips/ice_wolf.lua",
       "rpgClip": "src/client/TdQuadrupedClips/ice_wolf.luau",
@@ -19,7 +19,8 @@
         "Idle",
         "Walk"
       ],
-      "clipSha256": "da1e8b362fdc85dc0da16ce289de558cf181eb0de5ce571b3c4a70f0b5324374"
+      "clipSha256": "da1e8b362fdc85dc0da16ce289de558cf181eb0de5ce571b3c4a70f0b5324374",
+      "tdModelManifest": "assets/models/ice-wolf-white-ears-20261128/manifest.json"
     },
     "IceBear": {
       "tdTemplate": "ice_bear",

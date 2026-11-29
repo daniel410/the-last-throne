@@ -28,8 +28,12 @@ local ok,err=xpcall(function()
   local s=assert(Motion.bind(model));local health=model.Humanoid.Health;local root=model.HumanoidRootPart;local initial=root.CFrame
   check(model:GetAttribute('TdMonsterTemplate')==spec.template,kind..' TD source selected')
   check(s.profile.quadruped==(kind=='IceWolf' or kind=='IceBear' or kind=='KingIceBear'),kind..' anatomy')
-  local count=0;for _ in pairs(s.legs)do count+=1 end
-  check(count==(s.profile.quadruped and 4 or kind=='QueenIceElf' and 0 or 2),kind..' independent legs')
+  if s.profile.quadruped then
+   check(s.quadruped and #s.quadruped.data.bones==13,kind..' independent skinned legs')
+  else
+   local count=0;for _ in pairs(s.legs)do count+=1 end
+   check(count==(kind=='QueenIceElf' and 0 or 2),kind..' independent legs')
+  end
   for _,clip in ipairs({'Idle','Walk','Stunned'})do
    for _,ch in ipairs(Clips.channels)do local a,b=Motion.sample(kind,clip,0)[ch],Motion.sample(kind,clip,1)[ch]
     for i,value in ipairs(a)do check(math.abs(value-b[i])<1e-5,kind..' seamless loop')end
