@@ -86,3 +86,9 @@ git lfs fsck
 ## 6. TLT 단일 빌드 (2026-11-04 사용자 지시)
 
 기본 명령은 `python3 tools/build-game.py --source HEAD --record <기록.json>`이다. 버전/입력 소스 커밋을 먼저 고정한다. 산출물은 `builds/<VERSION>/TheLastThrone-<VERSION>.rbxlx` 하나이며 같은 파일을 로비·배틀에 각각 게시한다. 런타임이 Place ID로 역할을 선택한다. `battle.project.json`은 자산 준비 도구 호환 사본이며 기본 프로젝트와 동일하게 유지한다. 예전 로비/배틀별 빌드 기록/파일은 당시 증거로 보존한다. [상세 검증과 Studio 시험](evidence/single-build-20261104/README.md).
+
+### Roblox Studio 게시 순서 (2026-11-29 사용자 지시)
+
+1. 열려 있는 Roblox Studio 세션을 모두 정상 종료한다. 저장되지 않은 작업이 있으면 저장 여부를 확인해 작업을 보존한 뒤 종료한다.
+2. 게시 대상으로 검증한 `.rbxlx` 빌드 파일을 새 Studio 세션에서 연다.
+3. 열린 빌드의 버전과 게시 대상 Experience·Place를 확인한 뒤 해당 세션에서 게시한다.
