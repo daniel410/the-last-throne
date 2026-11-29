@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "chapter": "FV-03",
+      "serverHeroHealth": 1053,
+      "attackFrames": 74,
+      "goal": "wolves",
+      "storyRules": 19,
+      "walkFrames": 41,
+      "hitHero": 52,
+      "recoveryFrames": 33,
+      "pass": true,
+      "attacks": 2,
+      "wave": 1,
+      "resumedAfterHit": true,
+      "assetReady": true,
+      "walkStuds": 18.11,
+      "kind": "IceWolf",
+      "hitEnemy": 285,
+      "states": {
+        "Idle": true,
+        "Active": true,
+        "Recovery": true,
+        "Windup": true,
+        "Chase": true
+      }
+    },
+    {
+      "chapter": "FV-03",
+      "serverHeroHealth": 1046,
+      "attackFrames": 80,
+      "goal": "bear",
+      "storyRules": 19,
+      "walkFrames": 47,
+      "hitHero": 59,
+      "recoveryFrames": 34,
+      "pass": true,
+      "attacks": 2,
+      "wave": 1,
+      "resumedAfterHit": true,
+      "assetReady": true,
+      "walkStuds": 15.72,
+      "kind": "IceBear",
+      "hitEnemy": 285,
+      "states": {
+        "Idle": true,
+        "Active": true,
+        "Recovery": true,
+        "Windup": true,
+        "Chase": true
+      }
+    },
+    {
+      "chapter": "FV-Q3",
+      "serverHeroHealth": 831,
+      "attackFrames": 186,
+      "goal": "guardian",
+      "storyRules": 19,
+      "walkFrames": 3,
+      "hitHero": 274,
+      "recoveryFrames": 23,
+      "walkStuds": 1.09,
+      "attacks": 2,
+      "wave": 2,
+      "resumedAfterHit": true,
+      "assetReady": true,
+      "pass": true,
+      "kind": "KingIceBear",
+      "hitEnemy": 341,
+      "states": {
+        "Idle": true,
+        "Active": true,
+        "Recovery": true,
+        "Windup": true,
+        "Chase": true
+      }
+    },
+    {
+      "chapter": "HG-05",
+      "serverHeroHealth": 1041,
+      "attackFrames": 98,
+      "goal": "hellhounds",
+      "storyRules": 19,
+      "walkFrames": 36,
+      "hitHero": 64,
+      "recoveryFrames": 18,
+      "pass": true,
+      "attacks": 1,
+      "wave": 1,
+      "resumedAfterHit": true,
+      "assetReady": true,
+      "walkStuds": 16,
+      "kind": "Hellhound",
+      "hitEnemy": 285,
+      "states": {
+        "Idle": true,
+        "Active": true,
+        "Recovery": true,
+        "Windup": true,
+        "Chase": true
+      }
+    }
+  ]
+}
