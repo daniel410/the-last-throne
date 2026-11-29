@@ -16,3 +16,14 @@
 [엔진 결과](results.json)
 
 두 빌드의 타이밍 비교는 PlaceId 0의 격리 Studio에서 네이티브 리그와 모의 Player, 합성 시간으로 실행했다. QA 후속은 게시 클라이언트의 실제 입력·네트워크 지연 및 실기기 확인이다. Roblox Place 게시는 진행하지 않았다.
+
+## 시니어 엔지니어 후속 리뷰
+
+서버 회피 종료 위치를 이동 검증과 안전 복귀 기준에 함께 반영하는 구현을 확인했다. 기존 검사가 안전 복귀 기준을 직접 확인하지 않아 늦은 서버 프레임에 단언을 추가했다. 다음 기본 공격 입력이 회피를 끝내는 경우에도 공격 전환, 종료 위치, 안전 복귀 기준, 후속 프레임의 위치 보존을 검사한다. 변경은 [타이밍 검사](../../../tests/k0-timing-native.luau)에 적용했다.
+
+```bash
+run-in-roblox --place builds/0.117.22/TheLastThrone-0.117.22.rbxlx --script tests/k0-timing-native.luau
+run-in-roblox --place builds/0.117.23/TheLastThrone-0.117.23.rbxlx --script tests/k0-timing-native.luau
+```
+
+같은 격리 Studio 조건에서 `0.117.22`는 두 경로 모두 안전 복귀 기준이 이전 위치에 남아 40개 중 2개 사례가 실패했다. `0.117.23`은 40개 사례와 129개 단언이 모두 통과했다. QA 인계 범위는 게시 클라이언트의 실제 입력과 네트워크 지연, 실기기 검증이다.

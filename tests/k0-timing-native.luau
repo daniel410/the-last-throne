@@ -426,10 +426,27 @@ return {
 		equal(state.mode, "Idle", "late heartbeat finishes the roll")
 		local rollEnd = state.root.Position
 		near((rollEnd - rollOrigin).Magnitude, dodgeConfig.sideRoll.distance, "late heartbeat completes the full server roll", 0.002)
+		equal(state.lastSafePivot, state.character:GetPivot(), "late heartbeat records the roll endpoint for movement recovery")
 		intent(state, "Dodge", resetAt + 0.01)
 		equal(state.root.Position, rollEnd, "next input preserves the server-approved endpoint")
 		equal(state.character:GetAttribute("K0DodgeSeq"), 3, "dodge becomes available again when the roll ends")
 		equal(state.dodge.kind, "Backstep", "the new first tap starts a backstep")
+	end)
+	case("late-roll-finishes-before-basic-attack-input", function()
+		local state = playerState()
+		intent(state, "Dodge", T)
+		local rollAt = T + dodgeConfig.doubleTapWindow / 2
+		intent(state, "Dodge", rollAt, Vector3.new(-1, 0, 0))
+		equal(state.dodge.kind, "SideRoll", "second tap rolls")
+		local rollOrigin = state.root.Position
+		local attackAt = rollAt + dodgeConfig.duration + 0.01
+		intent(state, "Attack", attackAt)
+		equal(state.mode, "Attack", "input finishes the late roll before starting the attack")
+		local rollEnd = state.root.Position
+		near((rollEnd - rollOrigin).Magnitude, dodgeConfig.sideRoll.distance, "input completes the full server roll", 0.002)
+		equal(state.lastSafePivot, state.character:GetPivot(), "input records the roll endpoint for movement recovery")
+		frame(attackAt + 0.01)
+		equal(state.root.Position, rollEnd, "the following heartbeat preserves the server-approved endpoint")
 	end)
 
 	for _, action in { "Attack", "BlockStart", "Dodge" } do
