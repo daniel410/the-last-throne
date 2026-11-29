@@ -18,6 +18,7 @@ local GloamMotion=require(script.Parent.GloamwoodMotion)
 local HitReaction=require(script.Parent.K0EnemyHitReaction)
 local WeaponMotion=require(script.Parent.K0EnemyWeaponMotion)
 local CasterMotion=require(script.Parent.RegionalCasterMotion)
+local QuadrupedMotion=require(script.Parent.TdQuadrupedMotion)
 local PatternPose=require(script.Parent.EnemyPatternPose)
 local BladeRigs=require(game.ReplicatedStorage.Shared.BladeMonsterRigs)
 local BladeSwing=require(script.Parent.EnemyBladeSwing)
@@ -75,6 +76,11 @@ function Motion.bind(model)
  local s={model=model,root=root,torso=torso,joint=joint,kind=kind,profile=profile,basicGesture=PatternPose.basic(kind),height=model:GetAttribute('TdMonsterTargetHeight') or 5,
   phase=seed%1,seed=seed,position=root.Position,look=root.CFrame.LookVector,move=0,turn=0,joints={},legs={},body=body,bodySize=body.Size,
   bodyPoints=groundPoints(body,torso,BladeRigs[kind] or profile),bodyCenter=torso.CFrame:PointToObjectSpace(body.Position),pose=Motion.sample(kind,'Idle',seed%1)}
+ if model:GetAttribute('TdSkinnedQuadruped') then
+  s.quadruped=QuadrupedMotion.bind(model,body,torso)
+  if not s.quadruped then return nil end
+  return s
+ end
  local rest=joint.C0*joint.C1:Inverse();s.bodyBottom=lowest(rest,s.bodyPoints)
  for ch,name in pairs(names)do
   local weaponArm=model:GetAttribute('TdWeaponArm') or 'ArmR'
@@ -120,11 +126,14 @@ function Motion.step(s,dt,current)
  local travel=s.root.CFrame:VectorToObjectSpace(delta)
  local side=distance>.001 and clamp(travel.X/distance,-1,1)or 0
  local backwards=distance>.001 and travel.Z/distance>.35
- if moving then s.phase=(s.phase+distance/(s.height*s.profile.stride)*(backwards and -1 or 1))%1 end
+ if moving then
+  local stride=s.quadruped and s.quadruped.stride or s.height*s.profile.stride
+  s.phase=(s.phase+distance/stride*(backwards and -1 or 1))%1
+ end
  s.side=(s.side or 0)+(side-(s.side or 0))*(1-math.exp(-dt*10))
  local targetMove=moving and clamp(speed/2,0,1) or 0;s.move=s.move+(targetMove-s.move)*(1-math.exp(-dt*14))
  local target=Motion.sample(s.kind,'Idle',(current/s.profile.breathSeconds+s.seed)%1)
- if s.move>.001 then target=mix(target,Motion.sample(s.kind,'Walk',s.phase),s.move)end
+ if s.move>.001 and not s.quadruped then target=mix(target,Motion.sample(s.kind,'Walk',s.phase),s.move)end
  local clock=s.model:GetAttribute('K0EnemyAttackClock')
  if clock~=s.clock then
   s.clock=clock;s.attack=nil
@@ -165,7 +174,8 @@ function Motion.step(s,dt,current)
   bodyRotation=CFrame.identity:Lerp(bodyRotation,.28)
  end
  local rootFrame=CFrame.new(b[1]*s.height,b[2]*s.height,b[3]*s.height)*bodyRotation*CFrame.Angles(0,0,(-s.turn*.025-s.side*.045)*s.move)
- rootFrame=rootFrame*HitReaction.sample(s.model,current)
+ local reaction=HitReaction.sample(s.model,current)
+ rootFrame=rootFrame*reaction
  local gesture,load,drive
  if attackActive then
   local accent
@@ -179,6 +189,24 @@ function Motion.step(s,dt,current)
   else
    rootFrame=rootFrame*accent
   end
+ end
+ if s.quadruped then
+  local combatPose=attackActive or stunned or state=='Exposed'
+  local rotations
+  if combatPose then
+   rotations={}
+   for ch in pairs(names) do
+    rotations[ch]=frame(p[ch])
+    if gesture and (ch=='weapon' or ch=='off') then
+     rotations[ch]=rotations[ch]*PatternPose.joint(s.model,ch,attackPhase,gesture,load,drive)
+    end
+   end
+  else
+   rootFrame=reaction
+  end
+  s.joint.Transform=rootFrame
+  QuadrupedMotion.step(s.quadruped,dt,current+s.seed,s.phase,s.move,rotations)
+  return
  end
  local bodyInRoot=s.joint.C0*rootFrame*s.joint.C1:Inverse()
  if not s.profile.hasLegs then
@@ -241,6 +269,11 @@ function Motion.step(s,dt,current)
  WeaponMotion.step(s.weaponFX,attackPhase,attackActive,s.attack and s.attack.heavy,clock,current,s.viewDistance or 0,distance>math.max(3,s.height*1.5),swordEdge)
 end
 function Motion.unbind(s)
+ if s.quadruped then
+  QuadrupedMotion.reset(s.quadruped)
+  if s.joint.Parent then s.joint.Transform=CFrame.identity end
+  return
+ end
  GloamMotion.reset(s.gloam)
  CasterMotion.reset(s.caster)
  WeaponMotion.destroy(s.weaponFX);s.weaponFX=nil

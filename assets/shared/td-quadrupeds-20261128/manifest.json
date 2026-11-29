@@ -1,0 +1,70 @@
+{
+  "tdPackage": "MESHY-QUADRUPEDS-20261128",
+  "tdRuntime": "assets/models/meshy-quadrupeds-20261128/runtime.rbxm",
+  "rpgRuntime": "assets/shared/td-quadrupeds-20261128/runtime.rbxm",
+  "runtimeSha256": "9eb0afd104f4536a9e758095fae03b826d7398d41ea5e2576e8514b31380fdd4",
+  "assetOwnerUserId": 9156786071,
+  "targetUniverseId": 10773575153,
+  "models": {
+    "IceWolf": {
+      "tdTemplate": "ice_wolf",
+      "assetIds": {
+        "mesh": 114428400045362,
+        "image": 125411184228785,
+        "model": 77106823267048
+      },
+      "tdClip": "src/Client/IceQuadrupedClips/ice_wolf.lua",
+      "rpgClip": "src/client/TdQuadrupedClips/ice_wolf.luau",
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "clipSha256": "da1e8b362fdc85dc0da16ce289de558cf181eb0de5ce571b3c4a70f0b5324374"
+    },
+    "IceBear": {
+      "tdTemplate": "ice_bear",
+      "assetIds": {
+        "mesh": 119127929299648,
+        "image": 132859422719162,
+        "model": 130663699409293
+      },
+      "tdClip": "src/Client/IceQuadrupedClips/ice_bear.lua",
+      "rpgClip": "src/client/TdQuadrupedClips/ice_bear.luau",
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "clipSha256": "bd6a414bce23ebddf6d512d6a137f45a3fb6939bd519e2bfd5c6cb98b59b33b7"
+    },
+    "KingIceBear": {
+      "tdTemplate": "king_ice_bear",
+      "assetIds": {
+        "mesh": 96127803373729,
+        "image": 81456935927737,
+        "model": 103633809223344
+      },
+      "tdClip": "src/Client/IceQuadrupedClips/king_ice_bear.lua",
+      "rpgClip": "src/client/TdQuadrupedClips/king_ice_bear.luau",
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "clipSha256": "a570495ad8fa660c29b2f18ce6027764a100b089d1b13d99b477340f935968f2"
+    },
+    "Hellhound": {
+      "tdTemplate": "hellhound",
+      "assetIds": {
+        "mesh": 82410099314921,
+        "image": 140019147113752,
+        "model": 125055957278000
+      },
+      "tdClip": "src/Client/IceQuadrupedClips/hellhound.lua",
+      "rpgClip": "src/client/TdQuadrupedClips/hellhound.luau",
+      "clips": [
+        "Idle",
+        "Walk"
+      ],
+      "clipSha256": "42af58edc32056a09763b9db73208dbab3877f06105cf5457961417c91ba9b03"
+    }
+  }
+}

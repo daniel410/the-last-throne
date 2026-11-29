@@ -7,6 +7,7 @@ local FrozenRigs=require(game:GetService('ReplicatedStorage').Shared.FrozenValeR
 local Details=require(script.Parent.EnemyModelDetails)
 local Appearance = {}
 local RegionalCasters = require(script.Parent.RegionalCasterAppearance)
+local Quadrupeds = require(script.Parent.TdQuadrupedAppearance)
 local SPECS = {
 	Goblin = { template = "goblin", parts = { "Body", "ArmL", "ArmR", "LegL", "LegR" } },
 	Orc = { template = "orc", parts = { "Body", "ArmL", "ArmR", "LegL", "LegR" } },
@@ -57,6 +58,7 @@ local function templateFor(kind)
 end
 
 function Appearance.describe(kind)
+	if Quadrupeds.supports(kind) then return Quadrupeds.describe(kind) end
  if Gloamwood.supports(kind)then return Gloamwood.describe(kind)end
 	if RegionalCasters.supports(kind) then return RegionalCasters.describe(kind) end
 	local spec, height, _, scale = templateFor(kind)
@@ -72,6 +74,12 @@ function Appearance.attach(rig, kind, footOffset, visualMultiplier)
 	if RegionalCasters.supports(kind) then local visual=RegionalCasters.attach(rig,kind,footOffset,visualMultiplier);Details.attach(rig,kind,visual,footOffset or rig.HumanoidRootPart.Size.Y*1.5,rig:GetAttribute('TdMonsterTargetHeight'));return visual end
 	local root = rig:FindFirstChild("HumanoidRootPart")
 	assert(root and root:IsA("BasePart"), "TD monster rig needs HumanoidRootPart")
+	if Quadrupeds.supports(kind) then
+		local offset = footOffset or root.Size.Y * 1.5
+		local visual = Quadrupeds.attach(rig, kind, offset, visualMultiplier or 1)
+		Details.attach(rig, kind, visual, offset, rig:GetAttribute("TdMonsterTargetHeight"))
+		return visual
+	end
 	local spec, sourceHeight, sources, scale = templateFor(kind)
 	local multiplier = visualMultiplier or 1
 	assert(type(multiplier) == "number" and multiplier > 0 and multiplier == multiplier and multiplier < math.huge,

@@ -15,7 +15,7 @@ function Details.attach(rig,kind,visual,footOffset,height)
   local p=Instance.new(class);p.Name=name;p.Size=size;p.CFrame=cf;p.Color=color;p.Material=material or Enum.Material.Metal;p.Massless=true;p.CanCollide=false;p.CanTouch=false;p.CanQuery=false;p.CastShadow=true
   local weld=Instance.new('WeldConstraint');weld.Name='CombatDetailWeld';weld.Part0=anchor or torso;weld.Part1=p;weld.Parent=p;p.Parent=folder;return p
  end
- if armored[kind]then
+ if armored[kind] and not rig:GetAttribute("TdSkinnedQuadruped") then
   for _,side in ipairs({-1,1})do
    local shoulder=piece('LayeredPauldron','WedgePart',Vector3.new(.17,.10,.18)*height,feet*CFrame.new(side*height*.23,height*.68,0)*CFrame.Angles(0,side*math.pi/2,side*.1))
    shoulder.Color=Color3.fromRGB(76,81,87)

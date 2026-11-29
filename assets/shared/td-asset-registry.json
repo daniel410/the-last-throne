@@ -446,6 +446,14 @@
       "audit_status": "Reviewed v2 sword/axe/staff uploads reused; original Elf geometry plus refined draw rig; R6/R15 native lifecycle verified; real client/device acceptance separate"
     },
     {
+      "key": "model.td-quadrupeds-20261128",
+      "kind": "model-source",
+      "source_path": "../throne-defense/assets/models/meshy-quadrupeds-20261128/runtime.rbxm",
+      "sha256": "9eb0afd104f4536a9e758095fae03b826d7398d41ea5e2576e8514b31380fdd4",
+      "manifest": "assets/shared/td-quadrupeds-20261128/manifest.json",
+      "audit_status": "Four pinned TD skinned templates and Idle/Walk clips connected to RPG enemies"
+    },
+    {
       "key": "model.frozen-vale-monsters-v1",
       "kind": "model-source-derivative",
       "source_path": "../throne-defense/assets/models/meshy-deepwood-slime-v1/runtime.rbxmx",
