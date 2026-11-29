@@ -8,6 +8,7 @@ local Details=require(script.Parent.EnemyModelDetails)
 local Appearance = {}
 local RegionalCasters = require(script.Parent.RegionalCasterAppearance)
 local Quadrupeds = require(script.Parent.TdQuadrupedAppearance)
+local DeathKnight = require(script.Parent.TdDeathKnightAppearance)
 local SPECS = {
 	Goblin = { template = "goblin", parts = { "Body", "ArmL", "ArmR", "LegL", "LegR" } },
 	Orc = { template = "orc", parts = { "Body", "ArmL", "ArmR", "LegL", "LegR" } },
@@ -58,6 +59,10 @@ local function templateFor(kind)
 end
 
 function Appearance.describe(kind)
+	if kind == "DeathKnight" then
+		local description = DeathKnight.describe()
+		if description then return description end
+	end
 	if Quadrupeds.supports(kind) then return Quadrupeds.describe(kind) end
  if Gloamwood.supports(kind)then return Gloamwood.describe(kind)end
 	if RegionalCasters.supports(kind) then return RegionalCasters.describe(kind) end
@@ -80,15 +85,22 @@ function Appearance.attach(rig, kind, footOffset, visualMultiplier)
 		Details.attach(rig, kind, visual, offset, rig:GetAttribute("TdMonsterTargetHeight"))
 		return visual
 	end
-	local spec, sourceHeight, sources, scale = templateFor(kind)
 	local multiplier = visualMultiplier or 1
 	assert(type(multiplier) == "number" and multiplier > 0 and multiplier == multiplier and multiplier < math.huge,
 		"Invalid TD monster visual multiplier")
-	local height = sourceHeight * multiplier
-	scale = scale * multiplier
 	local offset = footOffset or root.Size.Y * 1.5
 	assert(type(offset) == "number" and offset >= 0 and offset == offset and offset < math.huge,
 		"Invalid TD monster foot offset")
+	if kind == "DeathKnight" then
+		local visual = DeathKnight.attach(rig, root, offset, multiplier)
+		if visual then
+			Details.attach(rig, kind, visual, offset, rig:GetAttribute("TdMonsterTargetHeight"))
+			return visual
+		end
+	end
+	local spec, sourceHeight, sources, scale = templateFor(kind)
+	local height = sourceHeight * multiplier
+	scale = scale * multiplier
 	local torso = rig:FindFirstChild("Torso")
 	local anchors = { Body = torso and torso:IsA("BasePart") and torso or root }
 	local joints = {}

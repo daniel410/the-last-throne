@@ -9,8 +9,8 @@ for kind,spec in pairs(require(game.ReplicatedStorage.Shared.BladeMonsterRigs))d
 local Weapon={}
 local Style=require(script.Parent.CombatVFXStyle)
 local function point(part,v)return part.Size*Vector3.new(v[1],v[2],v[3])end
-function Weapon.bind(model,caster)
- local kind=model:GetAttribute('EnemyKind');local spec=Sockets[kind] or FrozenRigs[kind] and FrozenRigs[kind].socket
+function Weapon.bind(model,caster,blade)
+ local kind=model:GetAttribute('EnemyKind');local spec=blade or Sockets[kind] or FrozenRigs[kind] and FrozenRigs[kind].socket
  local visual=model:FindFirstChild('TdMonsterVisual');local part=visual and visual:FindFirstChild(model:GetAttribute('TdWeaponPart') or model:GetAttribute('TdWeaponArm') or 'ArmR')
  if not spec or not part then return nil end
  for _,name in ipairs({'K0WeaponPresentation','K0BladeTip','K0BladeBase'})do local old=part:FindFirstChild(name);if old then old:Destroy()end end
@@ -36,7 +36,10 @@ function Weapon.bind(model,caster)
  end
  local root=model:FindFirstChild('HumanoidRootPart');local torso=model:FindFirstChild('Torso')
  local shoulder=torso and torso:FindFirstChild(model:GetAttribute('TdWeaponShoulder') or 'Left Shoulder')
+ local bladeBone=blade and blade.bone
  return {folder=folder,model=model,part=part,a=a,b=b,trail=trail,shards=shards,position=part.Position,clock=nil,
+  bladeBone=bladeBone,tipInBone=bladeBone and bladeBone.WorldCFrame:ToObjectSpace(part.CFrame*a.CFrame),
+  baseInBone=bladeBone and bladeBone.WorldCFrame:ToObjectSpace(part.CFrame*b.CFrame),
   root=root,rootJoint=root and root:FindFirstChild('RootJoint'),shoulder=not caster and shoulder or nil,caster=caster,
   socketInArm=shoulder and shoulder.Part1.CFrame:ToObjectSpace(part.CFrame)*a.CFrame}
 end
@@ -46,6 +49,10 @@ function Weapon.step(s,phase,active,heavy,clock,current,distance,discontinuity,s
   local c=s.caster;local cf=c.bones.Staff.TransformedWorldCFrame
   s.a.CFrame=s.a.Parent.CFrame:ToObjectSpace(cf*CFrame.new(c.tip))
   s.b.CFrame=s.b.Parent.CFrame:ToObjectSpace(cf*CFrame.new(c.base))
+ elseif s.bladeBone then
+  local hand=s.bladeBone.TransformedWorldCFrame
+  s.a.CFrame=s.part.CFrame:ToObjectSpace(hand*s.tipInBone)
+  s.b.CFrame=s.part.CFrame:ToObjectSpace(hand*s.baseInBone)
  end
  local jumped=discontinuity or (s.part.Position-s.position).Magnitude>math.max(3,s.part.Size.Magnitude);s.position=s.part.Position
  if jumped or s.clock~=clock then

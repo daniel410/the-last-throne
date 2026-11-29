@@ -92,8 +92,14 @@ function Targeting.pick(screenPosition, character)
 	for _, enemy in ipairs(enemies:GetChildren()) do
 		local visual = enemy:FindFirstChild("TdMonsterVisual")
 		if visual then
-			for _, part in ipairs(visual:GetDescendants()) do
-				if part:IsA("BasePart") and not part.CanCollide then part.CanQuery = true end
+			if enemy:GetAttribute("TdSkinnedDeathKnight") then
+				-- Skinned weapon vertices move separately from their collision bounds.
+				local skin = visual:FindFirstChild("Skin")
+				if skin and skin:IsA("MeshPart") then skin.CanQuery = true end
+			else
+				for _, part in ipairs(visual:GetDescendants()) do
+					if part:IsA("BasePart") and not part.CanCollide then part.CanQuery = true end
+				end
 			end
 		end
 	end

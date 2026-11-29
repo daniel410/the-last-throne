@@ -1,0 +1,23 @@
+{
+  "tdPackage": "DEATH-KNIGHT-MESHY-20261129",
+  "tdManifest": "assets/models/meshy-death-knight-20261129/manifest.json",
+  "tdEvidence": "docs/dev-runs/2026-11-29-1550-death-knight-meshy.md",
+  "targetUniverseId": 10773575153,
+  "assetOwnerUserId": 9156786071,
+  "runtimeAssetIds": {
+    "Skin": { "mesh": 82657090521050, "image": 104439596688553, "triangles": 3005 },
+    "RuneGreatsword": { "mesh": 94664690817364, "image": 137070047913760, "triangles": 2817 }
+  },
+  "sourceHeightStuds": 1.9,
+  "targetHeightStuds": 6.2375,
+  "studioBones": 23,
+  "gripRollDegrees": 45,
+  "tdClips": "src/Shared/DeathKnightClips.lua",
+  "clips": ["Idle", "Walk"],
+  "sha256": {
+    "assets/shared/td-death-knight-20261129/runtime.rbxmx": "df1e35303f9fd41ba7740e52904cb927a8d1d735ab6a38b22e395e599dbb305c",
+    "assets/shared/td-death-knight-20261129/rigged-grip45.glb": "1d37fa402e6b8ec1049a09d3dc52ac6287c7fab181d46f747b8ad837d3ec4a9c",
+    "assets/shared/td-death-knight-20261129/death-knight-grip45.blend": "fd0b537c552cf6aef87f3ab2ba4f74a4758f7422d5e5ed873b707304c6dd4199",
+    "src/client/TdDeathKnightClips.luau": "38365e5e9e395f1c76392065b932e1de389e6607b7d4c5cafe78634aff273e5a"
+  }
+}

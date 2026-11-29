@@ -20,14 +20,14 @@ local ok,err=xpcall(function()
   local row={source=Rigs[kind].template,maxStoppedFootLift=0};report.species[kind]=row
   check(m:GetAttribute('TdMonsterTemplate')==Rigs[kind].template,'original TD template retained')
   check(s.profile==profile,'dedicated HG profile replaces unrelated species alias')
-  check(s.profile.hasLegs==(s.quadruped~=nil or m.TdMonsterVisual:FindFirstChild('LegL')~=nil),'profile matches actual independent legs')
+  check(s.profile.hasLegs==(s.quadruped~=nil or s.deathKnight~=nil or m.TdMonsterVisual:FindFirstChild('LegL')~=nil),'profile matches actual independent legs')
   check(s.profile.quadruped==(kind=='Hellhound'),'only Hellhound uses diagonal quadruped gait')
   for clip,channels in pairs(profile.clips)do for ch,samples in pairs(channels)do
    check(#samples==201,'201 evaluated F-curve samples')
    for _,v in ipairs(samples)do for _,x in ipairs(v)do check(x==x and math.abs(x)<10000,'finite bounded pose')end end
    if clip=='Idle'or clip=='Walk'or clip=='Stunned'then for i,v in ipairs(samples[1])do check(math.abs(v-samples[201][i])<.00001,'seamless loop')end end
   end end
-  if profile.groundPoints then check(#s.bodyPoints>=3 and #s.bodyPoints<=64,'bounded real lower-surface support samples')end
+  if profile.groundPoints and not s.deathKnight then check(#s.bodyPoints>=3 and #s.bodyPoints<=64,'bounded real lower-surface support samples')end
   if profile.rigidArms then for _,clip in pairs(profile.clips)do for _,ch in ipairs({'weapon','off'})do for _,values in ipairs(clip[ch])do for _,x in ipairs(values)do check(x==0,'fused garments/weapons keep one anchor')end end end end end
   for _,phase in ipairs({.15,.35,.65,.85})do
    for _,state in ipairs({'Windup','Active','Recovery','Stunned','Exposed'})do
@@ -61,7 +61,9 @@ local ok,err=xpcall(function()
     check(ready.Z-contact.Z>.05,'actual blade tip moves toward enemy at contact')
    end
   end
-  if s.quadruped then
+  if s.deathKnight then
+   check(s.deathKnight.bones.RightLeg and s.deathKnight.bones.LeftLeg,'TD walk uses independently skinned legs')
+  elseif s.quadruped then
    check(#s.quadruped.data.bones==13,'TD walk uses four skinned legs')
   elseif profile.hasLegs then
    local p=Motion.sample(kind,'Walk',.2);check(p.rightLeg[1]*p.leftLeg[1]<0,'opposite legs alternate')

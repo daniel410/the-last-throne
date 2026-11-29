@@ -19,6 +19,7 @@ local HitReaction=require(script.Parent.K0EnemyHitReaction)
 local WeaponMotion=require(script.Parent.K0EnemyWeaponMotion)
 local CasterMotion=require(script.Parent.RegionalCasterMotion)
 local QuadrupedMotion=require(script.Parent.TdQuadrupedMotion)
+local DeathKnightMotion=require(script.Parent.TdDeathKnightMotion)
 local PatternPose=require(script.Parent.EnemyPatternPose)
 local BladeRigs=require(game.ReplicatedStorage.Shared.BladeMonsterRigs)
 local BladeSwing=require(script.Parent.EnemyBladeSwing)
@@ -69,13 +70,22 @@ local function lowest(cf,points,scale,center)
 end
 function Motion.bind(model)
  local root=model:FindFirstChild('HumanoidRootPart');local torso=model:FindFirstChild('Torso');local visual=model:FindFirstChild('TdMonsterVisual')
- local joint=root and root:FindFirstChild('RootJoint');local body=visual and visual:FindFirstChild('Body')
+ local deathKnight=model:GetAttribute('TdSkinnedDeathKnight')
+ local joint=root and root:FindFirstChild('RootJoint');local body=visual and visual:FindFirstChild(deathKnight and 'Skin' or 'Body')
  if not root or not torso or not joint or not body then return nil end
  local kind=model:GetAttribute('EnemyKind');local profile=profileFor(kind);if not profile then return nil end
  local seed=model:GetAttribute('K0EnemyMotionSeed') or (math.abs(root.Position.X*.13+root.Position.Z*.17)%1)
  local s={model=model,root=root,torso=torso,joint=joint,kind=kind,profile=profile,basicGesture=PatternPose.basic(kind),height=model:GetAttribute('TdMonsterTargetHeight') or 5,
   phase=seed%1,seed=seed,position=root.Position,look=root.CFrame.LookVector,move=0,turn=0,joints={},legs={},body=body,bodySize=body.Size,
-  bodyPoints=groundPoints(body,torso,BladeRigs[kind] or profile),bodyCenter=torso.CFrame:PointToObjectSpace(body.Position),pose=Motion.sample(kind,'Idle',seed%1)}
+  pose=Motion.sample(kind,'Idle',seed%1)}
+ if deathKnight then
+  s.deathKnight=DeathKnightMotion.bind(model,visual,torso)
+  if not s.deathKnight then return nil end
+  s.weaponFX=WeaponMotion.bind(model,nil,s.deathKnight.blade)
+  return s
+ end
+ s.bodyPoints=groundPoints(body,torso,BladeRigs[kind] or profile)
+ s.bodyCenter=torso.CFrame:PointToObjectSpace(body.Position)
  if model:GetAttribute('TdSkinnedQuadruped') then
   s.quadruped=QuadrupedMotion.bind(model,body,torso)
   if not s.quadruped then return nil end
@@ -127,13 +137,14 @@ function Motion.step(s,dt,current)
  local side=distance>.001 and clamp(travel.X/distance,-1,1)or 0
  local backwards=distance>.001 and travel.Z/distance>.35
  if moving then
-  local stride=s.quadruped and s.quadruped.stride or s.height*s.profile.stride
+  local skin=s.quadruped or s.deathKnight
+  local stride=skin and skin.stride or s.height*s.profile.stride
   s.phase=(s.phase+distance/stride*(backwards and -1 or 1))%1
  end
  s.side=(s.side or 0)+(side-(s.side or 0))*(1-math.exp(-dt*10))
  local targetMove=moving and clamp(speed/2,0,1) or 0;s.move=s.move+(targetMove-s.move)*(1-math.exp(-dt*14))
  local target=Motion.sample(s.kind,'Idle',(current/s.profile.breathSeconds+s.seed)%1)
- if s.move>.001 and not s.quadruped then target=mix(target,Motion.sample(s.kind,'Walk',s.phase),s.move)end
+ if s.move>.001 and not (s.quadruped or s.deathKnight) then target=mix(target,Motion.sample(s.kind,'Walk',s.phase),s.move)end
  local clock=s.model:GetAttribute('K0EnemyAttackClock')
  if clock~=s.clock then
   s.clock=clock;s.attack=nil
@@ -168,9 +179,8 @@ function Motion.step(s,dt,current)
  local p=s.pose;local b=p.body;local look=s.root.CFrame.LookVector
  local cross=s.look:Cross(look).Y;s.look=look;s.turn=s.turn+(clamp(cross/math.max(dt,.001),-2,2)-s.turn)*(1-math.exp(-dt*9))
  local bodyRotation=frame(b,4)
- if attackActive and s.kind=='Veyr' then
-  -- The old one-piece clip swings the entire suit of armor. Keep a small weight
-  -- shift behind the new shoulder swing so the empty hand does not lead it.
+ if attackActive and (s.kind=='Veyr' or s.deathKnight) then
+  -- The visible shoulder supplies the cut. Keep only the torso's weight shift.
   bodyRotation=CFrame.identity:Lerp(bodyRotation,.28)
  end
  local rootFrame=CFrame.new(b[1]*s.height,b[2]*s.height,b[3]*s.height)*bodyRotation*CFrame.Angles(0,0,(-s.turn*.025-s.side*.045)*s.move)
@@ -189,6 +199,17 @@ function Motion.step(s,dt,current)
   else
    rootFrame=rootFrame*accent
   end
+ end
+ if s.deathKnight then
+  local staggered=stunned or state=='Exposed'
+  local pattern=s.model:GetAttribute('K0PatternId')
+  local alternate=pattern=='DeathKnight.2' or (not pattern and s.attack and s.attack.clip:sub(-3)=='Alt')
+  local skin=s.deathKnight
+  if attackActive or staggered then skin.bodyPose=rootFrame*reaction:Inverse() end
+  DeathKnightMotion.step(skin,dt,current+s.seed,s.phase,s.move,attackActive and attackPhase or nil,alternate,staggered)
+  s.joint.Transform=skin.combatWeight>0 and reaction:Lerp(skin.bodyPose*reaction,skin.combatWeight) or reaction
+  WeaponMotion.step(s.weaponFX,attackPhase,attackActive,s.attack and s.attack.heavy,clock,current,s.viewDistance or 0,distance>math.max(3,s.height*1.5))
+  return
  end
  if s.quadruped then
   local combatPose=attackActive or stunned or state=='Exposed'
@@ -273,6 +294,7 @@ function Motion.step(s,dt,current)
  WeaponMotion.step(s.weaponFX,attackPhase,attackActive,s.attack and s.attack.heavy,clock,current,s.viewDistance or 0,distance>math.max(3,s.height*1.5),swordEdge)
 end
 function Motion.unbind(s)
+ if s.deathKnight then DeathKnightMotion.reset(s.deathKnight) end
  if s.quadruped then
   QuadrupedMotion.reset(s.quadruped)
   if s.joint.Parent then s.joint.Transform=CFrame.identity end

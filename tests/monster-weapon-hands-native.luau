@@ -15,7 +15,11 @@ local tipErrors = {}
 local veyrCuts = {}
 
 for _,kind in {"Veyr", "DreadCommander", "DeathKnight", "EnragedWarlord"} do
+	-- This suite measures the rigid weapons, including the Death Knight fallback.
+	local source = kind == "DeathKnight" and game.ServerStorage:FindFirstChild("TdDeathKnightModel")
+	if source then source.Name = "ParkedDeathKnightModel" end
 	local actor = field.makeEnemy(stage, kind, 0, 0, 1, 1)
+	if source then source.Name = "TdDeathKnightModel" end
 	local root = actor.HumanoidRootPart
 	root.Anchored = true
 	local originalRoot, health = root.CFrame, actor.Humanoid.Health
