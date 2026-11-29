@@ -1194,6 +1194,10 @@ local function moveDodge(state, current)
 		if distance > 0 then
 			state.character:PivotTo(state.character:GetPivot() + dodge.direction * distance)
 			state.root.AssemblyLinearVelocity = Vector3.new(0, state.root.AssemblyLinearVelocity.Y, 0)
+			-- A late final roll step may end the dodge in this frame. Use the
+			-- server-approved endpoint for the next ordinary movement check.
+			state.lastMotionPosition = state.root.Position
+			state.lastSafePivot = state.character:GetPivot()
 			-- An unobstructed step reaches this exact cumulative distance.
 			-- Repeating the same server timestamp must not move or cast again.
 			if dodge.blocked then

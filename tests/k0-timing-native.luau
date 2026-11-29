@@ -95,7 +95,7 @@ local function playerState(preferReal)
 		report.realCharacterCases += 1
 	else
 		model, humanoid, root = nativeRig("IdentityMockCharacter", characters, origin, Vector3.new(0, 0, -1))
-		player = { Parent = Players, Character = model, UserId = -10001 }
+		player = { Parent = Players, Character = model, UserId = -10001, GetAttribute = function() return nil end }
 		report.identityMockCases += 1
 	end
 	local state = { player = player, character = model, humanoid = humanoid, root = root,
@@ -141,9 +141,14 @@ local function beginEnemy(enemy, state, activeAt)
 	api.beginEnemyAttack(enemy, state, activeAt - enemy.config.attacks[1].windup)
 	return enemy.attack.definition
 end
-local function recoveredHealth(health, dt)
-	-- Combat samples no longer trigger passive HP recovery.
-	return health
+local function swordDamage(attack)
+	return math.floor(attack.attackPower * attack.definition.damage + 0.5)
+end
+local function bufferAction(state, action, definition)
+	local eligibleAt = T + api.Rules.nextAllowedInAttack(action, definition)
+	intent(state, action, eligibleAt - api.Config.InputBuffer + 0.001)
+	equal(state.queued and state.queued.action, action, "received input is buffered")
+	return eligibleAt
 end
 
 local ok, fatal = xpcall(function()
@@ -220,7 +225,7 @@ return {
 			frame(T + definition.windup - 0.01)
 			near(enemy.humanoid.Health, 10000, "no damage before active")
 			frame(T + definition.windup + definition.active + 0.01, definition.active + 0.02)
-			local expected = 10000 - math.floor(api.Config.AttackPower * definition.damage + 0.5)
+			local expected = 10000 - swordDamage(state.attack)
 			near(enemy.humanoid.Health, expected, "skipped active still hits once")
 			frame(T + definition.windup + definition.active + 0.02)
 			near(enemy.humanoid.Health, expected, "recovery cannot duplicate damage")
@@ -233,10 +238,10 @@ return {
 			frame(T + 0.19)
 			near(state.humanoid.Health, 10000, "enemy windup cannot hit")
 			frame(T + 0.2 + definition.active + 0.01, definition.active + 0.02)
-			local afterHit = recoveredHealth(10000 - definition.damage, definition.active + 0.02)
+			local afterHit = 10000 - definition.damage
 			near(state.humanoid.Health, afterHit, "missed enemy active hits once", 0.002)
 			frame(T + 0.2 + definition.active + 0.02)
-			near(state.humanoid.Health, recoveredHealth(afterHit, 1 / 60), "enemy cannot damage same target twice", 0.002)
+			near(state.humanoid.Health, afterHit, "enemy cannot damage same target twice", 0.002)
 		end)
 	end
 	case("R1-normal-active-cannot-hit-new-target-in-recovery", function()
@@ -251,17 +256,19 @@ return {
 	case("R1-normal-active-multiple-samples-still-one-hit", function()
 		local state, enemy = playerState(), enemyState("Ogre")
 		local definition = beginSword(state, 1)
+		local expected = 10000 - swordDamage(state.attack)
 		frame(T + definition.windup)
-		frame(T + definition.windup + 0.03)
-		frame(T + definition.windup + 0.08)
-		near(enemy.humanoid.Health, 9925, "three active samples have one damage event")
+		frame(T + definition.windup + definition.active / 3)
+		frame(T + definition.windup + definition.active * 2 / 3)
+		near(enemy.humanoid.Health, expected, "three active samples have one damage event")
 	end)
 	for _, late in { 0.25, 0.2501, 3 } do
 		case("R1-late-hit-cap-" .. late, function()
 			local state, enemy = playerState(), enemyState("Ogre")
 			local definition = beginSword(state, 1)
+			local expected = late <= 0.25 and 10000 - swordDamage(state.attack) or 10000
 			frame(T + definition.windup + definition.active + late, late)
-			near(enemy.humanoid.Health, late <= 0.25 and 9925 or 10000, "bounded late hit policy")
+			near(enemy.humanoid.Health, expected, "bounded late hit policy")
 		end)
 	end
 	case("R1-current-position-rejects-missed-behind-target", function()
@@ -275,7 +282,7 @@ return {
 		beginEnemy(enemy, state, T + 0.16)
 		api.acceptAction(state, "BlockStart", nil, T - 0.2)
 		frame(T + 0.27, 0.2)
-		near(state.humanoid.Health, recoveredHealth(9984, 0.2), "current ordinary block reduces Goblin damage", 0.002)
+		near(state.humanoid.Health, 9984, "current ordinary block reduces Goblin damage", 0.002)
 
 	end)
 	case("R1-cancel-before-active-and-dead-attacker", function()
@@ -293,10 +300,11 @@ return {
 	case("R1-pending-earlier-player-kill-cancels-enemy", function()
 		local state, enemy = playerState(), enemyState("Goblin")
 		enemy.humanoid.Health = 50
-		beginSword(state, 1) -- active at T+0.16
-		beginEnemy(enemy, state, T + 0.17)
-		api.setClock(T + 0.28)
-		api.processCombatSamples(T + 0.28)
+		local sword = beginSword(state, 1)
+		beginEnemy(enemy, state, T + sword.windup + 0.01)
+		local sampleAt = T + sword.windup + sword.active + 0.01
+		api.setClock(sampleAt)
+		api.processCombatSamples(sampleAt)
 		equal(enemy.humanoid.Health <= 0, true, "earlier sword kills enemy")
 		near(state.humanoid.Health, 10000, "killed enemy loses later pending hit")
 	end)
@@ -305,27 +313,32 @@ return {
 		beginSword(state, 1)
 		state.baseClassId = "dwarf"; contexts[state.player].baseClassId = "dwarf"
 		state.attack.isSkill = true; state.attack.definition = api.Config.Skills.dwarf[3]
-		beginEnemy(enemy, state, T + 0.42) -- Ground Slam contact is T+0.41.
-		api.processCombatSamples(T + 0.50)
+		local slam = state.attack.definition
+		local contact = T + slam.windup + (slam.hitDelay or 0)
+		beginEnemy(enemy, state, contact + 0.01)
+		local sampleAt = T + slam.windup + slam.active + 0.01
+		api.setClock(sampleAt)
+		api.processCombatSamples(sampleAt)
 		equal(enemy.mode, "Stunned", "earlier Ground Slam keeps stun state")
-		near(enemy.stunUntil, T + 5.50, "five seconds from resolved server impact")
+		near(enemy.stunUntil, sampleAt + 5, "five seconds from resolved server impact")
 		near(state.humanoid.Health, 10000, "cancelled queued enemy attack cannot deal damage")
 		equal(enemy.model:GetAttribute("K0EnemyAttackClock"), nil, "cancelled attack removes observer clock")
 	end)
 	case("R1-pending-earlier-enemy-stun-cancels-sword", function()
 		local state, enemy = playerState(), enemyState("Goblin")
-		beginSword(state, 1)
-		beginEnemy(enemy, state, T + 0.15)
-		api.processCombatSamples(T + 0.27)
+		local sword = beginSword(state, 1)
+		beginEnemy(enemy, state, T + sword.windup - 0.01)
+		api.processCombatSamples(T + sword.windup + 0.01)
 		near(state.humanoid.Health, 9920, "earlier enemy hit is applied")
 		near(enemy.humanoid.Health, 10000, "stun cancels later sword")
 		equal(state.mode, "Stunned", "interrupted state preserved")
 	end)
 	case("R1-remote-resolves-old-window-before-new-action", function()
 		local state, enemy = playerState(), enemyState("Ogre")
-		beginSword(state, 1)
-		intent(state, "Attack", T + 0.43)
-		near(enemy.humanoid.Health, 9925, "remote entry resolves old active before replacing attack")
+		local sword = beginSword(state, 1)
+		local expected = 10000 - swordDamage(state.attack)
+		intent(state, "Attack", T + api.Rules.nextAllowedInAttack("Attack", sword) + 0.01)
+		near(enemy.humanoid.Health, expected, "remote entry resolves old active before replacing attack")
 		equal(state.combo, 2, "new attack starts once after old hit")
 	end)
 	case("R1-remote-earlier-enemy-death-denies-new-input", function()
@@ -337,13 +350,15 @@ return {
 		equal(state.mode, "Dead", "sender marked dead")
 		equal(state.attack, nil, "new remote intent cannot revive attack")
 	end)
-	for _, age in { 0.079, 0.281 } do
+	local dodgeConfig = api.Config.Dodge
+	for _, age in { dodgeConfig.invulnerableStart - 0.001, dodgeConfig.invulnerableEnd + 0.001 } do
 		case("R1-dodge-position-before-enemy-hit-" .. age, function()
 			local state = playerState()
 			intent(state, "Dodge", T, Vector3.new(0, 0, -1))
 			equal(state.mode, "Dodge", "native ownership allows dodge")
 			local dodge = assert(state.dodge)
-			local enemy = enemyState("Goblin", Vector3.new(0, 0, 3))
+			-- The first tap backsteps away from the threat in front of the hero.
+			local enemy = enemyState("Goblin", Vector3.new(0, 0, -3))
 			beginEnemy(enemy, state, T + age - 0.001)
 			frame(T + age, age)
 			near(state.humanoid.Health, 10000, "already moved outside enemy range before non-invulnerable sample")
@@ -359,15 +374,17 @@ return {
 
 		end)
 	end
-	for _, age in { 0.08, 0.28 } do
+	for _, age in { dodgeConfig.invulnerableStart, dodgeConfig.invulnerableEnd } do
 		case("R1-dodge-invulnerability-boundary-" .. age, function()
 			local state = playerState()
 			intent(state, "Dodge", T, Vector3.new(0, 0, -1))
-			local z = age == 0.08 and -4.5 or -9
-			local enemy = enemyState("Goblin", Vector3.new(0, 0, z))
-			beginEnemy(enemy, state, T + age - 0.001)
+			-- Remain within melee reach and in front of this enemy after the backstep.
+			local backstepDistance = dodgeConfig.distance * math.min(1, age / dodgeConfig.moveDuration)
+			local enemy = enemyState("Goblin", Vector3.new(0, 0, backstepDistance + 2))
+			local definition = beginEnemy(enemy, state, T + age - 0.001)
 			frame(T + age, age)
-			near(state.humanoid.Health, recoveredHealth(age == 0.08 and 10000 or 9920, age), "invulnerability start included and end excluded at current moved position", 0.002)
+			local expected = age == dodgeConfig.invulnerableStart and 10000 or 10000 - definition.damage
+			near(state.humanoid.Health, expected, "invulnerability start included and end excluded within melee reach", 0.002)
 
 		end)
 	end
@@ -377,7 +394,7 @@ return {
 		wall.Name = "TimingWall"
 		wall.Anchored = true
 		wall.Size = Vector3.new(20, 20, 1)
-		wall.Position = origin + Vector3.new(0, 0, -2)
+		wall.Position = origin + Vector3.new(0, 0, 2)
 		wall.Parent = characters
 		intent(state, "Dodge", T, Vector3.new(0, 0, -1))
 		frame(T + 0.3, 0.3)
@@ -390,18 +407,29 @@ return {
 	end)
 	case("dodge-sequence-advances-only-on-accepted-dodges", function()
 		local state = playerState()
-		intent(state, "Dodge", T, Vector3.new(0, 0, -1))
-		equal(state.character:GetAttribute("K0DodgeSeq"), 1, "first accepted dodge chooses right")
-		intent(state, "Dodge", T + 0.1, Vector3.new(0, 0, -1))
-		equal(state.character:GetAttribute("K0DodgeSeq"), 1, "early rejected input does not advance")
-		frame(T + 0.66, 0.56)
-		intent(state, "Dodge", T + 0.67, Vector3.new(0, 0, -1))
-		equal(state.character:GetAttribute("K0DodgeSeq"), 2, "second accepted dodge chooses left")
-		frame(T + 1.34, 0.67)
-		intent(state, "Dodge", T + 1.35, Vector3.new(0, 0, -1))
-		equal(state.character:GetAttribute("K0DodgeSeq"), 3, "third dodge starts when the prior action ends")
-		intent(state, "Dodge", T + 1.36, Vector3.new(0, 0, -1))
-		equal(state.character:GetAttribute("K0DodgeSeq"), 3, "ongoing dodge cannot restart early")
+		intent(state, "Dodge", T)
+		equal(state.character:GetAttribute("K0DodgeSeq"), 1, "first accepted dodge increments the sequence")
+		equal(state.dodge.kind, "Backstep", "first tap backsteps")
+
+		local rollAt = T + dodgeConfig.doubleTapWindow / 2
+		intent(state, "Dodge", rollAt, Vector3.new(-1, 0, 0))
+		equal(state.character:GetAttribute("K0DodgeSeq"), 2, "valid second tap increments the sequence")
+		equal(state.dodge.kind, "SideRoll", "second tap rolls")
+		equal(state.dodge.side, -1, "the roll follows the selected side")
+		intent(state, "Dodge", rollAt + 0.01)
+		equal(state.character:GetAttribute("K0DodgeSeq"), 2, "a third quick tap cannot restart the roll")
+
+		-- One late heartbeat consumes the remaining roll distance and exits Dodge.
+		local resetAt = rollAt + dodgeConfig.duration + 0.01
+		local beforeFinalStep = state.root.Position
+		frame(resetAt, resetAt - rollAt)
+		equal(state.mode, "Idle", "late heartbeat finishes the roll")
+		local rollEnd = state.root.Position
+		near((rollEnd - beforeFinalStep).Magnitude, dodgeConfig.sideRoll.distance, "late heartbeat applies full server roll", 0.002)
+		intent(state, "Dodge", resetAt + 0.01)
+		equal(state.root.Position, rollEnd, "next input preserves the server-approved endpoint")
+		equal(state.character:GetAttribute("K0DodgeSeq"), 3, "dodge becomes available again when the roll ends")
+		equal(state.dodge.kind, "Backstep", "the new first tap starts a backstep")
 	end)
 
 	for _, action in { "Attack", "BlockStart", "Dodge" } do
@@ -430,22 +458,21 @@ return {
 	end
 	case("R2-repeated-input-cannot-extend-buffer", function()
 		local state = playerState()
-		beginSword(state, 1)
-		intent(state, "Attack", T + 0.301)
-		local expires = assert(state.queued).expires
-		intent(state, "Attack", T + 0.32)
+		local definition = beginSword(state, 1)
+		local eligibleAt = bufferAction(state, "Attack", definition)
+		local expires = state.queued.expires
+		intent(state, "Attack", eligibleAt - api.Config.InputBuffer / 2)
 		near(state.queued.expires, expires, "held repeat preserves first expiry")
-		intent(state, "Attack", T + 0.433333333)
+		intent(state, "Attack", eligibleAt + 0.01)
 		equal(state.combo, 2, "due queue consumed once before repeated remote input")
 		equal(state.queued, nil, "repeat does not immediately queue a third attack")
 	end)
 	case("R2-release-cancels-buffered-guard", function()
 		local state = playerState()
-		beginSword(state, 1)
-		intent(state, "BlockStart", T + 0.201)
-		equal(state.queued and state.queued.action, "BlockStart", "guard buffered")
-		intent(state, "BlockEnd", T + 0.25)
-		frame(T + 0.333333333)
+		local definition = beginSword(state, 1)
+		local eligibleAt = bufferAction(state, "BlockStart", definition)
+		intent(state, "BlockEnd", eligibleAt - api.Config.InputBuffer / 2)
+		frame(eligibleAt + 0.01)
 		equal(state.queued, nil, "release cancels guard queue")
 		equal(state.mode, "Attack", "released guard does not start")
 
@@ -463,10 +490,10 @@ return {
 	end
 	case("R2-death-discards-buffer", function()
 		local state = playerState(false)
-		beginSword(state, 1)
-		intent(state, "Attack", T + 0.301)
+		local definition = beginSword(state, 1)
+		local eligibleAt = bufferAction(state, "Attack", definition)
 		state.humanoid.Health = 0
-		frame(T + 0.433333333)
+		frame(eligibleAt + 0.01)
 		equal(state.queued, nil, "death clears queue")
 		equal(state.mode, "Dead", "dead state preserved")
 		equal(state.attack, nil, "death cannot execute buffered attack")
@@ -474,35 +501,36 @@ return {
 	for _, late in { 0.25, 0.2501, 3 } do
 		case("R2-late-buffer-cap-" .. late, function()
 			local state = playerState()
-			beginSword(state, 1)
-			intent(state, "Attack", T + 0.301)
-			frame(T + 0.42 + late, late)
+			local definition = beginSword(state, 1)
+			local eligibleAt = bufferAction(state, "Attack", definition)
+			frame(eligibleAt + late, late)
 			equal(state.queued, nil, "due or expired queue consumed exactly once")
 			equal(state.attack ~= nil, late <= 0.25, "bounded late buffer policy")
 		end)
 	end
 	case("R2-exact-expiry-is-not-accepted", function()
 		local state = playerState()
-		beginSword(state, 1)
-		intent(state, "Attack", T + 0.3)
+		local definition = beginSword(state, 1)
+		local eligibleAt = T + api.Rules.nextAllowedInAttack("Attack", definition)
+		intent(state, "Attack", eligibleAt - api.Config.InputBuffer)
 		equal(state.queued, nil, "eligible == expires is outside half-open lifetime")
-		frame(T + 0.433333333)
+		frame(eligibleAt + 0.01)
 		equal(state.attack, nil, "expired single input never starts next attack")
 	end)
 	case("R2-higher-priority-dodge-replaces-due-attack", function()
 		local state = playerState()
-		beginSword(state, 1)
-		intent(state, "Attack", T + 0.301)
-		intent(state, "Dodge", T + 0.433333333)
+		local definition = beginSword(state, 1)
+		local eligibleAt = bufferAction(state, "Attack", definition)
+		intent(state, "Dodge", eligibleAt + 0.01)
 		equal(state.mode, "Dodge", "higher-priority incoming dodge replaces due attack")
 		equal(state.attack, nil, "buffered attack does not also execute")
 
 	end)
 	case("R2-due-dodge-precedes-lower-priority-remote", function()
 		local state = playerState()
-		beginSword(state, 1)
-		intent(state, "Dodge", T + 0.241)
-		intent(state, "Attack", T + 0.366666667)
+		local definition = beginSword(state, 1)
+		local eligibleAt = bufferAction(state, "Dodge", definition)
+		intent(state, "Attack", eligibleAt + 0.01)
 		equal(state.mode, "Dodge", "due dodge is not overridden by fresh attack")
 		equal(state.queued, nil, "lower-priority remote does not make a second action")
 
