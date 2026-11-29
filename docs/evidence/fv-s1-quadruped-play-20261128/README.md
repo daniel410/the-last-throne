@@ -15,7 +15,11 @@ Studio Solo Play의 서버에서 프로덕션 `CampaignWorld`로 Frozen Vale과 
 
 네 종 모두 메시와 텍스처가 로드됐고 추격 중 다리 본이 움직였다. 서버의 공격 준비, 타격, 회수 상태에서 클라이언트 자세 변화를 관측했다. 영웅과 몬스터 양쪽에 서버가 실제 피해를 적용했고, 각 몬스터는 영웅의 반격을 받은 뒤 전투를 재개했다. 프레임 수는 관측 표본이며 타격 시간이나 애니메이션 길이를 뜻하지 않는다. [Studio Play 구조화 결과](play.json)
 
-Frozen Vale 전체 격리 Studio 회귀는 지면·연결로·모션·본편 저장·선택 퀘스트와 `SaveUnknown` 및 `Busy` 재시도를 포함해 **4,463건 통과**했다. 단일 빌드 역할 10건과 로딩 337건도 통과했다. 별도 순수 Lua 스위트 `frozen-vale.spec.lua`는 기존 확장 선택 목표를 필수로 읽는 `DW-01:exp_1`에서, `campaign-reorder.spec.lua`는 기존 역사적 재도전 fixture의 `StoryLocked`에서 각각 중단됐다. 두 스위트와 생산 로직은 이번 변경에 포함되지 않는다. [Frozen Vale 전체 엔진 결과](frozen-native.json)
+Frozen Vale 전체 격리 Studio 회귀는 지면·연결로·모션·본편 저장·선택 퀘스트와 `SaveUnknown` 및 `Busy` 재시도를 포함해 **4,463건 통과**했다. 단일 빌드 역할 10건과 로딩 337건도 통과했다. [Frozen Vale 전체 엔진 결과](frozen-native.json)
+
+후속 수정으로 `frozen-vale.spec.lua` 569건과 `campaign-reorder.spec.lua` 1,873건을 통과했다. Frozen Vale 검사는 기본 저널의 필수 목표로 진행한다. 캠페인 재배치 검사는 과거 저장을 실제 계정 변환에 통과시키고, Easy 재도전이 반복 보상과 자체 후속 교전을 유지하는 동안 미완료 Gloamwood 본편이 보존되는지 검사한다. 모드별 과거 재도전 3,723건, 저장 변환 88건, XP 및 레벨 요건 301,935건도 통과했다. [Frozen Vale Lua 검사](../../../tests/frozen-vale.spec.lua) · [캠페인 재배치 Lua 검사](../../../tests/campaign-reorder.spec.lua)
+
+별도 `campaign-expansion.spec.lua`는 최초 완료 Gold의 기존 19,170 고정값 검사에서 중단됐다. 해당 스위트와 게임 규칙은 이번 수정 범위 밖이며 후속 점검 담당은 QA다.
 
 ## 재현
 

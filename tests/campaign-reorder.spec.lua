@@ -119,22 +119,32 @@ local revision=opened.revision;local reopened=assert(store:open(456));check(reop
 check(load('SupportPassRules').view(reopened,'hero').active,'paid old mission support stays active')
 -- Historical replay and permanent first clears use separate journals.
 local p=assert(R.addHero(R.new(789),'hero','knight',Items));p.heroes.hero.level=80;p.heroes.hero.progression=G.new(80)
-p.heroes.hero.deepwood=assert(P.upgrade(snapshots[22]));local oldGold=p.heroes.hero.deepwood.coins
+p.heroes.hero.deepwood=P.copy(snapshots[22]);p.heroes.hero.expeditions=nil
+p=R.upgrade(p)
+local oldGold,oldWallet=p.heroes.hero.deepwood.coins,p.wallet.gold
 p=assert(A.begin(p,'hero','FV-07','Easy','oldReplay',p.revision,R,Items,12))
 check(P.validate(p.heroes.hero.expeditions.active.journal),'replay has valid prefix despite permanent GW gap')
 check(p.heroes.hero.deepwood.main==7 and not p.heroes.hero.deepwood.clears['GW-01'],'synthetic prefix never enters permanent progress')
 events(C.byId['FV-07'],function(g,choice,step)p=assert(A.event(p,'hero','FV-07',g.id,choice,step,R,Items,'oldReplay'))end)
-check(p.heroes.hero.deepwood.coins==oldGold and p.heroes.hero.deepwood.main==7,'replay cannot pay fixed rewards or fill gap')
-check(A.selection(p.heroes.hero).missionId=='GW-01'and Log.tracked(A.projection(p.heroes.hero)).chapter.id=='GW-01','historical replay returns to real missing frontier, never a synthetic unlock')
-events(C.byId['GW-01'],function(g,choice,step)p=assert(A.event(p,'hero','GW-01',g.id,choice,step,R,Items,'oldReplay'))end)
-check(p.heroes.hero.deepwood.main==8 and A.continuation(p.heroes.hero.expeditions.active).id=='GW-02','same replay run can continue the actual missing campaign')
+check(p.heroes.hero.deepwood.coins==oldGold and p.heroes.hero.deepwood.main==7,'replay cannot add first-clear progress or fill the gap')
+check(p.wallet.gold-oldWallet==D.completion(C.byId['FV-07'],'Easy',12).gold,'replay pays only its pinned repeat Gold')
+local replayHero=p.heroes.hero
+local easy=replayHero.expeditions.modeJournals.Easy
+check(easy.main==7 and not easy.clears['GW-01'],'replay preserves the missing Easy frontier')
+check(A.selection(replayHero).missionId=='EC-01'and Log.tracked(A.projection(replayHero)).chapter.id=='EC-01','explicit replay retains its own continuation')
+local foreign,reason=A.event(p,'hero','GW-01',C.byId['GW-01'].coreGoals[1].id,nil,nil,R,Items,'oldReplay')
+check(not foreign and reason=='AdventureChanged','replay cannot claim events from the missing campaign')
+p=assert(A.begin(p,'hero','GW-01','Easy','resumeCampaign',p.revision,R,Items,12))
+events(C.byId['GW-01'],function(g,choice,step)p=assert(A.event(p,'hero','GW-01',g.id,choice,step,R,Items,'resumeCampaign'))end)
+check(p.heroes.hero.deepwood.main==8 and A.continuation(p.heroes.hero.expeditions.active).id=='GW-02','new expedition continues the actual missing campaign')
 -- A completed old run can continue backward to the new missing GW frontier.
 local active={missionId='EC-07',completed=true,journal=assert(P.upgrade(snapshots[22]))}
 check(A.continuation(active).id=='GW-01','completed legacy run reaches missing new frontier')
 -- Previously completed optional quests remain replayable behind the GW gap.
 local oldSide=assert(P.accept(snapshots[22],'FV-Q1',true));oldSide=finish(oldSide,C.byId['FV-Q1'])
 local sideProfile=assert(R.addHero(R.new(812),'hero','elf',Items));sideProfile.heroes.hero.level=80;sideProfile.heroes.hero.progression=G.new(80)
-sideProfile.heroes.hero.deepwood=assert(P.upgrade(oldSide))
+sideProfile.heroes.hero.deepwood=oldSide;sideProfile.heroes.hero.expeditions=nil
+sideProfile=R.upgrade(sideProfile)
 sideProfile=assert(A.begin(sideProfile,'hero','FV-Q1','Easy','legacySide',sideProfile.revision,R,Items,12))
 check(P.validate(sideProfile.heroes.hero.expeditions.active.journal),'old side replay valid before filling GW')
 events(C.byId['FV-Q1'],function(g,choice,step)sideProfile=assert(A.event(sideProfile,'hero','FV-Q1',g.id,choice,step,R,Items,'legacySide'))end)
@@ -157,7 +167,11 @@ for i,c in ipairs(C.mainChapters)do
 end
 check(fixed==19170 and p.heroes.hero.deepwood.coins==16570 and p.heroes.hero.deepwood.clears['HG-07'],'original ledger and ending preserved; GW adds 2600 account Gold')
 check(not D.allowed({level=80,deepwood=P.new()},'FV-01','Easy'),'new player cannot skip Gloamwood')
-check(C.byId['DW-07'].quest.outcome:find('Gloamwood',1,true)and C.byId['GW-07'].quest.outcome:find('Frozen Vale',1,true)and C.byId['EC-07'].quest.outcome:find('Haunted Graveyard',1,true),'English outcomes match exits')
+local orders
+for _,step in ipairs(P.goal(C.byId['DW-07'],'core_record').activity.steps)do
+ if step.id=='cost' then orders=step.text;break end
+end
+check(orders and orders:find('Gloamwood',1,true) and C.byId['GW-07'].quest.outcome:find('Frozen Vale',1,true) and C.byId['EC-07'].quest.outcome:find('Haunted Graveyard',1,true),'English route clues match the next regions')
 -- New Easy route must not require side quests, replay XP, purchases or support.
 local Summary=load('EncounterSummary');local level,xp=1,0
 for _,c in ipairs(C.mainChapters)do

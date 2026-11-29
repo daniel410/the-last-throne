@@ -11,20 +11,22 @@ local frozenXP,frozenGold,kinds=0,0,{}
 for number=1,21 do
  local c=C.mainChapters[number];check(c and c.number==number,'contiguous main story')
  for _,g in ipairs(c.goals)do
-  check(P.available(s,c,g),'ordered goal available '..c.id..':'..g.id)
-  if g.activity and g.activity.steps then
-   for _,step in ipairs(g.activity.steps)do
-    local choice=step.choices and step.choices[1].id
-    local n,e=P.apply(s,c.id,g.id,choice,step.id);check(n and not e,'saved activity step');s=n
+  if P.required(s,g) then
+   check(P.available(s,c,g),'ordered goal available '..c.id..':'..g.id)
+   if g.activity and g.activity.steps then
+    for _,step in ipairs(g.activity.steps)do
+     local choice=step.choices and step.choices[1].id
+     local n,e=P.apply(s,c.id,g.id,choice,step.id);check(n and not e,'saved activity step');s=n
+    end
+   else
+    local n,e=P.apply(s,c.id,g.id,g.choice and 'sanctuary' or nil);check(n and not e,'saved interaction/battle');s=n
    end
-  else
-   local n,e=P.apply(s,c.id,g.id,g.choice and 'sanctuary' or nil);check(n and not e,'saved interaction/battle');s=n
-  end
-  check(P.validate(s),'journal valid after each event')
-  local again,e,reward=P.apply(s,c.id,g.id);check(again and not e and reward.repeated and reward.xp==0 and reward.coins==0,'retry cannot duplicate reward')
-  if c.epic==3 then
-   for _,enemy in ipairs(g.enemies)do kinds[enemy.kind]=true;check(Config.profiles[enemy.kind]~=nil,'server combat profile')end
-   local batches=Balance.encounterWaves(c,g);for _,batch in ipairs(batches)do check(#batch<=Balance.packSize(c,g),'bounded finite wave')end
+   check(P.validate(s),'journal valid after each event')
+   local again,e,reward=P.apply(s,c.id,g.id);check(again and not e and reward.repeated and reward.xp==0 and reward.coins==0,'retry cannot duplicate reward')
+   if c.epic==3 then
+    for _,enemy in ipairs(g.enemies)do kinds[enemy.kind]=true;check(Config.profiles[enemy.kind]~=nil,'server combat profile')end
+    local batches=Balance.encounterWaves(c,g);for _,batch in ipairs(batches)do check(#batch<=Balance.packSize(c,g),'bounded finite wave')end
+   end
   end
  end
  check(s.main==number and s.clears[c.id],'chapter advances only after all goals')
@@ -40,7 +42,7 @@ for _,c in ipairs(C.chapters)do if c.epic==3 and c.side then
  local n,e=P.accept(s,c.id,true);check(n and not e,'optional discovery accepted');s=n
  for _,g in ipairs(c.goals)do
   for _,enemy in ipairs(g.enemies)do kinds[enemy.kind]=true end
-  if not s.flags[c.id..':'..g.id] then s=assert(P.apply(s,c.id,g.id))end
+  if P.required(s,g) and not s.flags[c.id..':'..g.id] then s=assert(P.apply(s,c.id,g.id))end
  end
  check(s.clears[c.id] and P.validate(s),'optional report complete and saved')
 end end
