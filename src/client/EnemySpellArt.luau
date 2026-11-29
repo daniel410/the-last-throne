@@ -134,7 +134,7 @@ function A.attach(r)
  elseif r.stage=='projectile'then
   if magic then
    local fireSize=({spark=1.4,fork=1.8,cinderfan=1.8,vent=2.1,crownfire=2.4})[r.profile.fireStyle]or 2.2
-   flare(r,family=='fire'and fireSize or family=='shadow'and 1.65 or 1.45)
+   flare(r,r.iceElf and 1.05 or family=='fire'and fireSize or family=='shadow'and 1.65 or 1.45)
   end
   if family=='fire'then
    local style=r.profile.fireStyle
@@ -142,7 +142,7 @@ function A.attach(r)
    particles(r,'TurbulentFlame',FIRE,0,.65,.6,.28,22,false,Vector3.new(0,0,.3))
    particles(r,'CoolingSmoke',SMOKE,0,.45,.5,.38,7,true,Vector3.new(0,0,.8))
   elseif family=='frost'then
-   wake(r,2,.075,2.2);particles(r,'IceDust',SPARK,0,.12,.4,.3,12,false)
+   wake(r,2,.075,2.2);particles(r,'IceDust',SPARK,0,r.iceElf and .20 or .12,.4,.3,12,false)
    particles(r,'ColdVapor',SMOKE,0,.55,.25,.28,6,true)
   elseif family=='arcane'then orbit(r,'RunicHelix',.65,0,.4,.5,.06);wake(r,1,.13,2)
   elseif family=='soul'then wake(r,3,.14,2.5);particles(r,'SoulMotes',SMOKE,0,.24,.6,.4,8,false)
@@ -151,7 +151,7 @@ function A.attach(r)
   elseif family=='web'then wake(r,2,.028,1.4)
   else particles(r,'DustWake',SMOKE,0,.25,.5,.25,6,true)end
  elseif r.stage=='impact'then
-  if magic then flare(r,r.profile.heavy and 3.8 or 2.8)end
+  if magic then flare(r,r.iceElf and 1.75 or r.profile.heavy and 3.8 or 2.8)end
   if family=='arcane'then
    orbit(r,'ArcaneContactRune',.7,0,.35,0,.065);orbit(r,'ArcaneContactCrossing',.7,0,-.55,math.pi*.5,.045)
   elseif family=='soul'then
@@ -180,7 +180,7 @@ function A.attach(r)
   elseif magic then shockwave(r,family=='fire'and 1.6 or 1.25,false)end
   particles(r,'ImpactSparks',SPARK,magic and 12 or 5,.13,3,.32,nil,false)
   if family=='fire'then particles(r,'ImpactFlame',FIRE,8,1.2,1.6,.4,nil,false);particles(r,'AfterSmoke',SMOKE,4,.8,.5,.55,nil,true)
-  elseif family=='frost'then particles(r,'FrostMist',SMOKE,5,.75,.7,.38,nil,true)
+  elseif family=='frost'then particles(r,'FrostMist',SMOKE,5,r.iceElf and 1.06 or .75,.7,.38,nil,true)
   elseif family=='venom'then particles(r,'AcidSpray',SMOKE,6,.45,2,.38,nil,false)
   elseif family=='soul'then
    particles(r,'SoulAscentMotes',SMOKE,5,.35,.7,.45,nil,false)

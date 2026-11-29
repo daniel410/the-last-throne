@@ -6,6 +6,8 @@ local Style=require(script.Parent.CombatVFXStyle)
 local V={}
 local records={};local budget=0
 local MAX_PARTS=640;local MAX_RECORDS=64
+local ICE_CYAN=Color3.fromRGB(105,219,248)
+local ICE_RIDGE=Color3.fromRGB(211,248,255)
 local function remove(r)
  if r.dead then return end;r.dead=true;budget-=#r.parts;Art.release(r)
  if r.model.Parent then r.model:Destroy()end
@@ -30,7 +32,8 @@ local function make(d,stage,owner,sequence,now,lifetime)
  model:SetAttribute('SpellId',d.id);model:SetAttribute('SpellMotif',p.motif);model:SetAttribute('SpellOrnament',p.ornament);model:SetAttribute('SpellStage',stage)
  model:SetAttribute('SpellStyle',p.fireStyle or p.motif)
  model.Parent=workspace
- local r={model=model,parts={},profile=p,definition=d,owner=owner,sequence=sequence,at=now,life=lifetime,stage=stage,color=Color3.fromRGB(table.unpack(p.color))}
+ local r={model=model,parts={},profile=p,definition=d,owner=owner,sequence=sequence,at=now,life=lifetime,stage=stage,
+  color=Color3.fromRGB(table.unpack(p.color)),iceElf=d.element=='frost' and (p.kind=='IceElf' or p.kind=='QueenIceElf')}
  records[#records+1]=r;return r
 end
 local function part(r,name,size,cf,shape,color,alpha)
@@ -65,7 +68,19 @@ local function motif(r)
   local count=m=='icespear' and 1 or m=='frostfang' and 2 or m=='prism' and 3 or 5
   for i=1,count do
    local x=(i-(count+1)/2)*.29
-   part(r,'CrystalBlade',Vector3.new(.27,.38,1.8-(i%2)*.3),CFrame.new(x,0,0)*CFrame.Angles(0,0,math.pi*.25),'wedge')
+   if r.iceElf then
+    local main=count==1 or i==2
+    local length=main and 2.65 or 1.53
+    local blade=CFrame.new(x*1.24,0,main and 0 or .43)*CFrame.Angles(0,-x*.36,math.pi*.25)
+    local crystal=part(r,'CrystalBlade',Vector3.new(main and .48 or .33,main and .61 or .43,length),blade,'wedge',ICE_CYAN)
+    if crystal then
+     r.parts[#r.parts].alpha=.10;crystal.Transparency=.10
+     local ridge=part(r,'IceElfCrystalFacet',Vector3.new(.22,.29,length*.86),blade*CFrame.new(.13,.09,.04)*CFrame.Angles(0,0,-.52),'wedge',ICE_RIDGE,.19)
+     if ridge then ridge.Material=Enum.Material.Ice end
+    end
+   else
+    part(r,'CrystalBlade',Vector3.new(.27,.38,1.8-(i%2)*.3),CFrame.new(x,0,0)*CFrame.Angles(0,0,math.pi*.25),'wedge')
+   end
   end
  elseif m=='rock' or m=='iceboulder' or m=='meteor' or m=='magma'then
   local stone=m=='rock'or m=='meteor'or m=='magma'
@@ -208,7 +223,11 @@ function V.impact(d,position,now,owner,sequence,normal)
   local v=r.parts[#r.parts]
   v.velocity=Vector3.new(math.cos(a),.5+(i%3)*.22,math.sin(a))*(ice and 3.2 or 2.4)
   v.gravity=family=='soul'and 1 or -5
-  if family=='soul'then
+  if r.iceElf and p then
+   p.Name='IceElfShatterCrystal';p.Material=Enum.Material.Ice;p.Color=i%2==0 and ICE_RIDGE or ICE_CYAN
+   v.size=Vector3.new(.22,.73+i%3*.16,.30);v.alpha=.1
+   v.velocity*=1.5;v.gravity=-10
+  elseif family=='soul'then
    v.velocity=Vector3.new(math.cos(a)*.6,1.9+i%3*.25,math.sin(a)*.6)
   elseif family=='shadow'then
    local offset=Vector3.new(math.cos(a),math.sin(a),0)*.9;v.cf=CFrame.new(offset)*v.cf.Rotation
@@ -228,8 +247,13 @@ local function crest(r,cf,height)
  if m=='web'then
   for _,angle in ipairs({-.55,.55})do part(r,'SilkLattice',Vector3.new(1.1,.045,.045),cf*CFrame.Angles(0,angle,0),nil,nil,.2)end
  elseif e=='frost'then
-  part(r,'IceSpire',Vector3.new(.35,height,.4),cf*CFrame.new(0,height*.5,0),'wedge')
-  part(r,'IceFacet',Vector3.new(.18,height*.6,.3),cf*CFrame.new(.2,height*.3,0)*CFrame.Angles(0,0,-.35),'wedge',Color3.fromRGB(220,250,255),.35)
+  local width=r.iceElf and .58 or .35
+  local spire=part(r,'IceSpire',Vector3.new(width,height,width+.05),cf*CFrame.new(0,height*.5,0),'wedge',r.iceElf and ICE_CYAN or nil)
+  local facet=part(r,'IceFacet',Vector3.new(r.iceElf and .30 or .18,height*.6,.3),cf*CFrame.new(r.iceElf and .26 or .2,height*.3,0)*CFrame.Angles(0,0,-.35),'wedge',r.iceElf and ICE_RIDGE or Color3.fromRGB(220,250,255),.35)
+  if r.iceElf and spire and facet then
+   spire.Material=Enum.Material.Ice;facet.Material=Enum.Material.Ice
+   r.parts[#r.parts-1].alpha=.10;r.parts[#r.parts].alpha=.17
+  end
  elseif e=='fire'then
   part(r,'FlameJet',Vector3.new(.45,height,.4),cf*CFrame.new(0,height*.5,0),'wedge')
   part(r,'HotCore',Vector3.new(.18,height*.55,.2),cf*CFrame.new(0,height*.3,0),'wedge',Color3.fromRGB(255,228,108),.25)

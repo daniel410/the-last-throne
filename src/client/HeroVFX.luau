@@ -44,17 +44,23 @@ local function erase(i)
  local r=table.remove(active,i);restoreHeldAxe(r)
  if r.light then lightCount-=1 end;beams-=#r.lines;chips-=#r.chips;glowCount-=#r.glows;particleCount-=r.particles;Surfaces.release(r);r.model:Destroy()
 end
-local function atmosphere(r,name,at,flame,count,scale)
+local function atmosphere(r,name,at,kind,count,scale)
  if r.compact then return end
+ local flame,frost=kind=="fire",kind=="frost"
  count=math.min(count,(Input.TouchEnabled and 96 or 192)-particleCount);if count<=0 then return end
  local a=Instance.new('Attachment');a.Name=name..'Origin';a.Parent=r.carrier;a.WorldPosition=at
  local e=Instance.new('ParticleEmitter');e.Name=name;e.Texture=flame and'rbxasset://textures/particles/fire_main.dds'or'rbxasset://textures/particles/smoke_main.dds'
- e.Enabled=false;e.Rate=0;e.EmissionDirection=Enum.NormalId.Top;e.SpreadAngle=Vector2.new(22,22)
- e.Lifetime=NumberRange.new(.18,math.min(.32,r.life));e.Speed=NumberRange.new(1.8,3.5);e.Drag=2;e.Acceleration=Vector3.yAxis*(flame and 6 or 2)
- e.Color=flame and ColorSequence.new(Color3.fromRGB(255,171,47),Color3.fromRGB(206,55,22))or ColorSequence.new(Color3.fromRGB(206,230,237))
- e.LightEmission=flame and .7 or .08;e.LightInfluence=flame and 0 or .5
+ e.Enabled=false;e.Rate=0;e.EmissionDirection=Enum.NormalId.Top
+ e.SpreadAngle=frost and Vector2.new(72,72)or Vector2.new(22,22)
+ e.Lifetime=NumberRange.new(.18,math.min(frost and .36 or .32,r.life))
+ e.Speed=frost and NumberRange.new(.7,2.2)or NumberRange.new(1.8,3.5)
+ e.Drag=2;e.Acceleration=Vector3.yAxis*(flame and 6 or frost and .35 or 2)
+ e.Color=flame and ColorSequence.new(Color3.fromRGB(255,171,47),Color3.fromRGB(206,55,22))
+  or ColorSequence.new(frost and Color3.fromRGB(181,236,249) or Color3.fromRGB(206,230,237))
+ e.LightEmission=flame and .7 or frost and .28 or .08
+ e.LightInfluence=flame and 0 or frost and .18 or .5
  e.Size=NumberSequence.new({NumberSequenceKeypoint.new(0,.15*scale),NumberSequenceKeypoint.new(.4,.65*scale),NumberSequenceKeypoint.new(1,scale)})
- e.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,flame and .3 or .68),NumberSequenceKeypoint.new(.5,flame and .55 or .8),NumberSequenceKeypoint.new(1,1)})
+ e.Transparency=NumberSequence.new({NumberSequenceKeypoint.new(0,flame and .3 or frost and .56 or .68),NumberSequenceKeypoint.new(.5,flame and .55 or .8),NumberSequenceKeypoint.new(1,1)})
  e.Rotation=NumberRange.new(-35,35);e.RotSpeed=NumberRange.new(-35,35);e:SetAttribute('ReviewBurstCount',count);e.Parent=a;e:Emit(count)
  r.particles+=count;particleCount+=count
 end
@@ -620,11 +626,11 @@ function FX.incoming(character,d,center,seq,pulse,landingAt,valid)
    shell(r,at,siege)
   else
    local size=shape=="rain" and Vector3.new(.16,spirit and 2.8 or 1.65,.22)
-    or shape=="hail" and Vector3.new(.48,1.45,.55) or Vector3.new(.31,.95,.36)
+    or shape=="hail" and Vector3.new(.72,1.95,.80) or Vector3.new(.31,.95,.36)
    local height=shape=="hail" and 9 or shape=="ash" and 6 or 8
    local tip=at+Vector3.yAxis*size.Y*.5
    local shard=Surfaces.volume(r,spirit and "SpiritCanopyLeaf" or "FallingShardVolume",tip,
-    size,nil,.14,"wedge",shape=="hail" and Enum.Material.Ice or nil)
+    size,shape=="hail" and Color3.fromRGB(118,215,247) or nil,.14,"wedge",shape=="hail" and Enum.Material.Ice or nil)
    if shard then
     local face=r.faces[#r.faces]
     face.cf=CFrame.new(tip)*CFrame.Angles(math.pi,0,.12)
@@ -806,7 +812,7 @@ local function signature(r,key,c)
    local at=floor+Vector3.new(math.cos(a),0,math.sin(a))*radius*.22
    if not compact then
     tongue(r,'CalderaEruptionTongue',at,8.2+(i%2)*1.8,1.9,a,palette.fire)
-    if emphasis then atmosphere(r,'CalderaFire',at,true,4,2) end
+    if emphasis then atmosphere(r,'CalderaFire',at,"fire",4,2) end
     Surfaces.plume(r,'CalderaVentPlume',at+Vector3.yAxis*(1.8+i*.45),3.2+i*.4,5+i*.8,Color3.fromRGB(255,145,40),'rbxassetid://125374985892345',.26)
    end
    curve(r,'CalderaLivingJet',function(t,u)
@@ -844,12 +850,19 @@ local function signature(r,key,c)
   end
   local crystals=compact and 3 or 6
   for i=1,crystals do local a=i*math.pi*2/crystals;local radial=Vector3.new(math.cos(a),0,math.sin(a))
-   local p=Surfaces.volume(r,'TempestSuspendedCrystal',floor+radial*radius*.28+Vector3.yAxis*(1.8+i%3*.8),Vector3.new(.55,2,.6),palette.frost:Lerp(r.hot,.25),.2,'wedge',Enum.Material.Ice)
-   if p then r.faces[#r.faces].drift=radial*(c.final and -radius*.2 or .5)+Vector3.yAxis*.7 end
+   local at=floor+radial*radius*.26+Vector3.yAxis*(1.8+i%3*.8)
+   local p=Surfaces.volume(r,'TempestSuspendedCrystal',at,Vector3.new(.82,2.6+i%3*.3,.94),palette.frost:Lerp(r.hot,.3),.11,'wedge',Enum.Material.Ice)
+   if p then
+    local face=r.faces[#r.faces]
+    face.cf=CFrame.lookAt(at,at-radial)*CFrame.Angles(.24,0,.37)
+    face.drift=radial*(c.final and -radius*.2 or .5)+Vector3.yAxis*.7
+   end
   end
-  for i=1,3 do local a=i*math.pi*2/3;local at=floor+Vector3.new(math.cos(a),0,math.sin(a))*radius*.5
-   local p=Surfaces.volume(r,'FrostRimFacet',at+Vector3.yAxis*.6,Vector3.new(.45,1.2,.5),palette.frost,.35,'wedge',Enum.Material.Ice)
-   if p then r.faces[#r.faces].emerge={duration=.18,delay=0}end
+  for i=1,3 do
+   local angle=i*math.pi*2/3
+   local radial=Vector3.new(math.cos(angle),0,math.sin(angle))
+   local base=floorAt(floor+radial*radius*.5,c.character)
+   Art.iceSpire(r,base,radial,1.8+i*.24,.75,(i-1)*.03)
   end
   debris(r,floor,5,'IceShard',1.5)
  end
@@ -1483,7 +1496,13 @@ function FX.skill(character,id,first,last,pulse,points,muzzle,castDirection,fanE
   else
    ring(r,"LandingRipple",floor,math.min(radius,4),width*.5,false,false,nil,nil,r.compact and 8 or nil)
   end
-  if shape=="hail" then debris(r,floor,4,"IceShard",.82)
+  if shape=="hail" then
+   local lanes=rainCount(profile,r.compact)
+   for lane=1,lanes do
+    local at=rainFloor(last,d.radius,pulse,lane,lanes,character)
+    Art.iceShatter(r,at+Vector3.yAxis*.26,emphasis and 1.35 or 1,r.compact and 1 or 3)
+    atmosphere(r,"HailFrostMist",at,"frost",2,1.65)
+   end
   elseif shape=="ash" then debris(r,floor,4,"Ember",.76) end
  elseif lavaEruption then
   r.model:SetAttribute("PrimaryIconCue",true)
@@ -1673,7 +1692,7 @@ function FX.skill(character,id,first,last,pulse,points,muzzle,castDirection,fanE
     return at+radial*reach+Vector3.yAxis*(.16+math.sin(t*math.pi)*.22)
    end,3,.17,r.hot)
    local pos=at+right*side*.75
-   atmosphere(r,"SteamVapor",pos,false,3,1.1)
+   atmosphere(r,"SteamVapor",pos,"steam",3,1.1)
    curve(r,"SteamWisp",function(t,u)
     return pos+right*side*(t*.77+u*.37)+flat*math.sin(t*math.pi)*.37
      +Vector3.yAxis*(.2+t*1.65+u*.92)
@@ -1852,7 +1871,7 @@ function FX.skill(character,id,first,last,pulse,points,muzzle,castDirection,fanE
     local a=i*math.pi*2/3+phase;local at=floor+Vector3.new(math.cos(a),0,math.sin(a))*radius*.56
     local height=1.8+(i%2)*.6
     tongue(r,'AreaFlameTongue',at,height,.8,a,r.color)
-    if shape=='fire'then atmosphere(r,'AreaFire',at,true,2,.8)end
+    if shape=='fire'then atmosphere(r,'AreaFire',at,"fire",2,.8)end
    end
   else
    local length=math.min((last-first).Magnitude,10)
@@ -1944,7 +1963,7 @@ function FX.skill(character,id,first,last,pulse,points,muzzle,castDirection,fanE
    end
    if shape=='lava'then
     for i=1,3 do local a=i*math.pi*2/3;local radial=Vector3.new(math.cos(a),0,math.sin(a));local at=floor+radial*radius*.28
-     tongue(r,'LavaVent',at,1.8+i*.2,.65,a,palette.fire);atmosphere(r,'LavaFire',at,true,2,.8)
+     tongue(r,'LavaVent',at,1.8+i*.2,.65,a,palette.fire);atmosphere(r,'LavaFire',at,"fire",2,.8)
      Surfaces.bar(r,'MoltenSeam',floor+radial*.4+Vector3.yAxis*.05,floor+radial*radius*.72+Vector3.yAxis*.05,.12,palette.fire,.28,Enum.Material.Neon)
     end
    end
@@ -1965,13 +1984,9 @@ function FX.skill(character,id,first,last,pulse,points,muzzle,castDirection,fanE
    local facets=(frostStep or ringFront and compact) and 4 or 8
    for i=1,facets do
     local a=i*math.pi*2/facets;local radial=Vector3.new(math.cos(a),0,math.sin(a))
-    local height=(frostStep and .56 or math.min(2.6,1+radius*.1))*(i%2==0 and 1 or .65)
-    local facet=Surfaces.volume(r,'FrostRimFacet',floor+radial*radius*(frostStep and .42 or .8)+Vector3.yAxis*height*.5,Vector3.new(.5,height,.65),i%2==0 and r.color or Color3.fromRGB(198,244,255),.24,'wedge',Enum.Material.Ice)
-    if facet then
-     local face=r.faces[#r.faces];face.cf=CFrame.lookAt(facet.Position,facet.Position+radial)*CFrame.Angles(.18,0,(i%2==0 and 1 or -1)*.12)
-     facet.CFrame=face.cf
-     face.emerge={duration=.18,delay=(ringFront and .045 or 0)+(i%3)*.012}
-    end
+    local height=(frostStep and .86 or math.min(3.3,2+radius*.12))*(i%2==0 and 1 or .68)
+    local base=floorAt(floor+radial*radius*(frostStep and .42 or .8),character)
+    Art.iceSpire(r,base,radial,height,frostStep and .46 or .78,(ringFront and .045 or 0)+(i%3)*.012)
    end
   else
   local at=area and floorAt(last,character)or last
@@ -2039,10 +2054,19 @@ function FX.skill(character,id,first,last,pulse,points,muzzle,castDirection,fanE
  end
  Art.accents(r,artContext)
  Polish.finish(r,artContext)
+ if shape=="frost" and area and id~="mage.cryo.ice_ward" then
+  local reach=frostStep and math.min(radius*.48,3.2) or math.min(radius*.65,8)
+  Art.rime(r,floor,reach,frostStep and 3 or 6,phase,character)
+  for i=1,frostStep and 1 or 3 do
+   local angle=i*2*math.pi/3+phase
+   local radial=Vector3.new(math.cos(angle),0,math.sin(angle))
+   atmosphere(r,"GroundFrostMist",floorAt(floor+radial*reach*.44,character),"frost",3,frostStep and 1.4 or 2.4)
+  end
+ end
  if row.key=="lightning"then for _,face in ipairs(r.faces)do face.fadeDuration=.16 end end
  if not bomb and not cinderRing and shape~="steam" and not rallyingSlash and not steelSweep and not cragCleave
   and not vineBurst and not lavaEruption and not warcryAssault and not twinAxe and not stormArrow and not froststorm and not groundShape
-  and not (profile.authoredRelease or crossfire)
+  and row.key~="frost" and not (profile.authoredRelease or crossfire)
   and (d.damage or 1)>0 and(d.form~="chain"or type(points)=="table"and #points>0)then
   local at=Art.kind(id)=="MoltenLine" and floorAt(last,character)+Vector3.yAxis*.2 or area and floorAt(last,character)+Vector3.yAxis*.35 or row.key=="fire"and last or (vector(muzzle)and(muzzle-first).Magnitude>.35 and(muzzle-first).Magnitude<=8 and muzzle or first+dir*1.6)
   local scale=quickfire and .85 or echoArrows and .72 or (fanLanes and row.key=="gun") and 1.25
@@ -2515,8 +2539,12 @@ function FX.contact(at,classId,id,direction,scale,compact,consumedMark,appliedMa
  else
   elementalContact(r,at,cf,size)
  end
- if not compact and not force and (row.key=="frost"or row.key=="earth"or row.key=="fire"or row.key=="bomb")then
-  debris(r,at,3,row.key=="frost"and"IceShard"or row.key=="earth"and"RockChip"or"Ember",size)
+ if not compact then
+  if row.key=="frost" then
+   Art.iceShatter(r,at,size,4)
+  elseif not force and (row.key=="earth"or row.key=="fire"or row.key=="bomb")then
+   debris(r,at,3,row.key=="earth"and"RockChip"or"Ember",size)
+  end
  end
  if not weaponStar and (not force or not distinctContact) then
   local flash=Surfaces.volume(r,"ContactVolume",at,Vector3.one*(distinctContact and .38 or .65)*size,r.hot,.25,"ball")

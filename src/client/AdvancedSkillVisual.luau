@@ -437,7 +437,7 @@ function Visual.play(character,id,origin,center,pulse,points,attackSeq,firedAt,s
    local burst=targetFloor+Vector3.yAxis*Bomb.radius
    if not primary then impact(burst,color,.75) end
    Audio.play("impact",burst,"dwarf",id,character,Players.LocalPlayer~=nil and Players.LocalPlayer.Character==character)
-  elseif decorate and not ultimateSignature and not ((steamBurst or groundBurst or stormArrow or froststorm or groundShape
+  elseif decorate and not ultimateSignature and not ((d.element=="frost" or steamBurst or groundBurst or stormArrow or froststorm or groundShape
    or vfxProfile and vfxProfile.authoredRelease) and primary) then
    impact(center,color,2)
   end
@@ -533,7 +533,8 @@ function Visual.play(character,id,origin,center,pulse,points,attackSeq,firedAt,s
    impact(center,color,1.2)
   end
  end
- if not compact and not bomb and d.form~="chain" and id~="elf.marksman.crossfire" and not authoredRelease and type(points)=="table" then
+ if not compact and not bomb and not (primary and d.element=="frost") and d.form~="chain"
+  and id~="elf.marksman.crossfire" and not authoredRelease and type(points)=="table" then
   for i=1,math.min(#points,4) do impact(points[i],color,.7) end
  end
 end

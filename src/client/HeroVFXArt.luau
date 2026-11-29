@@ -3,6 +3,12 @@ local S=require(script.Parent.HeroVFXSurfaces)
 local Geometry=require(script.Parent.SkillEffectGeometry)
 local Art={axeCatchSeconds=.075}
 local UP=Vector3.yAxis
+local ICE_BLUE=Color3.fromRGB(48,143,200)
+local ICE_EDGE=Color3.fromRGB(213,249,255)
+local iceProjectiles={
+ FrostLance={length=4.2,width=.48}, IceShard={length=2.24,width=.72},
+ ShatterDart={length=1.35,width=.34}, GlacialSpike={length=5.8,width=1.08},
+}
 local types={
  ['mage.pyro.ember_lance']='EmberLance',['mage.pyro.flame_dart']='FlameDart',
  ['mage.pyro.magma_spear']='MagmaSpear',['mage.pyro.molten_line']='MoltenLine',
@@ -38,9 +44,64 @@ local function gem(r,name,tip,axis,length,width,color,material)
  local offsets={frame.RightVector*width,frame.UpVector*width,-frame.RightVector*width,-frame.UpVector*width}
  for i=1,4 do
   local shade=i%2==0 and color:Lerp(r.hot,.28) or color:Lerp(Color3.new(0,0,0),.18)
-  local faceMaterial=material==Enum.Material.Ice and i==1 and Enum.Material.Neon or material
-  S.triangle(r,name,tip,waist+offsets[i],waist+offsets[i%4+1],shade,.22,faceMaterial)
-  S.triangle(r,name,tip-axis*length,waist+offsets[i%4+1],waist+offsets[i],shade,.3,material)
+  local ice=material==Enum.Material.Ice
+  if ice then shade=i%2==0 and color:Lerp(ICE_EDGE,.55) or color:Lerp(ICE_BLUE,.66) end
+  local faceMaterial=ice and i==1 and Enum.Material.Neon or material
+  S.triangle(r,name,tip,waist+offsets[i],waist+offsets[i%4+1],shade,ice and .08 or .22,faceMaterial)
+  S.triangle(r,name,tip-axis*length,waist+offsets[i%4+1],waist+offsets[i],shade,ice and .14 or .3,material)
+ end
+end
+function Art.iceSpire(r,base,radial,height,width,delay)
+ local at=base+UP*height*.5
+ local crystal=S.volume(r,"FrostRimFacet",at,Vector3.new(width,height,width*1.3),ICE_BLUE:Lerp(r.color,.48),.09,"wedge",Enum.Material.Ice)
+ if not crystal then return end
+ orient(r,crystal,CFrame.lookAt(at,at+radial))
+ r.faces[#r.faces].emerge={duration=.18,delay=delay}
+ if r.compact then return end
+ local ridgeAt=base+UP*height*.34+radial*width*.16
+ local ridge=S.volume(r,"FrostSpireRidge",ridgeAt,Vector3.new(width*.32,height*.68,width*.58),ICE_EDGE,.17,"wedge",Enum.Material.Ice)
+ if ridge then
+  orient(r,ridge,CFrame.lookAt(ridgeAt,ridgeAt+radial))
+  r.faces[#r.faces].emerge={duration=.18,delay=delay}
+ end
+end
+function Art.rime(r,center,radius,arms,rotation,character)
+ local function stroke(first,last,width,delay,color)
+  first=Geometry.floor(first,character,.055,.05)
+  last=Geometry.floor(last,character,.055,.05)
+  if S.bar(r,"GroundRime",first,last,width,color,.28,Enum.Material.Neon) then
+   S.growLine(r,first,last,.13,delay)
+   r.faces[#r.faces].fadeDuration=r.life*.88
+  end
+ end
+ for i=1,arms do
+  local angle=i*2*math.pi/arms+rotation
+  local radial=Vector3.new(math.cos(angle),0,math.sin(angle))
+  local side=UP:Cross(radial)
+  local base=center+radial*radius*.18
+  local joint=center+radial*radius*.58
+  stroke(base,center+radial*radius,.12,.01,ICE_EDGE)
+  if not r.compact then
+   for sign=-1,1,2 do
+    stroke(joint,center+(radial*.76+side*sign*.18)*radius,.075,.05,r.color)
+   end
+  end
+ end
+end
+function Art.iceShatter(r,at,size,count)
+ for i=1,count do
+  local angle=i*2.39996
+  local radial=Vector3.new(math.cos(angle),0,math.sin(angle))
+  local axis=(radial+UP*(.32+.25*(i%3))).Unit
+  local center=at+axis*.28*size
+  local length=(.56+(i%3)*.21)*size
+  local shard=S.volume(r,"IceShatterChip",center,Vector3.new(.26,.28,length),i%2==0 and ICE_EDGE or ICE_BLUE,.11,"wedge",Enum.Material.Ice)
+  if shard then
+   orient(r,shard,CFrame.lookAt(center,center+axis))
+   local face=r.faces[#r.faces]
+   face.drift=axis*(1.65+.3*(i%3))*size
+   face.fadeDuration=math.min(.25,r.life)
+  end
  end
 end
 local function leaf(r,at,axis,side,size,name)
@@ -376,8 +437,8 @@ function Art.strokes(r,c,line,curve)
   end
   r.model:SetAttribute('PrimaryIconCue',true);return true
  elseif kind=='ShatterDart' or kind=='FrostLance' or kind=='GlacialSpike'then
-  local length=kind=='ShatterDart' and 1.15 or kind=='GlacialSpike' and 5.3 or 3.6
-  local width=kind=='ShatterDart' and .3 or kind=='GlacialSpike' and .95 or .42
+  local dimensions=iceProjectiles[kind]
+  local length,width=dimensions.length,dimensions.width
   local waist=c.last-c.dir*length*.62
   if kind=='GlacialSpike'then
    local start=spearStart(c)
@@ -398,6 +459,8 @@ function Art.strokes(r,c,line,curve)
     end,.145,r.hot,.06,true)
     if wake then wake.fadeDuration=.16 end
    end
+  else
+   releaseWake(r,c,line,'FrostLanceWake',.12,.025,.125)
   end
   for side=-1,1,2 do
    stroke('IconCrystalEdge',waist+c.right*side*width,c.last,.065,r.hot)
@@ -557,10 +620,11 @@ function Art.surfaces(r,c)
  elseif kind=='IceShard'then
   local start=Geometry.fanLaunch(c.first,c.muzzle,c.last)
   local span=c.last-start
-  local length=math.min(2.08,span.Magnitude)
+  local dimensions=iceProjectiles.IceShard
+  local length=math.min(dimensions.length,span.Magnitude)
   if length>.05 then
    local axis=span.Unit
-   local width=math.min(.53,length*.5)
+   local width=math.min(dimensions.width,length*.45)
    local before=#r.faces+1
    gem(r,'IceShardFacet',c.last,axis,length,width,r.color,Enum.Material.Ice)
    for i=before,#r.faces do r.faces[i].fadeDuration=.17 end
@@ -711,8 +775,12 @@ function Art.surfaces(r,c)
    local radial=c.flat*math.cos(angle)+c.right*math.sin(angle)
    local side=UP:Cross(radial)
    local at=c.first+radial*1.75-UP*.65
-   local top=at+UP*2
-   S.triangle(r,'IceWardPanel',at-side*.95,top,at+side*.95,r.color,.7,Enum.Material.Ice)
+   local top=at+UP*2.52
+   local seam=at+UP*.93+radial*.31
+   S.triangle(r,'IceWardPanel',at-side*.95,top,at+side*.95,ICE_BLUE:Lerp(r.color,.48),.34,Enum.Material.Ice)
+   if not r.compact then
+    S.triangle(r,'IceWardPanelFacet',at-side*.95,top,seam,ICE_EDGE,.28,Enum.Material.Ice)
+   end
    S.bar(r,'IceWardPanelEdge',at-side*.95,top,.11,r.color:Lerp(r.hot,.55),.12,Enum.Material.Neon)
    S.bar(r,'IceWardPanelEdge',top,at+side*.95,.11,r.color:Lerp(r.hot,.55),.12,Enum.Material.Neon)
   end
@@ -721,8 +789,7 @@ function Art.surfaces(r,c)
   -- A few low teeth retain the cold rim; the standing shield owns the focus.
   for lane=1,3 do
    local angle=lane*math.pi*2/3;local radial=c.flat*math.cos(angle)+c.right*math.sin(angle)
-   local p=S.volume(r,'FrostRimFacet',c.floor+radial*1.8+UP*.32,Vector3.new(.3,.65,.4),r.color,.48,'wedge',Enum.Material.Ice)
-   if p then r.faces[#r.faces].emerge={duration=.18,delay=0}end
+   Art.iceSpire(r,c.floor+radial*1.8,radial,.85,.38,0)
   end
  elseif kind=='Froststorm'then
   if not r.compact then
@@ -739,9 +806,8 @@ function Art.surfaces(r,c)
    local a=lane*math.pi*2/count
    local radial=c.flat*math.cos(a)+c.right*math.sin(a)
    local pos=c.floor+radial*math.min(c.radius*.29,4)
-   local p=S.volume(r,'FrostRimFacet',pos+UP*.5,Vector3.new(.55,1,.6),r.color,.3,'wedge',Enum.Material.Ice)
-   if p then r.faces[#r.faces].emerge={duration=.18,delay=0}end
-   local shard=S.volume(r,'FroststormFallingCrystal',pos+UP*.65,Vector3.new(.55,1.6,.55),r.color:Lerp(r.hot,.45),.22,'wedge',Enum.Material.Ice)
+   Art.iceSpire(r,pos,radial,1.25+lane*.28,.72,0)
+   local shard=S.volume(r,'FroststormFallingCrystal',pos+UP*.82,Vector3.new(.74,2.12,.78),r.color:Lerp(ICE_EDGE,.52),.1,'wedge',Enum.Material.Ice)
    if shard then
     orient(r,shard,CFrame.lookAt(shard.Position,shard.Position-radial)*CFrame.Angles(-.27,0,.18))
     r.faces[#r.faces].fall={height=2.9+lane*.35,duration=.23,delay=(lane-1)*.025}
@@ -779,10 +845,10 @@ function Art.surfaces(r,c)
    gem(r,'ManaBoltFacet',c.last,terminal and c.dir or span.Unit,length,length*.29,r.color,Enum.Material.Neon)
   end
  elseif kind=='FrostLance' or kind=='ShatterDart' or kind=='GlacialSpike'then
-  local length=kind=='ShatterDart' and 1.15 or kind=='GlacialSpike' and 5.3 or 3.6
-  local width=kind=='ShatterDart' and .3 or kind=='GlacialSpike' and .95 or .42
+  local dimensions=iceProjectiles[kind]
+  local length,width=dimensions.length,dimensions.width
   r.model:SetAttribute('CrystalLength',length);r.model:SetAttribute('CrystalWidth',width)
-  local core=S.volume(r,'IceLanceVolume',c.last-c.dir*length*.5,Vector3.new(width*.75,width*.75,length),r.color,.4,'wedge',Enum.Material.Ice)
+  local core=S.volume(r,'IceLanceVolume',c.last-c.dir*length*.5,Vector3.new(width*.75,width*.75,length),ICE_BLUE,.16,'wedge',Enum.Material.Ice)
   orient(r,core,CFrame.lookAt(c.last-c.dir*length*.5,c.last))
   gem(r,'IceLanceFacet',c.last,c.dir,length,width,r.color,Enum.Material.Ice)
   S.bar(r,'IceLanceLuminousSpine',c.last-c.dir*length*.9,c.last,.075,r.color:Lerp(r.hot,.4),.23,Enum.Material.Neon)
