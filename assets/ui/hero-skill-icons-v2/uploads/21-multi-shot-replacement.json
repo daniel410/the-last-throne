@@ -1,0 +1,11 @@
+{
+  "reason": "The published Player logged a fetch failure for the original Multi Shot ID. Re-uploading identical bytes returned the original ID. This upload uses a 512 × 512 resize of the selected artwork.",
+  "originalFile": "icons/elf.common.multi.png",
+  "originalSha256": "4405890b154dfc07a9a79570b01c57221914643f97d56b4c78b091b1b6edbbbc",
+  "uploadedFile": "runtime/elf.common.multi.png",
+  "uploadedSha256": "5d998f135d217131fe5f13c77c1f6a174361e08cc9830be96c7d46b7fe555055",
+  "replaces": "rbxassetid://124992984983217",
+  "images": {
+    "http://127.0.0.1:8822/elf.common.multi.png": "rbxassetid://126035940861754"
+  }
+}
