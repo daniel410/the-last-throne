@@ -4,7 +4,7 @@
 
 | 확인 범위 | 상태 | 근거 |
 | --- | --- | --- |
-| 최신 고정 후보 | 0.117.23에서 서버 회피 종료 위치와 전투 타이밍을 검증했다. | [고정 빌드 및 Studio 검증](../evidence/k0-timing-recovery-20261129/README.md) |
+| 최신 고정 후보 | 0.117.25에서 Gunner Shot 장착과 영웅 기술 음향을 검증했다. | [고정 빌드 및 Studio 검증](../evidence/hero-skill-audio-20261129/README.md) |
 | 두 Place에 같은 빌드를 게시하고 Player에서 로비 진입을 확인한 기록 | 0.115.33, 로비 118·배틀 43. Dawnspire 입장과 기존 영웅 표시를 확인했다. | [비공개 게시와 Player 확인](../evidence/release-0.115.33-20261121/README.md) |
 | 이후 Place별 작업 | 0.117.18은 배틀 47 게시·로비 124 저장을 확인했다. 당시 로비 게시 버전은 121이었고 후보의 로비 게시가 대기 중이었다. | [Place별 상태와 고정 빌드 대조](../evidence/boss-music-rotation-20261128/README.md#011718-비공개-게시-진행) |
 
