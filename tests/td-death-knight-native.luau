@@ -4,6 +4,9 @@ local server = game.ServerScriptService.Server
 local assets = require(server.Story.StoryEnemyAssets)
 local field = require(server.World.TrainingField)
 local motion = require(game.StarterPlayer.StarterPlayerScripts.Client.K0EnemyMotion)
+local shared = game.ReplicatedStorage.Shared
+local patterns = require(shared.EnemyPatterns)
+local profiles = require(shared.EnemyCombatProfiles)
 local source = game.ServerStorage.TdDeathKnightModel
 local rig = assets.template("DeathKnight"):Clone()
 local root = rig.HumanoidRootPart
@@ -54,16 +57,22 @@ check(not bones.RightUpLeg.Transform:FuzzyEq(idleLeg, .01), "skinned leg follows
 
 local fixed, health = root.CFrame, rig.Humanoid.Health
 local contacts = {}
-for sequence = 1, 2 do
+for sequence, pattern in ipairs(patterns.get("DeathKnight").attacks) do
+	local definition = profiles.resolve("DeathKnight", pattern, "Easy", 1)
 	local start = now + sequence * 10
-	rig:SetAttribute("K0PatternId", "DeathKnight." .. sequence)
-	rig:SetAttribute("K0EnemyAttackClock", ("%d|%.8f|1|0.22|0.8|0"):format(sequence, start))
+	rig:SetAttribute("K0AttackSeq", sequence)
+	rig:SetAttribute("K0PatternId", definition.id)
+	rig:SetAttribute("K0PatternDefinition", game.HttpService:JSONEncode(definition))
+	rig:SetAttribute("K0PatternOrigin", root.Position)
+	rig:SetAttribute("K0PatternDirection", root.CFrame.LookVector)
+	rig:SetAttribute("K0EnemyAttackClock", ("%d|%.8f|%.8f|%.8f|%.8f|0"):format(sequence, start, definition.windup, definition.active, definition.recovery))
 	rig:SetAttribute("K0EnemyState", "Windup")
-	motion.step(state, .1, start + .8)
+	motion.step(state, .1, start + definition.windup * .8)
 	local ready = weapon.a.WorldPosition
 	check(not weapon.trail.Enabled, "no edge trail during the tell")
 	rig:SetAttribute("K0EnemyState", "Active")
-	motion.step(state, .1, start + 1.005)
+	local release = start + definition.windup
+	motion.step(state, .1, release + .005)
 	local hit = weapon.a.WorldPosition
 	local socket = (bones.RightHand.TransformedWorldCFrame * weapon.tipInBone).Position
 	local travel, reach = (hit - ready).Magnitude, root.CFrame:PointToObjectSpace(hit).Z
@@ -71,16 +80,24 @@ for sequence = 1, 2 do
 	check(travel > 1 and reach < -1, "real blade travels toward the target at contact")
 	check((hit - socket).Magnitude < .001 and weapon.trail.Enabled, "edge follows the transformed hand at contact")
 	contacts[sequence] = hit
+	if definition.id == "DeathKnight.2" then
+		check(definition.pulses == 2, "Delayed Cleave resolves to two confirmed pulses")
+		local firstDirection = state.joint.Transform.LookVector
+		motion.step(state, .1, release + definition.interval * .8)
+		check(not weapon.trail.Enabled, "no trail during the follow-up tell")
+		motion.step(state, .1, release + definition.interval + .005)
+		check(weapon.trail.Enabled and state.joint.Transform.LookVector:Dot(firstDirection) < -.5, "second pulse turns and releases the blade at the announced time")
+	end
 	rig:SetAttribute("K0EnemyState", "Recovery")
-	motion.step(state, .1, start + 2.03)
+	motion.step(state, .1, release + definition.active + definition.recovery)
 	check(not weapon.trail.Enabled, "edge clears after the hit")
 end
 check((contacts[1] - contacts[2]).Magnitude > .25, "distinct cuts for both story patterns")
 rig:SetAttribute("K0EnemyState", "Exposed")
-motion.step(state, .1, now + 23)
+motion.step(state, .1, now + 26)
 check(skin.combatWeight == 1 and not bones.RightArm.Transform:FuzzyEq(idleArm, .01), "stagger breaks the guard pose")
 rig:SetAttribute("K0EnemyState", "Idle")
-for i = 1, 8 do motion.step(state, 1 / 60, now + 23 + i / 60) end
+for i = 1, 8 do motion.step(state, 1 / 60, now + 26 + i / 60) end
 check(skin.combatWeight == 0 and state.move < .001 and not weapon.trail.Enabled, "recovers from a stop to idle")
 check(root.CFrame == fixed and rig.Humanoid.Health == health, "presentation leaves authority with the combat rig")
 

@@ -1,0 +1,17 @@
+{
+  "version": "0.117.26",
+  "sourceCommit": "690d5d3073814d3f96cec7397b031c10c73fd3a0",
+  "published": false,
+  "releaseTag": null,
+  "rojoVersion": "Rojo 7.7.1",
+  "output": {
+    "path": "builds/0.117.26/TheLastThrone-0.117.26.rbxlx",
+    "sha256": "eb969a0679549fea94f8408d53d3a88e9a92b516399b5a7e33bd0f7c101d8c51",
+    "bytes": 27744411,
+    "status": "success"
+  },
+  "deathKnightLfs": {
+    "path": "assets/shared/td-death-knight-20261129/runtime.rbxmx",
+    "sha256": "df1e35303f9fd41ba7740e52904cb927a8d1d735ab6a38b22e395e599dbb305c"
+  }
+}

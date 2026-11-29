@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "chapter": "HG-06",
+      "serverHeroHealth": 1041,
+      "attackFrames": 19,
+      "selection": true,
+      "goal": "knights",
+      "storyRules": 19,
+      "walkFrames": 5,
+      "hitHero": 64,
+      "hitEnemy": 285,
+      "recoveryFrames": 10,
+      "resumedAfterHit": true,
+      "pass": true,
+      "trailFrames": 2,
+      "attacks": 1,
+      "patterns": {
+        "DeathKnight.1": true
+      },
+      "wave": 1,
+      "assetReady": true,
+      "walkStuds": 2.45,
+      "kind": "DeathKnight",
+      "armFrames": 17,
+      "states": {
+        "Idle": true,
+        "Active": true,
+        "Recovery": true,
+        "Windup": true,
+        "Chase": true
+      }
+    },
+    {
+      "chapter": "HG-07",
+      "serverHeroHealth": 1039,
+      "attackFrames": 23,
+      "selection": true,
+      "goal": "guard",
+      "storyRules": 19,
+      "walkFrames": 6,
+      "hitHero": 66,
+      "hitEnemy": 285,
+      "recoveryFrames": 11,
+      "resumedAfterHit": true,
+      "pass": true,
+      "trailFrames": 2,
+      "attacks": 2,
+      "patterns": {
+        "DeathKnight.2": true,
+        "DeathKnight.1": true
+      },
+      "wave": 1,
+      "assetReady": true,
+      "walkStuds": 2.67,
+      "kind": "DeathKnight",
+      "armFrames": 19,
+      "states": {
+        "Idle": true,
+        "Active": true,
+        "Recovery": true,
+        "Windup": true,
+        "Chase": true
+      }
+    }
+  ]
+}
