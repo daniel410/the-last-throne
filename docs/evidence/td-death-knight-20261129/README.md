@@ -14,4 +14,4 @@ The Last Throne과 Throne Defense 및 메시·이미지 4개의 Roblox 소유자
 - Studio Solo Easy에서 레벨 58 Knight와 진행 저널을 시험용으로 준비했다. `HG-06/knights` 및 `HG-07/guard`의 첫 교전에 스토리 서비스를 통해 진입했다. 둘 다 추격·보행, 공격 준비·타격·회수, 검 잔상, 몸통 클릭, 자산 4개 로드, 양방향 피해 및 피격 후 교전 복귀를 확인했다. [로컬 플레이 기록](studio-play.json)
 - 독립 QA에서 새 스킨 56건, Haunted Graveyard 11종 모션 371,673건, 기존 무기 경로 4종 18공격·34타격을 통과했다. 새 스킨 검사에는 거리 기반 보행, 오른손 검 끝, Delayed Cleave의 두 번째 타격 방향과 잔상, 노출 복귀, 4개 자산 로드, 기존 외형 폴백을 포함했다. [새 스킨](native.log) · [지역 회귀](haunted-motion.log) · [기존 무기](monster-weapons.log)
 
-Studio 네이티브 검사는 `0.117.26` 빌드와 `tests/td-death-knight-native.luau`, `tests/haunted-monster-motion-native.luau`, `tests/monster-weapon-hands-native.luau`를 Studio `--task RunScript`로 실행했다. 게시 클라이언트와 실기기 플레이, 사용자 미술 수용은 QA 후속이다. 빌드 상태는 Roblox 게시 전이다.
+Studio 네이티브 검사는 `0.117.26` 빌드와 `tests/td-death-knight-native.luau`, `tests/haunted-monster-motion-native.luau`, `tests/monster-weapon-hands-native.luau`를 Studio `--task RunScript`로 실행했다. 게시 클라이언트와 실기기 플레이, 사용자 미술 수용은 QA 후속이다. 0.117.26의 후속 비공개 게시 상태는 [릴리스 기록](../release-0.117.26-20261130/README.md)에서 확인한다.

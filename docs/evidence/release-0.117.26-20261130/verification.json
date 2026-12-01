@@ -1,0 +1,41 @@
+{
+  "version": "0.117.26",
+  "sourceCommit": "690d5d3073814d3f96cec7397b031c10c73fd3a0",
+  "artifactSha256": "eb969a0679549fea94f8408d53d3a88e9a92b516399b5a7e33bd0f7c101d8c51",
+  "universeId": 10773575153,
+  "visibility": "Private",
+  "studioVersion": "0.748.0.7481526",
+  "scriptComparison": {
+    "fields": [
+      "fullName",
+      "className",
+      "lfNormalizedUtf8ByteLength",
+      "rolling31Mod2147483647",
+      "rolling131Mod2147483647"
+    ],
+    "localScriptCount": 603,
+    "sortedTuplesSha256": "8a4d0c72b749ada40b05e3db2b36cd5241b20f7578f315c9de97a2680d120f92"
+  },
+  "places": {
+    "lobby": {
+      "placeId": 70829337938054,
+      "publishedVersion": 127,
+      "studioSuccessAt": "2026-11-30T20:26:26.017-05:00",
+      "studioCliReadVersion": 127,
+      "scriptCommitHttp429Count": 543,
+      "matchingScripts": 603,
+      "emptyScripts": 0,
+      "differentScripts": 0
+    },
+    "battle": {
+      "placeId": 129388473517823,
+      "publishedVersion": 52,
+      "studioSuccessAt": "2026-11-30T20:25:41.778-05:00",
+      "studioCliReadVersion": 52,
+      "scriptCommitHttp429Count": 543,
+      "matchingScripts": 603,
+      "emptyScripts": 0,
+      "differentScripts": 0
+    }
+  }
+}
