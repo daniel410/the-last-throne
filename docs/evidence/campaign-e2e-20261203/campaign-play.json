@@ -1,0 +1,370 @@
+{
+  "bossPhases": {
+    "KingShaman": true,
+    "Veyr": true
+  },
+  "chapters": [
+    {
+      "complete": true,
+      "defeats": 30,
+      "goals": 7,
+      "id": "DW-01",
+      "next": "DW-02",
+      "steps": 11,
+      "waves": 12
+    },
+    {
+      "complete": true,
+      "defeats": 24,
+      "goals": 7,
+      "id": "DW-02",
+      "next": "DW-03",
+      "steps": 6,
+      "waves": 8
+    },
+    {
+      "complete": true,
+      "defeats": 0,
+      "goals": 5,
+      "id": "DW-03",
+      "next": "DW-04",
+      "steps": 10,
+      "waves": 0
+    },
+    {
+      "complete": true,
+      "defeats": 36,
+      "goals": 8,
+      "id": "DW-04",
+      "next": "DW-05",
+      "steps": 11,
+      "waves": 8
+    },
+    {
+      "complete": true,
+      "defeats": 73,
+      "goals": 9,
+      "id": "DW-05",
+      "next": "DW-06",
+      "steps": 9,
+      "waves": 18
+    },
+    {
+      "complete": true,
+      "defeats": 30,
+      "goals": 8,
+      "id": "DW-06",
+      "next": "DW-07",
+      "steps": 13,
+      "waves": 5
+    },
+    {
+      "complete": true,
+      "defeats": 91,
+      "goals": 10,
+      "id": "DW-07",
+      "next": "GW-01",
+      "steps": 16,
+      "waves": 15
+    },
+    {
+      "complete": true,
+      "defeats": 36,
+      "goals": 7,
+      "id": "GW-01",
+      "next": "GW-02",
+      "steps": 9,
+      "waves": 6
+    },
+    {
+      "complete": true,
+      "defeats": 36,
+      "goals": 7,
+      "id": "GW-02",
+      "next": "GW-03",
+      "steps": 9,
+      "waves": 6
+    },
+    {
+      "complete": true,
+      "defeats": 0,
+      "goals": 5,
+      "id": "GW-03",
+      "next": "GW-04",
+      "steps": 8,
+      "waves": 0
+    },
+    {
+      "complete": true,
+      "defeats": 43,
+      "goals": 6,
+      "id": "GW-04",
+      "next": "GW-05",
+      "steps": 5,
+      "waves": 8
+    },
+    {
+      "complete": true,
+      "defeats": 43,
+      "goals": 6,
+      "id": "GW-05",
+      "next": "GW-06",
+      "steps": 5,
+      "waves": 8
+    },
+    {
+      "complete": true,
+      "defeats": 49,
+      "goals": 7,
+      "id": "GW-06",
+      "next": "GW-07",
+      "steps": 4,
+      "waves": 9
+    },
+    {
+      "complete": true,
+      "defeats": 55,
+      "goals": 7,
+      "id": "GW-07",
+      "next": "FV-01",
+      "steps": 6,
+      "waves": 9
+    },
+    {
+      "complete": true,
+      "defeats": 24,
+      "goals": 7,
+      "id": "FV-01",
+      "next": "FV-02",
+      "steps": 4,
+      "waves": 8
+    },
+    {
+      "complete": true,
+      "defeats": 0,
+      "goals": 5,
+      "id": "FV-02",
+      "next": "FV-03",
+      "steps": 8,
+      "waves": 0
+    },
+    {
+      "complete": true,
+      "defeats": 42,
+      "goals": 6,
+      "id": "FV-03",
+      "next": "FV-04",
+      "steps": 3,
+      "waves": 9
+    },
+    {
+      "complete": true,
+      "defeats": 30,
+      "goals": 7,
+      "id": "FV-04",
+      "next": "FV-05",
+      "steps": 3,
+      "waves": 5
+    },
+    {
+      "complete": true,
+      "defeats": 42,
+      "goals": 6,
+      "id": "FV-05",
+      "next": "FV-06",
+      "steps": 7,
+      "waves": 7
+    },
+    {
+      "complete": true,
+      "defeats": 31,
+      "goals": 7,
+      "id": "FV-06",
+      "next": "FV-07",
+      "steps": 5,
+      "waves": 6
+    },
+    {
+      "complete": true,
+      "defeats": 31,
+      "goals": 8,
+      "id": "FV-07",
+      "next": "EC-01",
+      "steps": 6,
+      "waves": 6
+    },
+    {
+      "complete": true,
+      "defeats": 36,
+      "goals": 6,
+      "id": "EC-01",
+      "next": "EC-02",
+      "steps": 7,
+      "waves": 8
+    },
+    {
+      "complete": true,
+      "defeats": 0,
+      "goals": 5,
+      "id": "EC-02",
+      "next": "EC-03",
+      "steps": 9,
+      "waves": 0
+    },
+    {
+      "complete": true,
+      "defeats": 42,
+      "goals": 7,
+      "id": "EC-03",
+      "next": "EC-04",
+      "steps": 7,
+      "waves": 7
+    },
+    {
+      "complete": true,
+      "defeats": 36,
+      "goals": 8,
+      "id": "EC-04",
+      "next": "EC-05",
+      "steps": 9,
+      "waves": 6
+    },
+    {
+      "complete": true,
+      "defeats": 36,
+      "goals": 7,
+      "id": "EC-05",
+      "next": "EC-06",
+      "steps": 4,
+      "waves": 6
+    },
+    {
+      "complete": true,
+      "defeats": 31,
+      "goals": 6,
+      "id": "EC-06",
+      "next": "EC-07",
+      "steps": 6,
+      "waves": 6
+    },
+    {
+      "complete": true,
+      "defeats": 43,
+      "goals": 8,
+      "id": "EC-07",
+      "next": "HG-01",
+      "steps": 8,
+      "waves": 6
+    },
+    {
+      "complete": true,
+      "defeats": 48,
+      "goals": 7,
+      "id": "HG-01",
+      "next": "HG-02",
+      "steps": 8,
+      "waves": 8
+    },
+    {
+      "complete": true,
+      "defeats": 0,
+      "goals": 6,
+      "id": "HG-02",
+      "next": "HG-03",
+      "steps": 6,
+      "waves": 0
+    },
+    {
+      "complete": true,
+      "defeats": 48,
+      "goals": 7,
+      "id": "HG-03",
+      "next": "HG-04",
+      "steps": 8,
+      "waves": 8
+    },
+    {
+      "complete": true,
+      "defeats": 43,
+      "goals": 7,
+      "id": "HG-04",
+      "next": "HG-05",
+      "steps": 4,
+      "waves": 8
+    },
+    {
+      "complete": true,
+      "defeats": 43,
+      "goals": 7,
+      "id": "HG-05",
+      "next": "HG-06",
+      "steps": 6,
+      "waves": 8
+    },
+    {
+      "complete": true,
+      "defeats": 37,
+      "goals": 6,
+      "id": "HG-06",
+      "next": "HG-07",
+      "steps": 7,
+      "waves": 7
+    },
+    {
+      "complete": true,
+      "defeats": 49,
+      "goals": 7,
+      "id": "HG-07",
+      "next": "HG-07",
+      "steps": 6,
+      "waves": 8
+    }
+  ],
+  "checks": 3764,
+  "completionUi": "campaign completion heading rendered",
+  "current": "HG-07:portal",
+  "finalLevel": 32,
+  "finalMain": 35,
+  "initialLevel": 10,
+  "mapVisits": [
+    "DW-01",
+    "DW-02",
+    "DW-03",
+    "DW-04",
+    "DW-05",
+    "DW-06",
+    "DW-07",
+    "GW-01",
+    "GW-02",
+    "GW-03",
+    "GW-04",
+    "GW-05",
+    "GW-06",
+    "GW-07",
+    "FV-01",
+    "FV-02",
+    "FV-03",
+    "FV-04",
+    "FV-05",
+    "FV-06",
+    "FV-07",
+    "EC-01",
+    "EC-02",
+    "EC-03",
+    "EC-04",
+    "EC-05",
+    "EC-06",
+    "EC-07",
+    "HG-01",
+    "HG-02",
+    "HG-03",
+    "HG-04",
+    "HG-05",
+    "HG-06",
+    "HG-07"
+  ],
+  "ok": true,
+  "returnedToLobby": true,
+  "ruleVersion": 19,
+  "seconds": 144
+}

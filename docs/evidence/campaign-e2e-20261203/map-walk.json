@@ -1,0 +1,673 @@
+{
+  "guidance": [
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-01_DW-02_forward",
+      "distance": 4.031474590301514,
+      "position": "-839.6956176757812, 9.272419929504395, -1140.3890380859375",
+      "elapsed": 24.08109762496315
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-02_DW-03_forward",
+      "distance": 4.418367862701416,
+      "position": "-182.29937744140625, 21.272417068481445, -1723.7113037109375",
+      "elapsed": 29.97963775001699
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-03_DW-04_forward",
+      "distance": 6.394959926605225,
+      "position": "578.3185424804688, 33.27241134643555, -1846.501220703125",
+      "elapsed": 24.34814741666196
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-03_DW-S1_back",
+      "distance": 5.301324844360352,
+      "position": "-175.3113555908203, 21.272417068481445, -1722.8424072265625",
+      "elapsed": 34.040407499996945
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-03_DW-S1_forward",
+      "distance": 6.394687652587891,
+      "position": "501.13311767578125, 21.272417068481445, -1168.14794921875",
+      "elapsed": 33.241463791637216
+    },
+    {
+      "arrived": false,
+      "next": "-179, 18, -1726.6500244140625",
+      "id": "DW-03_DW-S2_back",
+      "contacts": [
+        "Workspace.DeepwoodCampaign.TerrainBlockout.DW-03.TDElderTree.roots_geom"
+      ],
+      "stalled": true,
+      "jumps": 0,
+      "distance": 185.23709106445312,
+      "corrections": 0,
+      "position": "-364.2370910644531, 21.236560821533203, -1726.6517333984375",
+      "elapsed": 29.142373541661073,
+      "blockerPosition": "-354.7420654296875, 20.656936645507812, -1727.651611328125",
+      "blocker": "Workspace.DeepwoodCampaign.TerrainBlockout.DW-03.TDElderTree.trunk_geom"
+    },
+    {
+      "arrived": false,
+      "next": "-538, 18, -1730.7071533203125",
+      "id": "DW-03_DW-S2_forward",
+      "contacts": [
+        "Workspace.DeepwoodCampaign.TerrainBlockout.DW-03.TDElderTree.roots_geom"
+      ],
+      "stalled": true,
+      "jumps": 0,
+      "distance": 731.4924926757812,
+      "corrections": 0,
+      "position": "-302.5509948730469, 21.262264251708984, -1728.0230712890625",
+      "elapsed": 11.984060208313167,
+      "blockerPosition": "-311.3358154296875, 20.656936645507812, -1729.116943359375",
+      "blocker": "Workspace.DeepwoodCampaign.TerrainBlockout.DW-03.TDElderTree.trunk_geom"
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-04_DW-05_forward",
+      "distance": 5.282874584197998,
+      "position": "924.5435791015625, 41.27241516113281, -2586.199951171875",
+      "elapsed": 27.222455708368216
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-05_DW-06_forward",
+      "distance": 4.541749000549316,
+      "position": "48.25947952270508, 49.2642936706543, -2915.82373046875",
+      "elapsed": 33.379405250016134
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-05_DW-S3_back",
+      "distance": 4.738943099975586,
+      "position": "929.7843017578125, 41.27241516113281, -2594.64013671875",
+      "elapsed": 22.50967229163507
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-05_DW-S3_forward",
+      "distance": 5.471841812133789,
+      "position": "1382.4964599609375, 41.27241516113281, -3138.14697265625",
+      "elapsed": 22.508763291698415
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-06_DW-07_forward",
+      "distance": 7.868422985076904,
+      "position": "-887.2426147460938, 57.27241897583008, -3163.989990234375",
+      "elapsed": 33.38283316663001
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-07_GW-01_back",
+      "distance": 7.731689453125,
+      "position": "-894.8499755859375, 57.271663665771484, -3173.731689453125",
+      "elapsed": 31.58624241669895
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "DW-07_GW-01_forward",
+      "distance": 6.549072265625,
+      "position": "-894.8499755859375, 57.192413330078125, -4077.850830078125",
+      "elapsed": 31.713782166712917
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-01_EC-02_forward",
+      "distance": 7.919049263000488,
+      "position": "-368.73065185546875, 135.1923828125, -12170.0966796875",
+      "elapsed": 24.95330475002993
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-02_EC-03_forward",
+      "distance": 7.469236850738525,
+      "position": "211.41648864746094, 143.1923828125, -12650.61328125",
+      "elapsed": 23.547116583329625
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-03_EC-04_forward",
+      "distance": 7.467545032501221,
+      "position": "791.4179077148438, 151.1923828125, -13130.6142578125",
+      "elapsed": 23.54802954167826
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-03_EC-S1_back",
+      "distance": 7.305794715881348,
+      "position": "209.95346069335938, 143.19241333007812, -12656.6591796875",
+      "elapsed": 20.775839916663244
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-03_EC-S1_forward",
+      "distance": 5.289988040924072,
+      "position": "-437.63873291015625, 143.19241333007812, -12768.4912109375",
+      "elapsed": 20.91095708333887
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-04_EC-05_forward",
+      "distance": 5.981044769287109,
+      "position": "201.8125762939453, 159.1923828125, -13611.654296875",
+      "elapsed": 24.22954804165056
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-04_EC-S2_back",
+      "distance": 6.595621585845947,
+      "position": "803.7452392578125, 151.19241333007812, -13135.3271484375",
+      "elapsed": 19.979241250024643
+    },
+    {
+      "arrived": false,
+      "next": "1424.6500244140625, 148, -13129.400390625",
+      "id": "EC-04_EC-S2_forward",
+      "contacts": [],
+      "stalled": true,
+      "jumps": 0,
+      "distance": 168.2836151123047,
+      "corrections": 0,
+      "position": "1258.17626953125, 151.19216918945312, -13154.0146484375",
+      "elapsed": 26.374440249986947,
+      "blockerPosition": "1258.8900146484375, 152.29563903808594, -13154.1689453125",
+      "blocker": "Workspace.Terrain"
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-05_EC-06_forward",
+      "distance": 6.190540313720703,
+      "position": "-398.0230407714844, 167.1923828125, -14091.5244140625",
+      "elapsed": 24.094432541634887
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-06_EC-07_forward",
+      "distance": 4.848243236541748,
+      "position": "-979.1883544921875, 175.1923828125, -14596.22265625",
+      "elapsed": 24.09648962499341
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-07_EC-S3_back",
+      "distance": 5.853422164916992,
+      "position": "-988.69677734375, 175.1923828125, -14599.1220703125",
+      "elapsed": 21.178198416659143
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-07_EC-S3_forward",
+      "distance": 6.600342750549316,
+      "position": "-1623.7496337890625, 175.19241333007812, -14599.396484375",
+      "elapsed": 20.510303249990102
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-07_HG-01_back",
+      "distance": 6.119140625,
+      "position": "-982.8499755859375, 175.1923828125, -14605.51953125",
+      "elapsed": 22.096894208341837
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "EC-07_HG-01_forward",
+      "distance": 5.0205078125,
+      "position": "-982.8499755859375, 175.1923828125, -15304.3798828125",
+      "elapsed": 22.09502308332594
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-01_FV-02_forward",
+      "distance": 4.1337361335754395,
+      "position": "-365.7214660644531, 87.19239807128906, -8367.1767578125",
+      "elapsed": 23.94673429161776
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-02_FV-03_forward",
+      "distance": 6.507936477661133,
+      "position": "271.66522216796875, 95.19239807128906, -8778.1474609375",
+      "elapsed": 23.68149566662032
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-03_FV-04_forward",
+      "distance": 5.711751937866211,
+      "position": "743.4251708984375, 103.19239807128906, -9325.8203125",
+      "elapsed": 22.612002208363265
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-03_FV-S1_back",
+      "distance": 7.486293792724609,
+      "position": "269.8529968261719, 95.19241333007812, -8783.3232421875",
+      "elapsed": 21.976363291672897
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-03_FV-S1_forward",
+      "distance": 5.054520606994629,
+      "position": "-407.9236145019531, 95.19239807128906, -8936.76953125",
+      "elapsed": 22.098394916625693
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-04_FV-05_forward",
+      "distance": 7.748621940612793,
+      "position": "108.6065444946289, 111.19239807128906, -9753.6162109375",
+      "elapsed": 24.614862958318554
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-04_FV-S2_back",
+      "distance": 5.087012767791748,
+      "position": "752.2369995117188, 103.19239807128906, -9330.130859375",
+      "elapsed": 19.577456791652367
+    },
+    {
+      "arrived": false,
+      "next": "1357.1500244140625, 100, -9327.900390625",
+      "id": "FV-04_FV-S2_forward",
+      "contacts": [],
+      "stalled": true,
+      "jumps": 0,
+      "distance": 203.38986206054688,
+      "corrections": 0,
+      "position": "1153.7779541015625, 103.19002532958984, -9325.2099609375",
+      "elapsed": 21.177527874999214,
+      "blockerPosition": "1154.2794189453125, 104, -9325.3759765625",
+      "blocker": "Workspace.Terrain"
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-05_FV-06_forward",
+      "distance": 5.12946081161499,
+      "position": "-478.8203430175781, 119.19239807128906, -10218.4765625",
+      "elapsed": 23.416366208344698
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-06_FV-07_forward",
+      "distance": 6.372434616088867,
+      "position": "-948.6943969726562, 127.19239807128906, -10765.3193359375",
+      "elapsed": 22.612798666697927
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-07_EC-01_back",
+      "distance": 6.80859375,
+      "position": "-952.8499755859375, 127.19239807128906, -10776.958984375",
+      "elapsed": 29.566352375026327
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-07_EC-01_forward",
+      "distance": 6.099609375,
+      "position": "-952.8499755859375, 127.19239807128906, -11639.30078125",
+      "elapsed": 29.561158999975305
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-07_FV-S3_back",
+      "distance": 7.747639179229736,
+      "position": "-960.58251953125, 127.19239807128906, -10769.6669921875",
+      "elapsed": 20.111327583319508
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "FV-07_FV-S3_forward",
+      "distance": 5.4834885597229,
+      "position": "-1567.3668212890625, 127.19239807128906, -10767.83984375",
+      "elapsed": 19.978213875030633
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "GW-01_GW-02_forward",
+      "distance": 5.7705535888671875,
+      "position": "-299.12506103515625, 61.192413330078125, -4625.52392578125",
+      "elapsed": 26.364615416678134
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "GW-02_GW-03_forward",
+      "distance": 4.0590949058532715,
+      "position": "302.0281066894531, 65.19239807128906, -5126.8056640625",
+      "elapsed": 24.613281125028152
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "GW-03_GW-04_forward",
+      "distance": 4.341411590576172,
+      "position": "901.810791015625, 71.20503234863281, -5626.62548828125",
+      "elapsed": 24.614246875047684
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "GW-04_GW-05_forward",
+      "distance": 5.182998180389404,
+      "position": "309.1363220214844, 73.19239807128906, -6126.08740234375",
+      "elapsed": 24.47896887495881
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "GW-05_GW-06_forward",
+      "distance": 5.077545642852783,
+      "position": "-290.9447937011719, 77.19239807128906, -6626.15478515625",
+      "elapsed": 24.479949333297554
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "GW-06_GW-07_forward",
+      "distance": 6.724626064300537,
+      "position": "-889.718994140625, 81.19239807128906, -7134.05322265625",
+      "elapsed": 24.614760208351072
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "GW-07_FV-01_back",
+      "distance": 4.67138671875,
+      "position": "-894.8499755859375, 81.19239807128906, -7143.0712890625",
+      "elapsed": 21.29885445832042
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "GW-07_FV-01_forward",
+      "distance": 7.7197265625,
+      "position": "-894.8499755859375, 81.19241333007812, -7813.93017578125",
+      "elapsed": 21.297951208311133
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "HG-01_HG-02_forward",
+      "distance": 6.322941780090332,
+      "position": "-321.9220886230469, 179.1923828125, -15805.625",
+      "elapsed": 28.23593108332716
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "HG-02_HG-03_forward",
+      "distance": 7.972870826721191,
+      "position": "277.0302734375, 183.1923828125, -16304.2900390625",
+      "elapsed": 24.361344958364498
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "HG-03_HG-04_forward",
+      "distance": 6.628511428833008,
+      "position": "878.0405883789062, 187.1923828125, -16805.177734375",
+      "elapsed": 24.362311374978162
+    },
+    {
+      "arrived": false,
+      "next": "883.1500244140625, 184, -16809.400390625",
+      "id": "HG-04_HG-05_back",
+      "contacts": [],
+      "stalled": true,
+      "jumps": 0,
+      "distance": 277.8426818847656,
+      "corrections": 0,
+      "position": "653.7064208984375, 187.15550231933594, -16966.091796875",
+      "elapsed": 26.523337333346717,
+      "blockerPosition": "653.9999389648438, 187.11058044433594, -16967.16796875",
+      "blocker": "Workspace.Terrain"
+    },
+    {
+      "arrived": false,
+      "next": "609.1500244140625, 184, -17024.115234375",
+      "id": "HG-04_HG-05_forward",
+      "contacts": [],
+      "stalled": true,
+      "jumps": 0,
+      "distance": 585.50927734375,
+      "corrections": 0,
+      "position": "689.31396484375, 191.71353149414062, -16963.16015625",
+      "elapsed": 16.248852125019766,
+      "blockerPosition": "689.416259765625, 192.07363891601562, -16964.4140625",
+      "blocker": "Workspace.Terrain"
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "HG-05_HG-06_forward",
+      "distance": 6.084214210510254,
+      "position": "-443.9635925292969, 195.1923828125, -17805.775390625",
+      "elapsed": 28.289333666674793
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "corrections": 0,
+      "id": "HG-06_HG-07_forward",
+      "distance": 6.622682571411133,
+      "position": "-1043.744873046875, 199.1923828125, -18305.181640625",
+      "elapsed": 24.362589958356693
+    }
+  ],
+  "detour": [
+    {
+      "detourStatus": "Success",
+      "arrived": true,
+      "next": "-179, 18, -1726.6500244140625",
+      "id": "DW-03_DW-S2_back",
+      "contacts": [
+        "Workspace.DeepwoodCampaign.TerrainBlockout.DW-03.TDElderTree.roots_geom"
+      ],
+      "stalled": false,
+      "detours": 1,
+      "jumps": 0,
+      "distance": 7.527798652648926,
+      "corrections": 0,
+      "position": "-186.11767578125, 21.27242088317871, -1724.19921875",
+      "elapsed": 39.028822583379224,
+      "blockerPosition": "-354.7420654296875, 20.656936645507812, -1727.6522216796875",
+      "blocker": "Workspace.DeepwoodCampaign.TerrainBlockout.DW-03.TDElderTree.trunk_geom"
+    },
+    {
+      "detourStatus": "Success",
+      "arrived": true,
+      "next": "-538, 18, -1730.7071533203125",
+      "id": "DW-03_DW-S2_forward",
+      "contacts": [
+        "Workspace.DeepwoodCampaign.TerrainBlockout.DW-03.TDElderTree.roots_geom"
+      ],
+      "stalled": false,
+      "detours": 1,
+      "jumps": 0,
+      "distance": 6.688896179199219,
+      "corrections": 0,
+      "position": "-1027.3258056640625, 21.27242088317871, -1735.5567626953125",
+      "elapsed": 46.59720975003438,
+      "blockerPosition": "-311.3358154296875, 20.656932830810547, -1729.116943359375",
+      "blocker": "Workspace.DeepwoodCampaign.TerrainBlockout.DW-03.TDElderTree.trunk_geom"
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "position": "803.21826171875, 151.19241333007812, -13135.3349609375",
+      "corrections": 0,
+      "id": "EC-04_EC-S2_back",
+      "distance": 6.06859016418457,
+      "elapsed": 20.013448624988087,
+      "detours": 0
+    },
+    {
+      "detourStatus": "Success",
+      "arrived": true,
+      "next": "1424.6500244140625, 148, -13129.400390625",
+      "id": "EC-04_EC-S2_forward",
+      "contacts": [],
+      "stalled": false,
+      "detours": 1,
+      "jumps": 0,
+      "distance": 6.9310102462768555,
+      "corrections": 0,
+      "position": "1423.5177001953125, 151.19241333007812, -13136.23828125",
+      "elapsed": 38.71194966667099,
+      "blockerPosition": "1258.8817138671875, 152.29934692382812, -13154.162109375",
+      "blocker": "Workspace.Terrain"
+    },
+    {
+      "jumps": 0,
+      "arrived": true,
+      "position": "751.4296264648438, 103.19239807128906, -9330.1337890625",
+      "corrections": 0,
+      "id": "FV-04_FV-S2_back",
+      "distance": 4.279634475708008,
+      "elapsed": 19.6140028333175,
+      "detours": 0
+    },
+    {
+      "detourStatus": "Success",
+      "arrived": true,
+      "next": "1357.1500244140625, 100, -9327.900390625",
+      "id": "FV-04_FV-S2_forward",
+      "contacts": [],
+      "stalled": false,
+      "detours": 1,
+      "jumps": 0,
+      "distance": 4.5110039710998535,
+      "corrections": 0,
+      "position": "1353.38671875, 103.19241333007812, -9325.4130859375",
+      "elapsed": 32.81280449999031,
+      "blockerPosition": "1154.281005859375, 104, -9325.3701171875",
+      "blocker": "Workspace.Terrain"
+    },
+    {
+      "detourStatus": "Success",
+      "arrived": true,
+      "next": "883.1500244140625, 184, -16809.400390625",
+      "id": "HG-04_HG-05_back",
+      "contacts": [],
+      "stalled": false,
+      "detours": 1,
+      "jumps": 0,
+      "distance": 4.872187614440918,
+      "corrections": 0,
+      "position": "878.460693359375, 187.19241333007812, -16810.72265625",
+      "elapsed": 40.41243237501476,
+      "blockerPosition": "654.0001831054688, 187.11056518554688, -16967.166015625",
+      "blocker": "Workspace.Terrain"
+    },
+    {
+      "detourStatus": "Success",
+      "arrived": true,
+      "next": "609.1500244140625, 184, -17024.115234375",
+      "id": "HG-04_HG-05_forward",
+      "contacts": [],
+      "stalled": false,
+      "detours": 1,
+      "jumps": 0,
+      "distance": 5.553325176239014,
+      "corrections": 0,
+      "position": "221.42791748046875, 191.19241333007812, -17305.859375",
+      "elapsed": 44.94590054167202,
+      "blockerPosition": "689.39892578125, 192.1285400390625, -16964.421875",
+      "blocker": "Workspace.Terrain"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+story-continuation exit=1
+lua: tests/story-continuation.spec.lua:52: StoryLocked
+stack traceback:
+	[C]: in global 'assert'
+	tests/story-continuation.spec.lua:52: in main chunk
+	[C]: in ?
+
+story-completion exit=0
+Story completion: 356 checks passed
+
+story-region-handoff exit=1
+lua: tests/story-region-handoff.spec.lua:11: epic handoff prepares the road and keeps the hero in place
+stack traceback:
+	[C]: in global 'assert'
+	tests/story-region-handoff.spec.lua:11: in local 'check'
+	tests/story-region-handoff.spec.lua:27: in main chunk
+	[C]: in ?
+
+story-lobby-resume exit=0
+Story lobby resume: 33 checks passed
+
+story-respawn exit=0
+Story respawn: 28 checks passed
+Expanded story respawn: 82 checkpoint fixtures; total 685 checks passed
+Region readiness respawn: total 688 checks passed
+
+campaign-navigation-route exit=0
+CAMPAIGN_NAVIGATION_ROUTE 8791 checks PASS; old rejected 70; returns 10; live steps 525; walking distance 3132
+
+expedition-resume-rules exit=0
+Expedition resume rules: 183 checks passed
+
+campaign-mode-progress exit=0
+Completed mode campaign: Easy
+Completed mode campaign: Hard
+Completed mode campaign: Insane
+Completed mode campaign: Hell
+Campaign mode progress: 4269 checks passed
+
+campaign-combat-routes exit=0
+Campaign combat routes: 77381 checks passed; 88 battles, 315 sites, real ground 94.3% larger
+
+checkpoint-travel exit=0
+Checkpoint travel: 8356 checks passed
+
+checkpoint-loading exit=0
+checkpoint-loading: 28 checks PASS
+
+optional-epic-continuation exit=0
+OPTIONAL_EPIC_CONTINUATION 5780 checks PASS; twelve side quests, all states, five map scopes
