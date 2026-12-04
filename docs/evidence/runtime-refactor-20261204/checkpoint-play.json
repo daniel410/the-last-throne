@@ -1,0 +1,129 @@
+{
+  "bossPhases": [],
+  "chapters": [
+    {
+      "complete": true,
+      "defeats": 30,
+      "goals": 7,
+      "id": "DW-01",
+      "next": "DW-02",
+      "steps": 11,
+      "waves": 12
+    }
+  ],
+  "checkpoints": {
+    "before-clear": {
+      "actionGone": true,
+      "actionSeen": false,
+      "appearance": false,
+      "cameraType": "Enum.CameraType.Custom",
+      "coverGone": true,
+      "coverSeen": false,
+      "events": [],
+      "focusDistance": 1.5,
+      "gameplayPaused": false,
+      "notice": "Checkpoint unavailable. Check story completion, combat, and save status.",
+      "spawnReady": true,
+      "token": "before-clear"
+    },
+    "cold-arrival": {
+      "actionGone": true,
+      "actionSeen": true,
+      "appearance": true,
+      "cameraType": "Enum.CameraType.Custom",
+      "coverGone": true,
+      "coverSeen": true,
+      "events": [
+        {
+          "id": 3,
+          "stage": "Begin"
+        },
+        {
+          "id": 3,
+          "position": [
+            -1696.199951171875,
+            4.150000095367432,
+            -735.4400024414062
+          ],
+          "stage": "Arrived"
+        }
+      ],
+      "focusDistance": 1.5112614631652832,
+      "gameplayPaused": false,
+      "notice": "Checkpoint reached: GOBLIN FOREST TRAIL.",
+      "spawnReady": true,
+      "token": "cold-arrival"
+    },
+    "cold-cancellation": {
+      "actionGone": true,
+      "actionSeen": true,
+      "appearance": true,
+      "cameraType": "Enum.CameraType.Custom",
+      "coverGone": true,
+      "coverSeen": true,
+      "events": [
+        {
+          "id": 2,
+          "stage": "Begin"
+        },
+        {
+          "id": 2,
+          "stage": "Cancelled"
+        }
+      ],
+      "focusDistance": 1.5,
+      "gameplayPaused": false,
+      "notice": "Checkpoint unavailable. Check story completion, combat, and save status.",
+      "spawnReady": true,
+      "token": "cold-cancellation"
+    },
+    "other-region-locked": {
+      "actionGone": true,
+      "actionSeen": false,
+      "appearance": true,
+      "cameraType": "Enum.CameraType.Custom",
+      "coverGone": true,
+      "coverSeen": false,
+      "events": [],
+      "focusDistance": 1.5,
+      "gameplayPaused": false,
+      "notice": "Checkpoint unavailable. Check story completion, combat, and save status.",
+      "spawnReady": true,
+      "token": "other-region-locked"
+    },
+    "warm-arrival": {
+      "actionGone": true,
+      "actionSeen": false,
+      "appearance": true,
+      "cameraType": "Enum.CameraType.Custom",
+      "coverGone": true,
+      "coverSeen": false,
+      "events": [
+        {
+          "id": 1,
+          "position": [
+            -1696.199951171875,
+            4.150000095367432,
+            -735.4400024414062
+          ],
+          "stage": "Arrived"
+        }
+      ],
+      "focusDistance": 1.6553163528442383,
+      "gameplayPaused": false,
+      "notice": "Checkpoint reached: GOBLIN FOREST TRAIL.",
+      "spawnReady": true,
+      "token": "warm-arrival"
+    }
+  },
+  "checks": 175,
+  "current": "cold-arrival",
+  "initialLevel": 10,
+  "mapVisits": [
+    "DW-01"
+  ],
+  "ok": true,
+  "returnedToLobby": true,
+  "ruleVersion": 19,
+  "seconds": 20
+}
