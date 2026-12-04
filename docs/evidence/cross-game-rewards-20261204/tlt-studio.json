@@ -1,0 +1,114 @@
+{
+  "afterEnhancement": {
+    "diamonds": 9,
+    "gems": 10,
+    "gold": 277,
+    "level": 4,
+    "potions": 5,
+    "stones": 2
+  },
+  "afterPotions": {
+    "diamonds": 9,
+    "gems": 12,
+    "gold": 327,
+    "level": 4,
+    "potions": 5,
+    "stones": 2
+  },
+  "beforeSpending": {
+    "diamonds": 9,
+    "gems": 12,
+    "gold": 377,
+    "level": 4,
+    "potions": 3,
+    "stones": 2
+  },
+  "bossPhases": [],
+  "chapters": [
+    {
+      "account": {
+        "diamonds": 3,
+        "gems": 6,
+        "gold": 123,
+        "level": 2,
+        "potions": 3,
+        "stones": 1
+      },
+      "complete": true,
+      "defeats": 30,
+      "goals": 7,
+      "id": "DW-01",
+      "next": "DW-02",
+      "steps": 11,
+      "waves": 12
+    },
+    {
+      "account": {
+        "diamonds": 6,
+        "gems": 12,
+        "gold": 307,
+        "level": 3,
+        "potions": 3,
+        "stones": 2
+      },
+      "complete": true,
+      "defeats": 24,
+      "goals": 7,
+      "id": "DW-02",
+      "next": "DW-03",
+      "steps": 6,
+      "waves": 8
+    },
+    {
+      "account": {
+        "diamonds": 9,
+        "gems": 12,
+        "gold": 377,
+        "level": 4,
+        "potions": 3,
+        "stones": 2
+      },
+      "complete": true,
+      "defeats": 0,
+      "goals": 5,
+      "id": "DW-03",
+      "next": "DW-04",
+      "steps": 10,
+      "waves": 0
+    }
+  ],
+  "checks": 363,
+  "current": "DW-03:watchtower_order",
+  "enhancement": {
+    "result": {
+      "gems": 2,
+      "gold": 50,
+      "level": 1,
+      "rulesVersion": 6,
+      "stones": 0,
+      "success": true,
+      "targetLevel": 1
+    }
+  },
+  "finalLevel": 4,
+  "finalMain": 3,
+  "initialLevel": 1,
+  "mapVisits": [
+    "DW-01",
+    "DW-02",
+    "DW-03"
+  ],
+  "ok": true,
+  "opening": {
+    "diamonds": 0,
+    "gems": 0,
+    "gold": 0,
+    "level": 1,
+    "potions": 3,
+    "stones": 0
+  },
+  "returnedToLobby": true,
+  "ruleVersion": 19,
+  "seconds": 23,
+  "zeroGoldPotion": "NotEnoughGold"
+}
