@@ -92,62 +92,105 @@ function Map.start(button)
  end)
  local zoom=1;local overview=false;local previousSize
  layout=function()
-  local camera=workspace.CurrentCamera;if not camera then return end
+  if not workspace.CurrentCamera then return end
   local viewport=gui.AbsoluteSize
+  local narrow=viewport.X<650
+  local short=viewport.Y<540
   panel.Size=UDim2.fromOffset(math.min(1100,viewport.X-24),math.min(900,viewport.Y-24))
-  local small=viewport.X<650;local short=viewport.Y<540
-  title.TextSize=small and 16 or 21
-  panel.Subtitle.Visible=not short;progress.Position=UDim2.fromOffset(24,short and 36 or 66)
-  detail.TextSize=small and 10 or 12;legend.TextSize=small and 9 or 11;hint.Visible=not short
-  navigation.Caption.TextSize=small and 10 or 13
-  journey.Visible=viewport.X>=1000 and not short
-  epicTabs.Position=UDim2.fromOffset(18,short and 60 or 96);epicTabs.Size=UDim2.new(1,-36,0,46)
-  local mapTop=short and 112 or 148
-  area.Position=UDim2.fromOffset(18,mapTop)
-  journey.Position=UDim2.new(1,-214,0,mapTop);journey.Size=UDim2.new(0,196,1,-284)
-  compass.Position=UDim2.new(1,journey.Visible and -285 or -72,0,mapTop+22)
-  area.Size=UDim2.new(1,journey.Visible and -250 or -36,1,short and -212 or small and -332 or -284)
-  detail.Position=UDim2.new(0,24,1,short and -82 or small and -178 or -130);detail.Size=UDim2.new(1,-48,0,short and 26 or 34)
-  detail.Visible=not (travel.Visible and (small or short))
-  detail.Size=UDim2.new(travel.Visible and .55 or 1,-48,0,short and 26 or 34)
-  travel.Position=UDim2.new((small or short)and 0 or .55,(small or short)and 18 or 0,1,short and -98 or small and -184 or -136)
-  travel.Size=UDim2.new((small or short)and 1 or .45,(small or short)and -36 or -24,0,44)
+
+  title.TextSize=narrow and 16 or 21
+  title.Visible=not short
+  panel.Subtitle.Visible=not short
+  progress.Visible=not short
+  progress.Position=UDim2.fromOffset(24,short and 36 or 66)
+  detail.TextSize=narrow and 10 or 12
   legend.Visible=not short
-  legend.Position=UDim2.new(0,24,1,small and -144 or -94);hint.Position=UDim2.new(0,24,1,small and -126 or -73);hint.Size=UDim2.new(1,-48,0,small and 18 or 20);hint.TextSize=small and 9 or 10
-  local stacked=small and not short
-  navigation.Position=UDim2.new(0,18,1,stacked and -108 or -52);navigation.Size=UDim2.new(1,stacked and -36 or -266,0,40)
-  for index,control in ipairs({minus,plus,fit,you}) do
-   control.Position=stacked and UDim2.new(0,18+({0,48,96,158})[index],1,-56) or UDim2.new(1,({-240,-192,-144,-82})[index],1,-52)
-  end
-  -- Compact toolbar and expandable region list leave the map the available height.
-  epicPicker.Visible=short;title.Visible=not short;progress.Visible=not short;compass.Visible=not short
+  legend.TextSize=narrow and 9 or 11
+  legend.Position=UDim2.new(0,24,1,narrow and -144 or -94)
+  hint.Visible=not short
+  hint.Position=UDim2.new(0,24,1,narrow and -126 or -73)
+  hint.Size=UDim2.new(1,-48,0,narrow and 18 or 20)
+  hint.TextSize=narrow and 9 or 10
+
+  local mapTop=short and 112 or 148
+  journey.Visible=viewport.X>=1000 and not short
+  journey.Position=UDim2.new(1,-214,0,mapTop)
+  journey.Size=UDim2.new(0,196,1,-284)
+  compass.Visible=not short
+  compass.Position=UDim2.new(1,journey.Visible and -285 or -72,0,mapTop+22)
   close.Position=UDim2.new(1,-56,0,short and 4 or 12)
+  epicPicker.Visible=short
   epicTabs.Visible=not short or categoriesOpen
+
+  local navigationEnabled=player:GetAttribute('TLTNavigationEnabled')~=false
+  local mapControls={minus,plus,fit,you}
   if short then
+   -- The compact toolbar can wrap to leave room for the map.
    local twoRows=panel.AbsoluteSize.X<530
-   epicPicker.Caption.Text=Content.epics[epic].region:upper()..' ▾';epicPicker.Caption.TextSize=11
-   navigation.Position=UDim2.fromOffset(168,4);navigation.Size=UDim2.fromOffset(twoRows and math.max(44,panel.AbsoluteSize.X-236) or 96,44)
-   navigation.Caption.Text=player:GetAttribute('TLTNavigationEnabled')~=false and Text.Map.TrailOn or Text.Map.TrailOff
+   epicPicker.Caption.Text=Content.epics[epic].region:upper()..' ▾'
+   epicPicker.Caption.TextSize=11
+   navigation.Position=UDim2.fromOffset(168,4)
+   navigation.Size=UDim2.fromOffset(twoRows and math.max(44,panel.AbsoluteSize.X-236) or 96,44)
+   navigation.Caption.Text=navigationEnabled and Text.Map.TrailOn or Text.Map.TrailOff
    navigation.Caption.TextSize=11
-   for i,control in ipairs({minus,plus,fit,you})do
+   for i,control in ipairs(mapControls) do
     control.Position=UDim2.fromOffset((twoRows and 12 or 270)+(i-1)*50,twoRows and 52 or 4)
-    control.Size=UDim2.fromOffset(44,44);control.Caption.TextSize=11
+    control.Size=UDim2.fromOffset(44,44)
+    control.Caption.TextSize=11
    end
    local top=twoRows and 104 or 56
-   area.Position=UDim2.fromOffset(12,top);area.Size=UDim2.new(1,-24,1,-top-56)
-   detail.Position=UDim2.new(0,14,1,-50);detail.Size=UDim2.new(1,-28,0,44);detail.Visible=not travel.Visible
-   travel.Position=UDim2.new(0,12,1,-50);travel.Size=UDim2.new(1,-24,0,44)
-   epicTabs.Position=UDim2.fromOffset(12,52);epicTabs.Size=UDim2.fromOffset(192,math.max(44,math.min(#Content.epics*50,panel.AbsoluteSize.Y-64)))
-   epicTabs.BackgroundTransparency=0;epicTabs.BackgroundColor3=Theme.color.ink;epicTabs.ZIndex=20
-   epicTabs.ScrollingDirection=Enum.ScrollingDirection.Y;epicTabs.CanvasSize=UDim2.fromOffset(0,#Content.epics*50)
-   for i,b in ipairs(epicButtons)do b.Position=UDim2.fromOffset(4,(i-1)*50);b.Size=UDim2.fromOffset(180,44);b.ZIndex=21 end
+   area.Position=UDim2.fromOffset(12,top)
+   area.Size=UDim2.new(1,-24,1,-top-56)
+   detail.Position=UDim2.new(0,14,1,-50)
+   detail.Size=UDim2.new(1,-28,0,44)
+   detail.Visible=not travel.Visible
+   travel.Position=UDim2.new(0,12,1,-50)
+   travel.Size=UDim2.new(1,-24,0,44)
+
+   epicTabs.Position=UDim2.fromOffset(12,52)
+   epicTabs.Size=UDim2.fromOffset(192,math.max(44,math.min(#Content.epics*50,panel.AbsoluteSize.Y-64)))
+   epicTabs.BackgroundTransparency=0
+   epicTabs.BackgroundColor3=Theme.color.ink
+   epicTabs.ZIndex=20
+   epicTabs.ScrollingDirection=Enum.ScrollingDirection.Y
+   epicTabs.CanvasSize=UDim2.fromOffset(0,#Content.epics*50)
+   for i,button in ipairs(epicButtons) do
+    button.Position=UDim2.fromOffset(4,(i-1)*50)
+    button.Size=UDim2.fromOffset(180,44)
+    button.ZIndex=21
+   end
   else
-   epicTabs.BackgroundTransparency=1;epicTabs.ZIndex=1
-   epicTabs.ScrollingDirection=Enum.ScrollingDirection.X;epicTabs.CanvasSize=UDim2.fromOffset(#Content.epics*174,0)
-   for i,b in ipairs(epicButtons)do b.Position=UDim2.fromOffset((i-1)*174,0);b.Size=UDim2.fromOffset(168,44);b.ZIndex=1 end
-   navigation.Caption.Text=player:GetAttribute('TLTNavigationEnabled')~=false and Text.NavigationOn or Text.NavigationOff
-   navigation.Size=UDim2.new(1,stacked and -36 or -266,0,44)
-   for i,control in ipairs({minus,plus,fit,you})do control.Size=UDim2.fromOffset(({44,44,58,64})[i],44)end
+   area.Position=UDim2.fromOffset(18,mapTop)
+   area.Size=UDim2.new(1,journey.Visible and -250 or -36,1,narrow and -332 or -284)
+   detail.Position=UDim2.new(0,24,1,narrow and -178 or -130)
+   detail.Size=UDim2.new(travel.Visible and .55 or 1,-48,0,34)
+   detail.Visible=not (travel.Visible and narrow)
+   travel.Position=UDim2.new(narrow and 0 or .55,narrow and 18 or 0,1,narrow and -184 or -136)
+   travel.Size=UDim2.new(narrow and 1 or .45,narrow and -36 or -24,0,44)
+
+   epicTabs.Position=UDim2.fromOffset(18,96)
+   epicTabs.Size=UDim2.new(1,-36,0,46)
+   epicTabs.BackgroundTransparency=1
+   epicTabs.ZIndex=1
+   epicTabs.ScrollingDirection=Enum.ScrollingDirection.X
+   epicTabs.CanvasSize=UDim2.fromOffset(#Content.epics*174,0)
+   for i,button in ipairs(epicButtons) do
+    button.Position=UDim2.fromOffset((i-1)*174,0)
+    button.Size=UDim2.fromOffset(168,44)
+    button.ZIndex=1
+   end
+
+   navigation.Position=UDim2.new(0,18,1,narrow and -108 or -52)
+   navigation.Size=UDim2.new(1,narrow and -36 or -266,0,44)
+   navigation.Caption.Text=navigationEnabled and Text.NavigationOn or Text.NavigationOff
+   navigation.Caption.TextSize=narrow and 10 or 13
+   local controlWidths={44,44,58,64}
+   local narrowOffsets={18,66,114,176}
+   local wideOffsets={-240,-192,-144,-82}
+   for i,control in ipairs(mapControls) do
+    control.Position=narrow and UDim2.new(0,narrowOffsets[i],1,-56) or UDim2.new(1,wideOffsets[i],1,-52)
+    control.Size=UDim2.fromOffset(controlWidths[i],44)
+   end
   end
   local available=area.AbsoluteSize
   if available.X<=0 or available.Y<=0 then return end

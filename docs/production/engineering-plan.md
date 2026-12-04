@@ -1,8 +1,8 @@
 # 기술 제작 계획
 
-2026-10-28 · 상태: 기술 제안 및 K0 원형 일부 구현·검증 중 · 담당: 소프트웨어 엔지니어 · [통합 계획](../../plan.md) · [백로그](../../backlog.md) · [역할 지침](../../agents/roles/software-engineer.md)
+담당은 소프트웨어 엔지니어다. 단계와 수용 조건은 [통합 계획](../../plan.md), 작업별 범위는 [백로그](../../backlog.md), 실행과 게시 상태는 [현재 개발 상태](current-status.md)에서 확인한다.
 
-이 계획은 Deepwood 기사 K0부터 전체 RPG로 확장할 구현 순서와 서비스·데이터·복구 계약이다. 문서는 한국어, 코드 식별자·데이터 키·게임 콘텐츠는 영어(en-US)를 사용한다. 아래 폴더·서비스·키·상태·스키마는 **제안**이며 아직 실행 코드·Place·상품·저장소를 생성하지 않았다. TD 운영 코드·라이브 데이터·자산 업로드·게시를 변경하는 작업은 포함하지 않는다.
+이 문서는 현재 소스의 배치와 Deepwood K0부터 전체 RPG까지의 서비스·데이터·복구 설계를 담는다. 구현 후보는 해당 절에 제안으로 표시한다. 현재 런타임 계약은 [제품 계약](../product-contracts.md)과 해당 분야 사양을 따른다.
 
 ## 1. 원천과 확인 범위
 
@@ -14,9 +14,9 @@
 
 | 원본 | 확인한 사실 | SHA-256 |
 | --- | --- | --- |
-| [DiamondWallet.lua](../../../throne-defense/src/Server/DiamondWallet.lua) | `diamonds` 단위에서 잔액·claim·receipt·일부 TD 권리를 `Persistence.mutate`로 함께 처리한다. `robux:<PurchaseId>`가 기존 구매 중복 방지 키다. RPG 인벤토리 처리기는 없다. | `e22546aba78e063a0c69b31afce6f9257d4e5d91194d61c3b2f3f583f9ba3a07` |
-| [ReceiptDispatcher.lua](../../../throne-defense/src/Server/ReceiptDispatcher.lua) | 실제 `ProcessReceipt` 대입과 TD Diamonds/Luck 상품ID 라우팅이 있다. 미설정/충돌ID는 거부한다. | `421fa1f8283ba2dfd9d266660a74f7470e35689df9e639130bbc9ca05e75a93f` |
-| [Persistence.lua](../../../throne-defense/src/Server/Persistence.lua) | `ThroneDefense_` 이름 접두사, strict 결과 상태, 구형 세션 fallback API, 이동 중 쓰기 동결 코드가 공존한다. | `7313974bcc06197e7163ce779c87e748f1db897e03b59d8a6a02a8b69b5e75cc` |
+| `src/Server/DiamondWallet.lua` | `diamonds` 단위에서 잔액·claim·receipt·일부 TD 권리를 `Persistence.mutate`로 함께 처리한다. `robux:<PurchaseId>`가 기존 구매 중복 방지 키다. RPG 인벤토리 처리기는 없다. | `e22546aba78e063a0c69b31afce6f9257d4e5d91194d61c3b2f3f583f9ba3a07` |
+| `src/Server/ReceiptDispatcher.lua` | 실제 `ProcessReceipt` 대입과 TD Diamonds/Luck 상품ID 라우팅이 있다. 미설정/충돌ID는 거부한다. | `421fa1f8283ba2dfd9d266660a74f7470e35689df9e639130bbc9ca05e75a93f` |
+| `src/Server/Persistence.lua` | `ThroneDefense_` 이름 접두사, strict 결과 상태, 구형 세션 fallback API, 이동 중 쓰기 동결 코드가 공존한다. | `7313974bcc06197e7163ce779c87e748f1db897e03b59d8a6a02a8b69b5e75cc` |
 
 `LuckPotion.lua`와 `ServerMain.server.lua`에는 LuckPotion이 영수증 콜백을 소유한다는 오래된 주석이 남아 있다. 실제 대입 위치와 주석을 구분한다. `src/Server`·`src/Client`의 관련 검색과 위 파일을 읽은 **표본 조사**다. 전체 writer/상품/의존 그래프·다른 브랜치·게시된 Place·실행 서버·DataStore 값·실제 상품ID·기존 구매자의 권리는 감사하지 않았다. TLT-021에서 현재 파일과 실제 배포본을 다시 고정하고 전수 조사한다. 변경 중인 다른 프로젝트 파일을 복사하거나 되돌리지 않는다.
 
@@ -35,28 +35,17 @@
 | [Memory stores](https://create.roblox.com/docs/cloud-services/memory-stores) | 빠른 임시 파티/예약/매칭에 적합하지만 영구 보상·소유권의 유일한 기록으로 사용하지 않는다. |
 | [성능 설계](https://create.roblox.com/docs/performance-optimization/design) | 기준 실기기를 정해 프레임·메모리를 측정한다. Studio 기기 에뮬레이터를 실제 기기 메모리 측정으로 보고하지 않는다. |
 
-## 2. 제안 런타임 구조와 책임
+## 2. 런타임 구조와 책임
 
-Luau의 서버 서비스·클라이언트 컨트롤러·버전 있는 콘텐츠 정의를 기본안으로 한다. 프레임워크·외부 패키지·빌드 도구는 TLT-003에서 저장소와 기존 도구를 확인한 뒤 정한다. 이 구조는 파일 생성·설치 완료 목록이 아니다.
+Rojo의 [기본 프로젝트](../../default.project.json)는 로비와 배틀에서 같은 소스 트리를 사용한다. 실행 시 Place ID에 따라 역할을 선택한다. 빌드 명령과 입력 고정 절차는 [개발 마감](../development-workflow.md#6-tlt-단일-빌드-2026-11-04-사용자-지시)을 따른다.
 
-```text
-src/Shared/
-  Protocol/             # 입력/응답 구조, enum, 호환 버전
-  Definitions/          # Class, Advancement, Skill, Enemy, Quest, Item, Region
-  Strings/en-US/        # 표시 키, 원문, placeholder 계약
-  StatRules/            # 순수 계산; 서버 결과가 권위
-  UI/                   # 버전 고정 TD 공통 셸/토큰/아이콘 어댑터
-src/Server/
-  Combat/               # ActionState, HitValidation, Damage, Effects
-  World/                # EnemyDirector, Encounter, Interaction, Checkpoint
-  Progression/          # Quest, Reward, Level, StatAllocation, SkillLoadout
-  Persistence/          # CharacterSession, InventoryAuthority, OperationRecovery
-  Integration/          # CommonWalletAdapter, ReceiptRouter, PartyTravel
-  Observability/        # 구조화 이벤트, 성능 표식, 장애 주입 경계
-src/Client/
-  Input/ Camera/ CombatPresentation/ UI/ Audio/ Accessibility/
-tests/                  # 정의/불변식/장애/통합 시나리오; 도구는 별도 결정
-```
+| 소스 | 연결 위치와 책임 |
+| --- | --- |
+| `src/server/` | `ServerScriptService.Server`. `Combat`의 전투 판정, `Inventory`의 계정 저장과 소유권, `Story`의 진행·체크포인트, `Network`의 원정·Place 이동 |
+| `src/shared/` | `ReplicatedStorage.Shared`. 콘텐츠 정의, 영어 문자열, 전투·성장·지도 계산에 쓰는 공유 규칙 |
+| `src/client/` | `StarterPlayer.StarterPlayerScripts.Client`. 입력, UI, 지도·로딩, 모션·시청각 표현 |
+| `src/loading/`, `src/character/` | 각각 `ReplicatedFirst`의 최초 로딩 진입점과 `StarterCharacterScripts`의 캐릭터 초기화 스크립트 |
+| `tests/` | `*.spec.lua` 소스 검사와 `*-native.luau` Studio 엔진 검사. 사용한 검증 환경과 결과는 작업별 증거에 기록 |
 
 | 영역 | 서버가 소유하는 상태 | 클라이언트가 담당하는 표현 |
 | --- | --- | --- |
@@ -166,7 +155,7 @@ G3 첫 구현은 **RPG 계정 아이템 원본 한 키 안에 해당 계정의 �
 
 `requestId`는 중복 방지용이지 권한이 아니다. 서버의 이용자/작업 namespace로 묶고 같은 ID에 다른 대상·수량을 보내면 충돌로 거부한다. 장비는 GUID 한 개당1개이며 스택 분할 때 새 instanceId·원래 grant/부모 작업을 보존한다. 수량 이동/합치기·잔여량·대상 칸 검사와 instance 생성은 같은 아이템 원본 갱신에서 확정한다. 60/120칸·99/999 스택은 검토할 용량 제안이다.
 
-장착은 서버의 현재 캐릭터 클래스/레벨/계열/안전 상태와 인벤토리 버전을 다시 확인한다. 고정 슬롯은 자동 지정하고 장신구만 교체 대상 슬롯을 받는다. 슬롯 간 충돌·고유그룹·귀속을 검사한 뒤 새 장비와 기존 장비의 가방 이동을 한 번에 확정한다. 가방이 가득 차도 같은 칸을 쓰는 교환은 가능하고 단독 해제는 빈 칸이 있어야 한다. 장착품은 창고로 바로 이동하지 않는다.
+장착은 서버가 캐릭터의 클래스·계열·안전 상태와 인벤토리 버전을 확인하고 호환 슬롯을 선택한다. 슬롯마다 충돌·고유그룹·귀속을 검사한 뒤 장착과 기존 장비의 가방 이동을 한 번에 확정한다. 장신구 교체 순서와 해제 조건은 [가방·창고 사양](../equipment-bag-and-storage.md#3-장착비교해제-흐름)을 따른다.
 
 캐릭터 장비 projection이 뒤처지면 최신 `inventoryRevision`으로 재생성한다. UI 미리보기와 캐릭터 저장 캐시가 소유권을 복제하지 않는다. 전투에 사용할 장비 snapshot은 서버의 세션/아이템 원본과 맞춘 뒤 확정하며 변경 중에는 해당 캐릭터의 추가 변경/전투 입장을 잠깐 막는다. 계정 창고에 있는 클래스 불일치 장비의 보관은 허용하되 장착은 허용하지 않는다.
 
@@ -318,12 +307,8 @@ TD Gold / RPG Coins / Command Points는 각 영역에 남긴다. 공유 업적/�
 | ENG-08 / TLT-060~083 | 후속 지역·던전·개인/공유 서사·길드/생활·8인 별도 구조 | 지역별 입력/보상/복구·장면별 부하·원천/권한 → 전 역할 |
 | ENG-09 / TLT-084~100 | 실기기 최적화·권리/경제 회귀·관측/배포·운영 복구 | QA 출시 게이트·공개 범위/복구 리허설·빌드별 운영 지표 → Director |
 
-우선 결정할 항목은 실제 개발/빌드 도구와 테스트 Experience(ENG-01), 기본 리그/소켓/서버 이동 허용오차(ENG-02), 캐릭터 수/장기 아이템 원장 크기·기록 보존/분할(ENG-04/05), 기존 TD writer/상품/배포 전수 감사와 공통 계약(ENG-06), 공통 MP/계열 재선택/후반 성장(Planner), 모바일 기준 기기·측정 장면/서버·네트워크 예산(QA)이다. 이 결정들을 완료로 꾸미기 위해 수치나 실제ID를 추정하지 않는다.
-
-현재 산출물은 기술 제안·역할 지침과 읽기 전용 표본 조사다. 런타임 구현·저장 장애 주입·Studio·게시 테스트·실기기·실제 결제·운영 전환은 미실행이다. 다음 구현 담당은 ENG-01의 Engineer/QA, 첫 플레이 장면 담당은 ENG-02의 Engineer/Designer/Modeling이다.
-
-계획 작성 시 검증 기록(2026-10-28): 두 담당 Markdown의 상대 링크 대상 존재와 코드 펜스 균형을 Python으로 확인했다(누락0). 성장 검증 명령 `python3 scripts/simulate_story_progression.py --output /tmp/tlt-engineering-progression-check.json`은 종료0, 반영값 Lv40·0XP/총유입19,652Coins를 반환했다. 이 검사는 문서/기획 데이터 검증이며 서버 구현이나 실제 지급의 Pass가 아니다.
+공통 지갑·TD 전환 계약, 장기 아이템 원장 크기·기록 보존, 모바일 측정 장면과 서버·네트워크 예산은 해당 작업의 실측과 수용 조건에 연결한다. 초기 기획의 정적 검증 결과는 [문서 검증 보고](validation-report.md)에서 확인한다.
 
 ### 직업 맞춤 보상과 장착 계약
 
-서버는 현재 영웅의 불변 `baseClassId`로 일반 장비 드롭을 편향하고 퀘스트 장비 보상의 호환 선택지를 구성한다. 다른 클래스 아이템의 획득·구입은 허용한다. 상점은 호환 상품을 우선 표시하고 비호환 장비의 대상 클래스와 장착 불가를 알린다. 서버는 장착 시 클래스·레벨·계열·소유권·슬롯과 아이템 버전을 검증하며 계정/캐릭터 귀속 규칙을 적용한다. 공용 아이템은 클래스 제한이 없다. 지급 실패·영수증 재시도의 중복 없는 복구와 승인 보상 예산을 유지한다. 드롭 비율·파티 분배는 미정이며 정식 구현 전이다.
+[직업 맞춤 획득과 장착 자격](../equipment-bag-and-storage.md#직업-맞춤-획득과-장착-자격)을 서버의 `baseClassId`와 계정 소유권에 연결한다. 지급 실패와 영수증 재시도에는 중복 없는 복구와 승인된 보상 예산을 적용한다.

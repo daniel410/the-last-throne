@@ -19,8 +19,8 @@ Throne Defense와 원본 자산을 공유하는 Roblox 협동 액션 RPG. 개발
 | --- | --- |
 | 본편·지역 | [현재 줄거리](docs/production/campaign-context-review-2026-11-10.md), [전투 동선](docs/production/campaign-combat-routes-2026-11-10.md) |
 | 성장·전투 | [스탯](docs/character-stats.md), [전직·트리](docs/class-advancement-and-skill-trees.md), [기사 전투](docs/knight-combat-spec.md) |
-| 장비·경제 | [현재4계열](docs/production/equipment-four-tier-reorganization-2026-11-09.md), [특수 효과](docs/production/equipment-special-effects-2026-11-10.md), [가방·창고](docs/equipment-bag-and-storage.md) |
+| 장비·경제 | [장비 4계열](docs/production/equipment-four-tier-reorganization-2026-11-09.md), [특수 효과](docs/production/equipment-special-effects-2026-11-10.md), [가방·창고](docs/equipment-bag-and-storage.md) |
 | UI·자산 | [승인 UI](assets/concepts/2026-10-27-shared-ui-v2/approved-baseline.json), [TD 레지스트리](assets/shared/td-asset-registry.json) |
-| 기술·QA | [기술 계획](docs/production/engineering-plan.md), [Experience 계약](docs/experience-integration.md), [QA 계획](docs/production/qa-and-release-plan.md) |
+| 기술·QA | [런타임 구조와 기술 계획](docs/production/engineering-plan.md#2-런타임-구조와-책임), [Experience 계약](docs/experience-integration.md), [QA 계획](docs/production/qa-and-release-plan.md) |
 
 새 기록은 관련 사양과 작업 증거에만 추가하고 이 진입점에 변경 이력을 누적하지 않는다.
