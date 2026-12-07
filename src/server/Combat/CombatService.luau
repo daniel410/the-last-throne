@@ -17,6 +17,7 @@ local storyDamageHandler
 local storyDefeatHandler
 local rewardHandler
 local Config = require(ReplicatedStorage.Shared.K0Config)
+local AirRollSettings = require(ReplicatedStorage.Shared.PlayerAirRollSettings)
 local BossTuning = require(ReplicatedStorage.Shared.BossCombatTuning)
 local Rules = require(script.Parent.K0Rules)
 local DodgeRules = require(ReplicatedStorage.Shared.DodgeRules)
@@ -1218,10 +1219,19 @@ local function checkMovement(state, current)
 	local elapsed = math.max(0, math.min(0.5, current - state.lastMotionAt))
 	if state.mode ~= "Dodge" then
 		local delta = position - state.lastMotionPosition
-		-- Replicated movement can arrive in bursts between heartbeats. Accumulate
-		-- the unused allowance instead of charging every sample as a fresh burst.
+		-- Heartbeats with no new position are not movement samples. Keep their
+		-- time for the next replicated position, bounded by the existing 0.5s cap.
+		if delta == Vector3.zero then
+			state.lastSafePivot = state.character:GetPivot()
+			return true
+		end
+		local human = state.humanoid
+		local jumpSpeed = human.UseJumpPower and human.JumpPower
+			or math.sqrt(2 * math.max(0, workspace.Gravity) * math.max(0, human.JumpHeight))
+		local verticalSpeed = Rules.verticalMovementSpeed(jumpSpeed, AirRollSettings.LAUNCH_SPEED)
+		-- Preserve a bounded burst reserve independently of each axis' speed.
 		local permitted, remaining, verticalRemaining = Rules.movementAxes(state.movementBudget, state.verticalMovementBudget, elapsed,
-			horizontal(delta).Magnitude, math.abs(delta.Y), (state.sprinting and Config.SprintSpeed or Config.WalkSpeed) * movementRate(state), Config.MovementBudget)
+			horizontal(delta).Magnitude, math.abs(delta.Y), (state.sprinting and Config.SprintSpeed or Config.WalkSpeed) * movementRate(state), Config.MovementBudget, verticalSpeed)
 		if not permitted then
 			-- Rewind to the last accepted server sample; never use a rejected position for hits.
 			state.character:PivotTo(state.lastSafePivot)

@@ -84,18 +84,30 @@ end
 
 function Rules.movementBudget(budget, elapsed, distance, walkSpeed, capacity)
 	if not Rules.isFinite(budget) or not Rules.isFinite(elapsed) or not Rules.isFinite(distance)
-		or budget < 0 or elapsed < 0 or distance < 0 then
+		or not Rules.isFinite(walkSpeed) or not Rules.isFinite(capacity)
+		or budget < 0 or elapsed < 0 or distance < 0 or walkSpeed < 0 or capacity < 0 then
 		return false, 0
 	end
-	local allowance = math.min(capacity, budget + walkSpeed * elapsed * 1.35)
-	return distance <= allowance, math.max(0, allowance - distance)
+	-- A delayed position sample spends travel accumulated over its observation
+	-- interval. Cap the saved remainder, not the sample's travel allowance.
+	local allowance = budget + walkSpeed * math.min(0.5, elapsed) * 1.35
+	return distance <= allowance, math.min(capacity, math.max(0, allowance - distance))
 end
 
-function Rules.movementAxes(horizontalBudget, verticalBudget, elapsed, horizontalDistance, verticalDistance, walkSpeed, capacity)
-	-- A legal jump must not spend the walking allowance a second time. Keep
-	-- the existing displacement limits on both axes, including vertical warps.
+function Rules.verticalMovementSpeed(jumpSpeed, airJumpSpeed)
+	-- The two jumps can add potential energy. Their combined fall speed on
+	-- return to the launch elevation is bounded by sqrt(v1^2 + v2^2).
+	if not Rules.isFinite(jumpSpeed) or not Rules.isFinite(airJumpSpeed)
+		or jumpSpeed < 0 or airJumpSpeed < 0 then return 0 end
+	local speed = math.sqrt(jumpSpeed * jumpSpeed + airJumpSpeed * airJumpSpeed)
+	return Rules.isFinite(speed) and speed or 0
+end
+
+function Rules.movementAxes(horizontalBudget, verticalBudget, elapsed, horizontalDistance, verticalDistance, walkSpeed, capacity, verticalSpeed)
+	-- Walking and jumping have different speeds as well as separate budgets.
+	-- The burst capacity stays bounded; neither axis can borrow from the other.
 	local horizontalAllowed, horizontalRemaining = Rules.movementBudget(horizontalBudget, elapsed, horizontalDistance, walkSpeed, capacity)
-	local verticalAllowed, verticalRemaining = Rules.movementBudget(verticalBudget, elapsed, verticalDistance, walkSpeed, capacity)
+	local verticalAllowed, verticalRemaining = Rules.movementBudget(verticalBudget, elapsed, verticalDistance, verticalSpeed, capacity)
 	return horizontalAllowed and verticalAllowed, horizontalRemaining, verticalRemaining
 end
 
