@@ -31,7 +31,7 @@ for _,classId in ipairs({'knight','elf','dwarf','mage'})do
   api.setPlayerState(state,'Block');near(hum.WalkSpeed,K.GuardSpeed*1.3,'guard walking')
   api.setPlayerState(state,'Dodge');near(hum.WalkSpeed,0,'dodge remains driven separately')
   state.mode='Idle';state.sprinting=false;state.lastMotionAt=0
-  state.lastMotionPosition=root.Position;state.lastSafePivot=model:GetPivot();state.movementBudget=0
+  state.lastMotionPosition=root.Position;state.lastSafePivot=model:GetPivot();state.movementBudget=0;state.verticalMovementBudget=0
   root.CFrame=CFrame.new(root.Position+Vector3.new(K.WalkSpeed*1.3*.25*1.3,0,0))
   assert(api.checkMovement(state,.25),'DEX movement is accepted by server budget');n+=1
   root.CFrame=CFrame.new(root.Position+Vector3.new(100,0,0))

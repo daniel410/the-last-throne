@@ -104,7 +104,7 @@ local function playerState(preferReal)
 		mode = "Idle", combo = 0, lastAttackFinished = -math.huge,
 		lastDodgeStarted = -math.huge, lastGuardStarted = -math.huge,
 		stunnedUntil = 0, feedbackSeq = 0, lastMotionPosition = root.Position,
-		lastSafePivot = model:GetPivot(), lastMotionAt = T, movementBudget = api.Config.MovementBudget,
+		lastSafePivot = model:GetPivot(), lastMotionAt = T, movementBudget = api.Config.MovementBudget, verticalMovementBudget = api.Config.MovementBudget,
 		tokens = api.Config.RemoteBurst, lastRefill = T }
 	model:SetAttribute("K0SpawnReady", true)
 	contexts[player] = { heroId = "timing-hero", baseClassId = "knight", epoch = 1, characterGeneration = 1, character = model }

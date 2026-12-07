@@ -91,6 +91,14 @@ function Rules.movementBudget(budget, elapsed, distance, walkSpeed, capacity)
 	return distance <= allowance, math.max(0, allowance - distance)
 end
 
+function Rules.movementAxes(horizontalBudget, verticalBudget, elapsed, horizontalDistance, verticalDistance, walkSpeed, capacity)
+	-- A legal jump must not spend the walking allowance a second time. Keep
+	-- the existing displacement limits on both axes, including vertical warps.
+	local horizontalAllowed, horizontalRemaining = Rules.movementBudget(horizontalBudget, elapsed, horizontalDistance, walkSpeed, capacity)
+	local verticalAllowed, verticalRemaining = Rules.movementBudget(verticalBudget, elapsed, verticalDistance, walkSpeed, capacity)
+	return horizontalAllowed and verticalAllowed, horizontalRemaining, verticalRemaining
+end
+
 function Rules.defense(isDodging, dodgeAge, isGuarding, guardAge, guardFacingDot, blockable, guard, dodge)
 	if isDodging and dodgeAge >= dodge.invulnerableStart and dodgeAge < dodge.invulnerableEnd then
 		return "Dodge", 0

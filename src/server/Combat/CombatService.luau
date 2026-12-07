@@ -1217,23 +1217,27 @@ local function checkMovement(state, current)
 	end
 	local elapsed = math.max(0, math.min(0.5, current - state.lastMotionAt))
 	if state.mode ~= "Dodge" then
-		local travelled = (position - state.lastMotionPosition).Magnitude
+		local delta = position - state.lastMotionPosition
 		-- Replicated movement can arrive in bursts between heartbeats. Accumulate
 		-- the unused allowance instead of charging every sample as a fresh burst.
-		local permitted, remaining = Rules.movementBudget(state.movementBudget, elapsed, travelled, (state.sprinting and Config.SprintSpeed or Config.WalkSpeed) * movementRate(state), Config.MovementBudget)
+		local permitted, remaining, verticalRemaining = Rules.movementAxes(state.movementBudget, state.verticalMovementBudget, elapsed,
+			horizontal(delta).Magnitude, math.abs(delta.Y), (state.sprinting and Config.SprintSpeed or Config.WalkSpeed) * movementRate(state), Config.MovementBudget)
 		if not permitted then
 			-- Rewind to the last accepted server sample; never use a rejected position for hits.
 			state.character:PivotTo(state.lastSafePivot)
 			state.root.AssemblyLinearVelocity = Vector3.zero
 			state.lastMotionPosition = state.root.Position
 			state.movementBudget = 0
+			state.verticalMovementBudget = 0
 			state.queued = nil
 			state.lastMotionAt = current
 			return false
 		end
 		state.movementBudget = remaining
+		state.verticalMovementBudget = verticalRemaining
 	else
 		state.movementBudget = Config.MovementBudget
+		state.verticalMovementBudget = Config.MovementBudget
 	end
 	state.lastMotionPosition = state.root.Position
 	state.lastSafePivot = state.character:GetPivot()
@@ -2128,7 +2132,7 @@ local function setupCharacter(player, character)
 			heroId = context.heroId, heroEpoch = context.epoch, characterGeneration = context.characterGeneration,
 			combo = 0, lastAttackFinished = -math.huge, lastDodgeStarted = -math.huge, lastGuardStarted = -math.huge,
 			stunnedUntil = 0, feedbackSeq = 0, attack = nil, queued = nil, counter = nil,
-			lastMotionPosition = root.Position, lastSafePivot = character:GetPivot(), lastMotionAt = current, movementBudget = Config.MovementBudget,
+			lastMotionPosition = root.Position, lastSafePivot = character:GetPivot(), lastMotionAt = current, movementBudget = Config.MovementBudget, verticalMovementBudget = Config.MovementBudget,
 			tokens = Config.RemoteBurst, lastRefill = current,
 		}
 		playerStates[player] = state
@@ -2209,6 +2213,7 @@ function CombatService.relocateForStoryGate(player,pivot)
  clearAction(state);state.queued=nil;setPlayerState(state,'Idle')
  state.character:PivotTo(pivot);state.root.AssemblyLinearVelocity=Vector3.zero;state.root.AssemblyAngularVelocity=Vector3.zero
  state.lastMotionPosition=state.root.Position;state.lastSafePivot=state.character:GetPivot();state.lastMotionAt=now();state.movementBudget=Config.MovementBudget
+ state.verticalMovementBudget=Config.MovementBudget
  return true
 end
 

@@ -28,6 +28,7 @@ local ok,err=xpcall(function()
  c:SetAttribute('K0ClassId','elf');c:SetAttribute('K0SpawnReady',true)
  local target,tr,th=rig('Target',root.Position+Vector3.new(0,0,-12))
  local player={Parent=game.Players,Character=c,UserId=-9877}
+ function player:GetAttribute(_) return nil end -- Synthetic player has no training route.
  api.context(function()return {heroId='tempo',baseClassId='elf',epoch=1,characterGeneration=1}end)
  for _,dex in {0,100,200,316}do for _,fps in {30,60,144}do
   local growth=Growth.new(80);growth.stats.DEX=dex
@@ -35,7 +36,7 @@ local ok,err=xpcall(function()
   local rate=derived.attackRate;local release=d.windup/rate;local duration=1.2/rate
   local state={player=player,character=c,root=root,humanoid=h,heroId='tempo',heroEpoch=1,characterGeneration=1,
    baseClassId='elf',attackProfile=profile,derived=derived,combo=0,lastAttackFinished=100,attackSeq=0,feedbackSeq=0,
-   arrowSeq=0,mode='Idle',lastMotionAt=100,lastMotionPosition=root.Position,lastSafePivot=c:GetPivot(),movementBudget=Config.MovementBudget}
+   arrowSeq=0,mode='Idle',lastMotionAt=100,lastMotionPosition=root.Position,lastSafePivot=c:GetPivot(),movementBudget=Config.MovementBudget,verticalMovementBudget=Config.MovementBudget}
   api.players[player]=state;th.Health=100000
   api.enemies[target]={id=1,model=target,root=tr,humanoid=th,mode='Idle',kind='Goblin',config=Config.Enemy.Goblin,
    posture=100000,postureImmuneUntil=0,lastPostureDamage=0,spawnPosition=tr.Position}
