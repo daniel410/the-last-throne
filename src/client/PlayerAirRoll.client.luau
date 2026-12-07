@@ -8,6 +8,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Settings = require(Shared:WaitForChild("PlayerAirRollSettings"))
+local RollPose = require(Shared:WaitForChild("PlayerAirRollPose"))
 local airRoll = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("PlayerAirRoll") :: RemoteEvent
 
 local player = Players.LocalPlayer
@@ -163,8 +164,7 @@ local function start()
 				rolls[character] = nil
 				continue
 			end
-			local forward = -2 * math.pi * t * t * (3 - 2 * t)
-			local tuck = math.sin(math.pi * t) ^ 2
+			local forward, tuck = RollPose.sample(t)
 			for _, pose in roll.joints do
 				local joint = pose.joint
 				if not joint.Parent then continue end
