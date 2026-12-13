@@ -4,11 +4,13 @@
 
 | 확인 범위 | 상태 | 근거 |
 | --- | --- | --- |
-| 최신 고정 빌드 | 0.117.27에 계정 저장·본편 진도·체크포인트 정리 변경을 포함했다. | [고정 빌드 및 검증](../evidence/build-0.117.27-20261205/README.md) |
+| 최신 고정 빌드 | 0.117.30에서 연속 더블 점프와 지연된 위치 갱신에 따른 착지 보정을 수정했다. | [이동 검증](../evidence/player-air-roll-continuous-20261207/README.md) · [빌드 명세](../evidence/player-air-roll-continuous-20261207/build-0.117.30.json) |
 | 최신 비공개 게시 | 0.117.26, 로비 127·배틀 52. 두 게시 버전의 스크립트를 고정 빌드와 대조했다. | [게시와 스크립트 검증](../evidence/release-0.117.26-20261130/README.md) |
 | Roblox Player의 로비 진입 검증 기록 | 0.115.33에서 Dawnspire 입장과 기존 영웅 표시를 확인했다. | [해당 Player 확인](../evidence/release-0.115.33-20261121/README.md) |
 
 ## 남은 수용
+
+- **계정·보상 · TLT-041/017.** 영웅 생성 저장 응답이 끊긴 뒤의 명단 복구와 퀘스트 XP 표시를 수정하고 실패한 회귀 검사를 재검증한다. [코드 검토와 재현 절차](../evidence/code-review-20261213/README.md)
 
 - **원정·저장 · TLT-041/053.** 고정 후보에서 탐색 저장과 복귀 장애 복구를 검증했다. 게시 테스트 Experience에서 실제 3인 출발·왕복·재접속, 저장 장애와 부분 이동 실패를 확인한다. TD·League of Throne 포탈의 실제 클라이언트 이동도 별도로 확인한다. [저장·이동 장애 검증](../evidence/code-review-fixes-20261128/README.md) · [정식 출시 실행 계획](../planning/09.md#정식-출시-실행-계획) · [Experience 이동 계약](../experience-integration.md)
 - **본편 · G5.** 0.117.27 자동화 Studio Solo에서 5에픽 본편 35장과 Dawnspire 복귀 후 세션 진도를 확인했다. 0.117.26 지도 검증에서 에픽 간 도로 4개는 양방향으로 통과했다. `HG-04 ↔ HG-05`와 선택 연결 3개의 기본 안내가 충돌물에 닿는다. 연속 수동 완주, 게시 클라이언트 이동·저장·재접속과 사용자 미술 수용이 남아 있다. [본편 진행 검증](../evidence/build-0.117.27-20261205/README.md#검증) · [지도 이동 검증](../evidence/campaign-e2e-20261203/README.md) · [본편 줄거리](campaign-context-review-2026-11-10.md)

@@ -1,0 +1,34 @@
+검사 파일	첫 오류
+tests/accessory-auto-equip.spec.lua	tests/accessory-auto-equip.spec.lua:10: copper_ring
+tests/advanced-mode-damage.spec.lua	tests/advanced-mode-damage.spec.lua:4: new runs pin rules18; saved rules17 accepted
+tests/battle-startup.spec.lua	src/server/World/CampaignWorld.luau:19: attempt to call a nil value (field 'prepare')
+tests/boss-combat-tuning.spec.lua	tests/boss-combat-tuning.spec.lua:7: new run pins current rules
+tests/boss-final-escort.spec.lua	tests/boss-final-escort.spec.lua:5: all twenty-two bosses covered, fourteen formerly solo
+tests/boss-pressure-boost.spec.lua	tests/boss-pressure-boost.spec.lua:7: new run pins current rules
+tests/campaign-combat-pacing.spec.lua	tests/campaign-combat-pacing.spec.lua:65: StoryLocked
+tests/campaign-expansion.spec.lua	tests/campaign-expansion.spec.lua:7: existing first main Gold unchanged
+tests/deepwood-progress.spec.lua	tests/deepwood-progress.spec.lua:44: attempt to index a nil value (field 'hero-DW-05-bossseal')
+tests/deepwood-quests.spec.lua	tests/deepwood-quests.spec.lua:6: side completion reward is shown honestly
+tests/difficulty-balance.spec.lua	tests/difficulty-balance.spec.lua:4: scaled Gold whole budget survives six-copy split
+tests/difficulty-enhancement.spec.lua	tests/difficulty-enhancement.spec.lua:23: StoryLocked
+tests/ember-caldera.spec.lua	tests/ember-caldera.spec.lua:8: ordered goal available DW-01:exp_1
+tests/epic-monster-progression.spec.lua	tests/epic-monster-progression.spec.lua:6: new regional run persists current rules
+tests/hard-unlock.spec.lua	tests/hard-unlock.spec.lua:4: first quest Gold replaces repeat completion Gold
+tests/late-epics-adventures.spec.lua	tests/late-epics-adventures.spec.lua:17: StoryLocked
+tests/late-epics.spec.lua	tests/late-epics.spec.lua:9: next goal available DW-01:exp_1
+tests/material-exchange.spec.lua	tests/material-exchange.spec.lua:87: attempt to index a nil value (upvalue 'gear')
+tests/monster-damage-boost.spec.lua	tests/monster-damage-boost.spec.lua:6: new run pins current rules
+tests/monster-damage-tuning.spec.lua	tests/monster-damage-tuning.spec.lua:6: old journals remain supported, unknown versions rejected
+tests/monster-health-boost.spec.lua	tests/monster-health-boost.spec.lua:6: new run pins current rules
+tests/pixelfx.spec.lua	tests/pixelfx.spec.lua:10: nil
+tests/quest-completion-rewards.spec.lua	tests/quest-completion-rewards.spec.lua:13: actual wallet matches first reward DW-01
+tests/reward-materials.spec.lua	tests/reward-materials.spec.lua:39: attempt to index a nil value (local 'item')
+tests/side-quest-battle-start.spec.lua	[string "production proximity heartbeat"]:34: attempt to call a nil value (field 'stepMotion')
+tests/side-quest-guidance.spec.lua	[string "production journal guidance"]:19: attempt to index a nil value (global 'Routes')
+tests/side-quest-review.spec.lua	tests/side-quest-review.spec.lua:64: StoryLocked
+tests/skill-action-interrupt.spec.lua	[string "startSkill"]:24: attempt to index a nil value (global 'TargetAssistRules')
+tests/skill-effects.spec.lua	tests/skill-effects.spec.lua:42: nil
+tests/skill-presentation.spec.lua	tests/skill-presentation.spec.lua:42: K0MeleeMotion.luau:142: syntax error near '*'
+tests/stat-investment-preview.spec.lua	tests/stat-investment-preview.spec.lua:5: expected Physical Power: 177.41 → 186.45 (+9.04) in HOW ATTACK POWER WORKS
+tests/story-continuation.spec.lua	tests/story-continuation.spec.lua:52: StoryLocked
+tests/story-region-handoff.spec.lua	tests/story-region-handoff.spec.lua:11: epic handoff prepares the road and keeps the hero in place
