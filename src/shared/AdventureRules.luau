@@ -120,6 +120,9 @@ function A.projection(hero)
  view.expeditionMission=nextChapter and nextChapter.id or currentMission(a).id
  view.expeditionFirstClear=not Modes.claimed(hero,view.expeditionMission,a.difficultyId)
  view.expeditionBalanceVersion=a.balanceVersion or 1
+ view.expeditionDifficultyId=a.difficultyId
+ view.expeditionGrowthCycle=a.growthCycle
+ view.expeditionHeroLevel=hero.level
  view.seleneUnlocked=P.seleneUnlocked(hero.deepwood)
  view.seleneFollowing=hero.deepwood and hero.deepwood.seleneFollowing
  return view

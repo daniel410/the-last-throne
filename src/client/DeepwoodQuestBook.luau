@@ -49,7 +49,7 @@ function Book.create(parent,track)
     local recap=Guide.recap(s,c)
     if recap then card(Guide.text.recap,{recap})end
     local phase,index,total=Log.phase(s,c)
-    card(string.format('MAIN STORY %d / 7 · %s',(c.number-1)%7+1,c.quest.title),{c.quest.brief,string.format('Phase %d / %d · %s',index,total,phase),Log.reward(c,s.expeditionBalanceVersion)},function() track(c.id) end,s.expeditionMission and Content.byId[s.expeditionMission] and Content.byId[s.expeditionMission].side and 'CONTINUE MAIN STORY' or 'TRACK MAIN STORY')
+    card(string.format('MAIN STORY %d / 7 · %s',(c.number-1)%7+1,c.quest.title),{c.quest.brief,string.format('Phase %d / %d · %s',index,total,phase),Log.fieldReward(c,s)},function() track(c.id) end,s.expeditionMission and Content.byId[s.expeditionMission] and Content.byId[s.expeditionMission].side and 'CONTINUE MAIN STORY' or 'TRACK MAIN STORY')
     local currentPhase=c.quest.phases[index];local lines={}
     for _,id in ipairs(currentPhase.goals) do local g=P.goal(c,id);if P.required(s,g)then table.insert(lines,(s.flags[c.id..':'..id] and '✓ ' or '□ ')..g.title)end end
     card('CURRENT PHASE',lines)
@@ -75,7 +75,7 @@ function Book.create(parent,track)
    local count=0
    for _,c in ipairs(Content.chapters) do if c.side and Content.accessible(s,c.minMain,c.legacyMinMain) and not s.clears[c.id] and (c.id~='DW-Q1' or P.accepted(s,c)) then
     count+=1;local status=Log.status(s,c)
-    local lines={c.quest.brief,'Status: '..status,Log.reward(c,s.expeditionBalanceVersion)}
+    local lines={c.quest.brief,'Status: '..status,Log.fieldReward(c,s)}
     if status=='Available' then table.insert(lines,c.quest.discoveryOnly and 'Find the field clue in '..Content.zones[c.zone].name..'.' or 'Quest giver: '..c.quest.giver..' · Elder Tree Outpost')
     else local t=Log.target(s,c);if t then table.insert(lines,'Next: '..t.goal.title) else table.insert(lines,'Continue the main story to reach '..c.quest.giver..'.') end end
     card(c.title,lines,function() track(c.id) end,status=='Available' and (c.quest.discoveryOnly and 'FIND CLUE' or 'FIND QUEST GIVER') or status=='Ready to report' and 'TRACK REPORT' or status:find('Waiting',1,true) and 'CONTINUE MAIN STORY' or 'TRACK SIDE QUEST')

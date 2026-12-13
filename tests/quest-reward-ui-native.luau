@@ -23,10 +23,14 @@ for _,size in ipairs({Vector2.new(800,510),Vector2.new(726,299),Vector2.new(270,
    check(reward.Position.Y.Offset+reward.Size.Y.Offset<=row.Size.Y.Offset,'reward remains in row')
    local id=row.Name:sub(7)
    if id=='DW-Q1'then check(reward.Text:find('60 XP · 70 Gold · 2 Iron Ore',1,true),'side reward text matches actual fixed grant')end
-   if id=='GW-01'then check(reward.Text:find('180 XP · 175 Gold',1,true),'Gloamwood first completion reward visible')end
+   if id=='GW-01'then check(reward.Text:find('132 XP · 175 Gold',1,true),'Gloamwood first completion reward visible')end
   end end
  end
 end
+snapshot.heroes.hero.expeditions={active={difficultyId='Hard',balanceVersion=19,growthCycle=1},modeJournals={Hard=P.new()}}
+journal.selectEpic(1)
+journal.update(snapshot)
+check(journal.root.Quests['Quest_DW-01'].Reward.Text:find('286 XP · 105 Gold',1,true),'lobby uses active Hard XP')
 local book=require(client.DeepwoodQuestBook).create(gui,function()end)
 local state=assert(P.accept(P.new(),'DW-Q1',true))
 book.render({journal=state,gold=137});book.setTab('Side')
@@ -36,6 +40,10 @@ check(book.panel.Coins.Text:find('Gold balance: 137',1,true),'actual wallet bala
 state.expeditionBalanceVersion=18;book.render({journal=state,gold=137})
 text={};for _,v in ipairs(book.panel:GetDescendants())do if v:IsA('TextLabel')then table.insert(text,v.Text)end end
 check(table.concat(text,'\n'):find('60 XP · 100 Gold · 2 Iron Ore',1,true),'old pinned field reward stays visible')
+state.expeditionBalanceVersion=19;state.expeditionDifficultyId='Hell';state.expeditionGrowthCycle=6
+book.render({journal=state,gold=137});book.setTab('Main')
+text={};for _,v in ipairs(book.panel:GetDescendants())do if v:IsA('TextLabel')then table.insert(text,v.Text)end end
+check(table.concat(text,'\n'):find('450 XP · 105 Gold',1,true),'field uses pinned Hell XP')
 book.panel:Destroy();gui:Destroy()
 print('QUEST_REWARD_UI_NATIVE '..game.HttpService:JSONEncode(report))
 return report

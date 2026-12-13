@@ -73,7 +73,7 @@ function Journal.create(panel)
    T.label(row,'Status',current,UDim2.fromOffset(12,5+titleHeight),UDim2.new(1,-24,0,20),11,current==Text.Locked and T.color.muted or current==Text.Completed and T.color.green or T.color.gold)
    local detailHeight=math.max(32,TextService:GetTextSize(hint,11,Enum.Font.GothamMedium,Vector2.new(textWidth,2000)).Y+4)
    local detail=T.label(row,'Hint',hint,UDim2.fromOffset(12,25+titleHeight),UDim2.new(1,-24,0,detailHeight),11,T.color.text);detail.TextYAlignment=Enum.TextYAlignment.Top
-   local reward=T.label(row,'Reward',Log.reward(c,active and (active.balanceVersion or 1)),UDim2.fromOffset(12,28+titleHeight+detailHeight),UDim2.new(1,-24,0,34),11,T.color.gold);reward.TextYAlignment=Enum.TextYAlignment.Top
+   local reward=T.label(row,'Reward',Log.reward(c,active and (active.balanceVersion or 1),mode,active and active.growthCycle,h and h.level,h and Modes.claimed(h,c.id,mode)),UDim2.fromOffset(12,28+titleHeight+detailHeight),UDim2.new(1,-24,0,34),11,T.color.gold);reward.TextYAlignment=Enum.TextYAlignment.Top
    local height=math.max(34,TextService:GetTextSize(reward.Text,reward.TextSize,reward.Font,Vector2.new(textWidth,1000)).Y+4)
    reward.Size=UDim2.new(1,-24,0,height);row.Size=UDim2.new(1,-8,0,34+titleHeight+detailHeight+height)
   end

@@ -154,37 +154,58 @@ function Service.close(player)
 		accounts[player] = nil
 	end)
 end
-function Service.createHero(player, heroId, classId)
-	local state = accounts[player]
-	if not Service.ready(player) or state.closing then return "Unavailable" end
-	state.busy = true
-	local profile, errorCode = state.store:transact(player.UserId, function(current) return Rules.addHero(current, heroId, classId, Catalog) end)
-	state.busy = false
-	if not profile then
-		if errorCode == "SaveUnknown" or errorCode == "AccountBusy" then state.valid = false end
-		state.errorCode = errorCode
-		return errorCode
+-- Keep the original lobby request and its server-generated ID until its
+-- outcome is known. Only renew the same lease, never reopen a moved account.
+local function saveRoster(player, state, transform)
+	state.busy, state.rosterSaving = true, true
+	local profile, reason = state.store:transact(player.UserId, transform)
+	local delay = 1
+	while reason == "SaveUnknown" do
+		state.valid, state.errorCode = false, reason
+		-- Let PlayerRemoving release the lease promptly even at maximum backoff.
+		for _ = 1, delay do
+			if accounts[player] ~= state or state.closing or player.Parent ~= Players then break end
+			task.wait(1)
+		end
+		if accounts[player] ~= state or state.closing or player.Parent ~= Players then break end
+		profile, reason = state.store:renew(player.UserId, transform)
+		delay = math.min(delay * 2, 15)
 	end
-	state.profile = profile
+	state.busy, state.rosterSaving = false, nil
+	if accounts[player] ~= state or state.closing or player.Parent ~= Players then return "Unavailable" end
+	if not profile then
+		if reason == "AccountBusy" then state.valid = false end
+		state.errorCode = reason
+		return reason
+	end
+	state.profile, state.valid, state.errorCode = profile, true, nil
 	publish(player)
 	return nil
 end
+
+function Service.createHero(player, heroId, classId)
+	local state = accounts[player]
+	if not Service.ready(player) or state.closing then return "Unavailable" end
+	local attempted = false
+	return saveRoster(player, state, function(current)
+		local existing = current.heroes[heroId]
+		if attempted and existing and existing.baseClassId == classId and current.lastSelectedHeroId == heroId then
+			return current, nil, true
+		end
+		local nextProfile, reason = Rules.addHero(current, heroId, classId, Catalog)
+		if nextProfile then attempted = true end
+		return nextProfile, reason
+	end)
+end
+
 function Service.selectHero(player, heroId)
- local state = accounts[player]
- if not Service.ready(player) or state.closing then return "Unavailable" end
- if type(heroId) ~= "string" or not state.profile.heroes[heroId] then return "HeroNotOwned" end
- if state.profile.lastSelectedHeroId == heroId then return nil end
- state.busy = true
- local profile, errorCode = state.store:transact(player.UserId, function(current) return Rules.selectHero(current, heroId) end)
- state.busy = false
- if not profile then
-  if errorCode == "SaveUnknown" or errorCode == "AccountBusy" then state.valid = false end
-  state.errorCode = errorCode
-  return errorCode
- end
- state.profile = profile
- publish(player)
- return nil
+	local state = accounts[player]
+	if not Service.ready(player) or state.closing then return "Unavailable" end
+	if type(heroId) ~= "string" or not state.profile.heroes[heroId] then return "HeroNotOwned" end
+	if state.profile.lastSelectedHeroId == heroId then return nil end
+	return saveRoster(player, state, function(current)
+		return Rules.selectHero(current, heroId)
+	end)
 end
 function Service.stats(player, heroId)
 	local state = accounts[player]
@@ -705,7 +726,8 @@ function Service.start(settings)
 end
 -- Flush before releasing the account fence. Failure never starts a teleport.
 function Service.prepareTransfer(player)
- local s=accounts[player];if not s or not s.valid or s.vitalsPending or s.closing then return false end
+ -- A transfer must not cancel a roster request that can already be committed.
+ local s=accounts[player];if not s or not s.valid or s.vitalsPending or s.rosterSaving or s.closing then return false end
  s.closing=true
  local deadline=os.clock()+15
  while s.busy and os.clock()<deadline do task.wait(.1) end
