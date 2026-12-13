@@ -154,7 +154,8 @@ function World.create(world)
    cart(region,center+Vector3.new(-15,0,12))
   elseif id=='DW-02' then cart(region,center);npc(region,center+Vector3.new(-25,0,10),'Supply Survivor',false);npc(region,center+Vector3.new(-30,0,10),'Wounded Scout',false)
   elseif id=='DW-03' then
-   tree(region,center+Vector3.new(-100,0,-100),3.4,false);banner(region,center+Vector3.new(-12,0,-22));banner(region,center+Vector3.new(12,0,-22))
+   -- Keep the Elder Tree and its root collision beside the quarry approach.
+   tree(region,center+Vector3.new(-142,0,100),3.4,false);banner(region,center+Vector3.new(-12,0,-22));banner(region,center+Vector3.new(12,0,-22))
    part(region,'OutpostDeck',Vector3.new(35,1,24),center+Vector3.new(0,.5,-28),C.wood,Enum.Material.Wood,true)
    npc(region,center+Vector3.new(0,0,-5),'Eryn',false);npc(region,center+Vector3.new(-45,0,50),'Quartermaster',false);npc(region,center+Vector3.new(-64,0,35),'Fen',false)
   elseif id=='DW-04' then

@@ -4,7 +4,7 @@
 local Shared=game.ReplicatedStorage.Shared
 local C=require(Shared.CampaignContent)
 local K=require(script.Parent.EpicEnvironmentKit)
-local W={version=5};local V=Vector3.new
+local W={version=6};local V=Vector3.new
 local themes={DW='Deepwood',GW='Gloamwood',FV='FrozenVale',EC='EmberCaldera',HG='HauntedGraveyard'}
 local function vec(p)return V(table.unpack(p))end
 function W.create(world,scope)
@@ -161,6 +161,12 @@ function W.finish(world,scope)
  -- Reserve the current arrow legs between all goal/incident/combat points,
  -- not only the curved paint and the space immediately around each anchor.
  local Guide=require(Shared.CampaignNavigationRoute)
+ -- RegionalReturnTrail starts at the checkpoint. The arrows can also guide a
+ -- walker through the center of a clearing, away from those painted trails.
+ for _,edge in ipairs(scope.access.edges)do
+  local route=Guide.route(C.zones[edge[1]].center,C.zones[edge[2]].center)
+  for i=2,#route do lines[#lines+1]={vec(route[i-1]),vec(route[i])}end
+ end
  for _,c in ipairs(scope.content.chapters)do
   local previous=world.spawns[c.zone].Position
   for _,g in ipairs(c.goals)do

@@ -12,9 +12,14 @@ local Detail=require(script.Parent.EpicBiomeDetail)
 local StoryComposition=require(script.Parent.CampaignStoryComposition)
 local StoryLandmarks=require(script.Parent.EpicStoryLandmarks)
 local DeepwoodConcept=require(script.Parent.DeepwoodConceptArt)
-local Art={version=35}
+local Art={version=36}
 local V=Vector3.new
 local C=Color3.fromRGB
+local roadsWithRaisedApproaches={
+ ['FV-04']='FV-S2',
+ ['EC-04']='EC-S2',
+ ['HG-04']='HG-05',
+}
 local names={DW='Deepwood',FV='FrozenVale',EC='EmberCaldera',GW='Gloamwood',HG='HauntedGraveyard'}
 local landmarkNames={DW={'Pilgrim Cloister','Convoy Watch','Elder Sanctuary','Lost Abbey','Occupied Keep','Root Cathedral','Seal Sanctuary'},FV={'Glacier Citadel','Hearth Refuge','Blue Ice Gorge','Relay Aqueduct','Frozen Procession','Sentinel Keep','Mirror Palace'},EC={'Freight Foundry','Workers Quarter','Braced Mine','Cooling Aqueduct','Engineers Archive','Heatworks','Great Furnace'},GW={'Lantern Monastery','Webbed Watch','Root Refuge','Hollowbark Grove','Venomcoil Burrow','Widow Cathedral','Hidden Cemetery Gate'},HG={'Mist Cathedral','Keepers Shelter','Garden of Names','Fallen Belfry','Royal Gate','Crownheart Bastion','Last Throne'}}
 local obsolete={OccupiedRuins=true,RavineIceWall=true,IceCitadelPillar=true,IceCitadelLintel=true,CoolantPipe=true,EmergencyCoolantPipe=true,Snowbank=true,GlacierSpire=true,PineTrunk=true,SnowPineCrown=true,CalderaRim=true,DistantLavaFissure=true,AncientTrunk=true,Canopy=true,BoundaryPillar=true,Memorial=true,GatePillar=true,GateLintel=true,ForestBoundary=true,OptionalMarsh=true,Waterfall=true,WatchtowerPillar=true,WatchtowerCrown=true}
@@ -349,6 +354,20 @@ local function carve(world,Content,Access)
   p=V(p.X,y,p.Z)
   -- Two voxel-edge widths keep interpolated terrain from lifting a planted foot.
   terrain:FillCylinder(CFrame.new(p+V(0,192,0)),400,r+6,Enum.Material.Air)
+ end
+ -- The passage carve only covers the gap between zone mouths. Keep both
+ -- approaches to these three roads level with the retained zone floors.
+ for _,edge in ipairs(Access.edges)do
+  if edge[2]==roadsWithRaisedApproaches[edge[1]] then
+   local first,last=Bounds.ends(edge)
+   for i,mouth in ipairs({first,last})do
+    local center=vec(Content.zones[edge[i]].center)
+    local finish=vec(mouth)
+    local count=math.max(1,math.ceil((finish-center).Magnitude/12))
+    for step=0,count do clear(center:Lerp(finish,step/count),24)end
+   end
+   task.wait()
+  end
  end
  for id in pairs(Content.zones)do clear(world.spawns[id].Position-V(0,.1,0),40)end
  for _,chapter in ipairs(Content.chapters)do
