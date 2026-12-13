@@ -47,6 +47,7 @@ local previousScript=script
 script={Parent={K0Config='K0Config',SkillPresentation='SkillPresentation'}}
 modules.PixelFXCatalog=dofile('src/shared/PixelFXCatalog.luau')
 script={Parent={PixelFXCatalog='PixelFXCatalog'}}
+modules.CombatAudioCatalog=dofile('src/shared/CombatAudioCatalog.luau')
 modules.CombatVFXPalette=dofile('src/shared/CombatVFXPalette.luau')
 script=previousScript
 modules.Bomb=dofile('src/client/BombVisual.luau')
@@ -54,7 +55,7 @@ modules.SkillVFXProfiles=dofile('src/client/SkillVFXProfiles.luau')
 modules.Audio={play=function()end}
 modules.HeroVFX={skill=function()end,isOtherHero=function()return false end,inRange=function()return true end,windup=function()end,groundLead=function()end,endWindup=function()end,endIncoming=function()end}
 modules.Bow={confirmPulse=function()end};modules.Wind={play=function()end}
-local rs={Shared={K0Config='K0Config',SkillPresentation='SkillPresentation',CombatVFXPalette='CombatVFXPalette'}}
+local rs={Shared={CombatAudioCatalog='CombatAudioCatalog',K0Config='K0Config',SkillPresentation='SkillPresentation',CombatVFXPalette='CombatVFXPalette'}}
 local event=signal();rs.WaitForChild=function()return {WaitForChild=function()return {OnClientEvent=event}end}end
 local services={ReplicatedStorage=rs,Players={},TweenService={Create=function(self,p,info,props)return {Play=function()for k,v in pairs(props)do p[k]=v end end}end},Debris={AddItem=function(self,p)task.delay(0,function()p:Destroy()end)end}}
 game={GetService=function(self,k)return services[k]end}
@@ -106,7 +107,7 @@ check(not seen.RootingVine and not seen.SteamJet and not seen.MortarDescent,'spe
 -- Gunner cancellation removes the left-hand prop and preserves the held axe.
 local d=Advanced.branches.gunner.skills[1]
 local character=Instance.new('Model');character.Parent=workspace;character.attributes={K0State='Attack',K0AttackSeq=5,K0SkillId=d.id}
-local hand=Instance.new('Part');hand.Name='LeftHand';hand.Parent=character;hand.CFrame=CFrame.new()
+local hand=Instance.new('Part');hand.Name='LeftHand';hand.Size=V.new(1,1,1);hand.Parent=character;hand.CFrame=CFrame.new()
 local appearance=Instance.new('Model');appearance.Parent=character
 local grip=Instance.new('Part');grip.Name='WeaponGrip';grip.Parent=appearance
 local axe=Instance.new('Part');axe.Name='Weapon';axe.Parent=appearance;axe.LocalTransparencyModifier=.2

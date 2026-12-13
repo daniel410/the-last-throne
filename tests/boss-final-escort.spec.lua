@@ -47,5 +47,5 @@ for _,c in ipairs(C.chapters)do for _,g in ipairs(c.goals)do
   else check(#units==#original,'existing roster and all normal encounters retain total population')end
  end
 end end
-check(goals==22 and added==14,'all twenty-two bosses covered, fourteen formerly solo')
+check(goals==23 and added==14,'all twenty-three bosses covered, fourteen formerly solo')
 print(string.format('BOSS_FINAL_ESCORT %d checks PASS; %d boss goals / %d new escort cohorts; 1-4 players and existing receipt rewards preserved',n,goals,added))

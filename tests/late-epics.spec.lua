@@ -14,10 +14,13 @@ for number=1,C.mainCount do
  if c.id:sub(1,2)=='GW'or c.id:sub(1,2)=='HG'then
   local locked=P.copy(s);check(not P.apply(locked,c.id,c.goals[#c.goals].id,nil,'confirmed'),'cannot skip a late story objective')
   check(Access.allowed(s,c.zone),'region unlocks from exact previous clear')
-  check(D.allowed({level=27,deepwood=s},c.id,'Easy'),'provisional late route has no new unbudgeted level gate')
+  local minimum=D.requiredLevel(c,'Easy')
+  check(D.allowed({level=minimum,deepwood=s},c.id,'Easy',s),'eligible at current entry level')
+  local allowed,reason=D.allowed({level=minimum-1,deepwood=s},c.id,'Easy',s)
+  check(not allowed and reason=='DifficultyLevel','below entry level rejected')
   if number>22 then check(not Access.allowed(P.new(),c.zone),'new hero cannot enter late region')end
  end
- for _,g in ipairs(c.goals)do
+ for _,g in ipairs(c.coreGoals)do
   check(P.available(s,c,g),'next goal available '..c.id..':'..g.id)
   if g.activity and g.activity.steps then
    for _,step in ipairs(g.activity.steps)do

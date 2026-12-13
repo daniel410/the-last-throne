@@ -37,7 +37,7 @@ for _,c in ipairs(Content.mainChapters)do
   local again=assert(R.story(profile,'hero',c.id,g.id,choice,C,step))
   check(equal(again,profile),'retry does not pay twice '..c.id)
  end)
- expectedGold=expectedGold+c.reward.coins;expectedXP=expectedXP+c.reward.xp
+ expectedGold=expectedGold+math.floor(c.reward.coins*7/10);expectedXP=expectedXP+c.reward.xp
  check(profile.wallet.gold==expectedGold,'actual wallet matches first reward '..c.id)
  check(G.totalXP(profile.heroes.hero.progression)==expectedXP,'actual growth matches first reward '..c.id)
  check(R.validate(profile,C),'account valid after first clear '..c.id)
@@ -59,11 +59,11 @@ for _,c in ipairs(Content.chapters)do if c.side then
  end)
  check(profile.wallet.gold-gold==c.reward.coins,'first side Gold paid '..c.id)
  check(G.totalXP(profile.heroes.hero.progression)-xp==c.reward.xp,'first side XP paid '..c.id)
- local mode=D.completion(c,'Easy')
+ local mode=D.completion(c,'Easy',12)
  check(quantity(profile,'iron_ore')-ore==(c.reward.ore or 0),'fixed Ore paid '..c.id)
  check(quantity(profile,'enhancement_gem')-gems==(c.reward.gems or 0)+mode.gems,'fixed gems and mode gems both paid '..c.id)
  check(profile.heroes.hero.completionRewardClaims[c.id]==1,'durable reward receipt '..c.id)
- check(Log.reward(c):find(tostring(c.reward.coins)..' Gold',1,true),'journal reward preview '..c.id)
+ check(Log.reward(c):find(tostring(math.floor(c.reward.coins*7/10))..' Gold',1,true),'journal reward preview '..c.id)
  -- Replaying does not reissue the first-clear materials, but pays repeat XP/Gold.
  local repeatRun='repeat-'..c.id
  profile=assert(A.begin(profile,'hero',c.id,'Easy',repeatRun,profile.revision,R,C,12))
@@ -81,7 +81,7 @@ for id in pairs(Rewards.awards)do
   check(reward.xp==0 and reward.gold==0,'pinned pre-award repeat contract '..id)
  end end
 end
-check(D.version==13 and D.compatible(12) and D.compatible(11),'expanded runs retain rules 12 completion rewards')
+check(D.version>=13 and D.compatible(13) and D.compatible(12) and D.compatible(11),'expanded runs retain rules 12 completion rewards')
 -- Reconstruct an actual pre-award account: unchanged journal, with awards absent.
 local legacy=R.copy(profile);local h=legacy.heroes.hero
 local addedGold,addedXP=0,0
@@ -140,7 +140,7 @@ local overflow=R.copy(legacy);overflow.wallet.gold=1e12
 local deferred=R.upgrade(overflow,C);check(deferred.wallet.gold==1e12 and deferred.heroes.hero.completionRewardClaims==nil,'wallet cap defers missing awards without a false receipt')
 deferred.wallet.gold=0;check(R.upgrade(deferred,C).wallet.gold==addedGold,'deferred catch-up recovers after wallet room exists')
 for _,mission in ipairs(View.missions(mainOnly.heroes.hero))do if mission.id=='DW-Q1'then
- check(mission.modes.Easy.firstXP==60 and mission.modes.Easy.firstGold==100 and mission.modes.Easy.firstOre==2,'lobby mission preview matches first payout')
+ check(mission.modes.Easy.firstXP==60 and mission.modes.Easy.firstGold==70 and mission.modes.Easy.firstOre==2,'lobby mission preview matches first payout')
 end end
 local c=Content.byId['DW-Q1']
 local card=Completion.project({heroId='hero',journal=profile.heroes.hero.deepwood,completion={id=c.id,xp=60,coins=100,ore=2}})

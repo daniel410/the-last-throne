@@ -10,7 +10,7 @@ local s=P.new();check(P.validate(s),'new order journal accepted')
 local frozenXP,frozenGold,kinds=0,0,{}
 for number=1,28 do
  local c=C.mainChapters[number];check(c and c.number==number,'contiguous main story')
- for _,g in ipairs(c.goals)do
+ for _,g in ipairs(c.coreGoals)do
   check(P.available(s,c,g),'ordered goal available '..c.id..':'..g.id)
   if g.activity and g.activity.steps then
    for _,step in ipairs(g.activity.steps)do
@@ -39,7 +39,7 @@ check(frozenXP==3883 and frozenGold==4640,'canonical EC story XP/Gold preserved'
 check(s.coins==10290 and P.validate(s),'combined exact earned Gold cap')
 for _,c in ipairs(C.chapters)do if c.epic==4 and c.side then
  local n,e=P.accept(s,c.id,true);check(n and not e,'optional discovery accepted');s=n
- for _,g in ipairs(c.goals)do
+ for _,g in ipairs(c.coreGoals)do
   for _,enemy in ipairs(g.enemies)do kinds[enemy.kind]=true end
   if not s.flags[c.id..':'..g.id] then s=assert(P.apply(s,c.id,g.id))end
  end

@@ -58,37 +58,42 @@ for _,c in ipairs(Content.chapters)do if c.side then
  end
  local p=R.copy(base)
  for _,mode in ipairs({'Easy','Easy','Hard','Insane','Hell'})do
-  if mode=='Easy' or D.combat(c)then
-   local first=not p.heroes.hero.deepwood.clears[c.id]
-   local runId='audit_'..c.id..'_'..mode..'_'..p.revision
-   p=assert(A.begin(p,'hero',c.id,mode,runId,p.revision,R,C,12))
-   local permanentMain=p.heroes.hero.deepwood.main
-   check(P.accepted(A.projection(p.heroes.hero),c),'admission durably accepts side quest')
-   local wrong,why=A.event(p,'hero',c.id,c.goals[1].id,nil,nil,R,C,'foreign')
-   check(not wrong and why=='AdventureChanged','foreign run rejected')
-   wrong=A.event(p,'hero',c.id,report.id,nil,nil,R,C,runId);check(not wrong,'early report rejected')
-   for _,g in ipairs(c.coreGoals)do
-    local view=A.projection(p.heroes.hero)
-    check(P.available(view,c,g),c.id..':'..g.id..' available in order')
-    if not g.optional then local t=Log.tracked(view,c.id);check(t and t.goal.id==g.id,'tracker leads to next mandatory goal')end
-    p=assert(A.event(p,'hero',c.id,g.id,nil,nil,R,C,runId))
-    local again,_,repeated=A.event(p,'hero',c.id,g.id,nil,nil,R,C,runId)
-    check(again and again.revision==p.revision and again.wallet.gold==p.wallet.gold,'duplicate does not grant rewards')
-    check(R.validate(p,C),'account valid after event')
-    local before=A.projection(p.heroes.hero)
-    if g.id~=report.id then
-     -- New server admission must resume the same mission's saved flags.
-     runId=runId..'r';p=assert(A.begin(p,'hero',c.id,mode,runId,p.revision,R,C,12))
-     check(A.projection(p.heroes.hero).flags[c.id..':'..g.id] and P.validate(before),'reconnect preserves completed objective')
-    end
+  if mode~='Easy' then
+   if required>0 then
+    check(not D.allowed(p.heroes.hero,c.id,mode),'Easy progress alone cannot unlock '..mode)
    end
-   check(p.heroes.hero.expeditions.active.completed and p.heroes.hero.expeditions.clears[c.id][mode],'report confirms difficulty clear')
-   check(p.heroes.hero.deepwood.main==permanentMain,'side quest never advances campaign')
-   check(p.heroes.hero.deepwood.clears[c.id],'permanent first clear retained')
-   check(not Log.tracked(A.projection(p.heroes.hero)),'completed run has no stale objective')
-  else local ok,why=D.allowed(p.heroes.hero,c.id,mode);check(not ok and why=='CombatMissionOnly','noncombat side rejects combat difficulty')end
+   -- Seed a completed main-story prefix for this mode, never side receipts.
+   p.heroes.hero.expeditions.modeJournals[mode]=P.copy(base.heroes.hero.expeditions.modeJournals.Easy)
+  end
+  check(D.allowed(p.heroes.hero,c.id,mode),'eligible side admission '..mode)
+  local runId='audit_'..c.id..'_'..mode..'_'..p.revision
+  p=assert(A.begin(p,'hero',c.id,mode,runId,p.revision,R,C,12))
+  local permanentMain=p.heroes.hero.deepwood.main
+  check(P.accepted(A.projection(p.heroes.hero),c),'admission durably accepts side quest')
+  local wrong,why=A.event(p,'hero',c.id,c.goals[1].id,nil,nil,R,C,'foreign')
+  check(not wrong and why=='AdventureChanged','foreign run rejected')
+  wrong=A.event(p,'hero',c.id,report.id,nil,nil,R,C,runId);check(not wrong,'early report rejected')
+  for _,g in ipairs(c.coreGoals)do
+   local view=A.projection(p.heroes.hero)
+   check(P.available(view,c,g),c.id..':'..g.id..' available in order')
+   if not g.optional then local t=Log.tracked(view,c.id);check(t and t.goal.id==g.id,'tracker leads to next mandatory goal')end
+   p=assert(A.event(p,'hero',c.id,g.id,nil,nil,R,C,runId))
+   local again,_,repeated=A.event(p,'hero',c.id,g.id,nil,nil,R,C,runId)
+   check(again and again.revision==p.revision and again.wallet.gold==p.wallet.gold,'duplicate does not grant rewards')
+   check(R.validate(p,C),'account valid after event')
+   local before=A.projection(p.heroes.hero)
+   if g.id~=report.id then
+    -- New server admission must resume the same mission's saved flags.
+    runId=runId..'r';p=assert(A.begin(p,'hero',c.id,mode,runId,p.revision,R,C,12))
+    check(A.projection(p.heroes.hero).flags[c.id..':'..g.id] and P.validate(before),'reconnect preserves completed objective')
+   end
+  end
+  check(p.heroes.hero.expeditions.active.completed and p.heroes.hero.expeditions.clears[c.id][mode],'report confirms difficulty clear')
+  check(p.heroes.hero.deepwood.main==permanentMain,'side quest never advances campaign')
+  check(p.heroes.hero.deepwood.clears[c.id],'permanent first clear retained')
+  check(not Log.tracked(A.projection(p.heroes.hero)),'completed run has no stale objective')
  end
- table.insert(rows,string.format('%s | %s | %d | %d | %s',c.id,c.title,required,#c.coreGoals,D.combat(c)and 'Easy/replay/Hard/Insane/Hell' or 'Easy/replay'))
+ table.insert(rows,string.format('%s | %s | %d | %d | %s',c.id,c.title,required,#c.coreGoals,'Easy/replay/Hard/Insane/Hell'))
 end end
 -- Completing a side expedition after the finale must still say side quest complete.
 local c=Content.byId['DW-Q3'];local p=assert(A.begin(prefixes[35],'hero',c.id,'Easy','postgame',prefixes[35].revision,R,C,12))

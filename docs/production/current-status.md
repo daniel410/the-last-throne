@@ -10,6 +10,7 @@
 
 ## 남은 수용
 
+- **구버전 원정 · TLT-050/expand-contract.** 진행 중이던 원정에서 새 순찰 목표가 차단되는 문제를 수정했다. Studio와 게시 테스트 클라이언트에서 이어하기와 재접속을 확인한다. [Lua 회귀 검사](../evidence/expedition-regression-20261213/README.md)
 - **계정·보상 · TLT-041/017.** 고정 빌드 이후 소스에서 영웅 명단 저장 복구와 퀘스트 보상 표시를 수정했다. Studio UI와 게시 클라이언트의 저장 장애·재접속 검증이 남았다. [변경과 회귀 검사](../evidence/roster-quest-fixes-20261213/README.md)
 - **원정·저장 · TLT-041/053.** 고정 후보에서 탐색 저장과 복귀 장애 복구를 검증했다. 게시 테스트 Experience에서 실제 3인 출발·왕복·재접속, 저장 장애와 부분 이동 실패를 확인한다. TD·League of Throne 포탈의 실제 클라이언트 이동도 별도로 확인한다. [저장·이동 장애 검증](../evidence/code-review-fixes-20261128/README.md) · [정식 출시 실행 계획](../planning/09.md#정식-출시-실행-계획) · [Experience 이동 계약](../experience-integration.md)
 - **본편 · G5.** 0.117.27 자동화 Studio Solo에서 5에픽 본편 35장과 Dawnspire 복귀 후 세션 진도를 확인했다. 0.117.26 지도 검증에서 에픽 간 도로 4개는 양방향으로 통과했다. `HG-04 ↔ HG-05`와 선택 연결 3개의 기본 안내가 충돌물에 닿는다. 연속 수동 완주, 게시 클라이언트 이동·저장·재접속과 사용자 미술 수용이 남아 있다. [본편 진행 검증](../evidence/build-0.117.27-20261205/README.md#검증) · [지도 이동 검증](../evidence/campaign-e2e-20261203/README.md) · [본편 줄거리](campaign-context-review-2026-11-10.md)

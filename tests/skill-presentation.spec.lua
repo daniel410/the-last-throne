@@ -21,6 +21,11 @@ function V:Cross(b)return V.new(self.Y*b.Z-self.Z*b.Y,self.Z*b.X-self.X*b.Z,self
 Vector3=V;V.zero=V.new();V.one=V.new(1,1,1);V.xAxis=V.new(1,0,0);V.yAxis=V.new(0,1,0)
 local cf={};cf.__index=cf
 cf.__mul=function(a,b)return setmetatable({X=a.X+b.X,Y=a.Y+b.Y,Z=a.Z+b.Z},cf)end
+cf.Position=V.zero
+cf.__add=function(a,b)return setmetatable({X=a.X,Y=a.Y,Z=a.Z,Position=a.Position+b},cf)end
+function cf:Lerp(b,t)
+ return CFrame.Angles(self.X+(b.X-self.X)*t,self.Y+(b.Y-self.Y)*t,self.Z+(b.Z-self.Z)*t)+self.Position:Lerp(b.Position,t)
+end
 function cf:ToOrientation()return self.X,self.Y,self.Z end
 cf.ToEulerAnglesXYZ=cf.ToOrientation
 CFrame={Angles=function(x,y,z)return setmetatable({X=x,Y=y,Z=z},cf)end,new=function()return setmetatable({X=0,Y=0,Z=0},cf)end}
@@ -38,10 +43,24 @@ game.GetService=function(self) return self.ReplicatedStorage end
 modules.K0ShieldBashClip=dofile('src/client/K0ShieldBashClip.luau')
 local file=io.open('src/client/K0DwarfDiagonalClip.luau')
 if file then file:close();modules.K0DwarfDiagonalClip=dofile('src/client/K0DwarfDiagonalClip.luau') end
-local sourceFile=assert(io.open('src/client/K0MeleeMotion.luau'));local source=sourceFile:read('*a');sourceFile:close()
-modules.K0MeleeMotion=assert(load(source:gsub('value%+=','value=value+'),'@K0MeleeMotion.luau'))()
-modules.K0ShieldBashMotion=dofile('src/client/K0ShieldBashMotion.luau')
-local Motion=dofile('src/client/AdvancedSkillMotion.luau')
+-- Load the production clip dependency graph, adapting simple Luau assignments for Lua.
+table.clone=table.clone or function(t)local r={};for k,v in pairs(t)do r[k]=v end;return r end
+table.freeze=table.freeze or function(t)return t end
+setmetatable(script.Parent,{__index=function(_,name)return name end})
+local function clientModule(name)
+ local path='src/client/'..name..'.luau'
+ local file=assert(io.open(path));local source=file:read('*a');file:close()
+ source=source:gsub('([%w_%.%[%]]+)%s*([+%-%*])=([^\n;]+)', '%1=%1%2(%3)')
+ source=source:gsub('in Shield%.sample%((.-)%) do','in pairs(Shield.sample(%1)) do')
+ return assert(load(source,'@'..path))()
+end
+require=function(name)
+ if not modules[name] then modules[name]=clientModule(name) end
+ return modules[name]
+end
+Enum={HumanoidRigType={R6='R6',R15='R15'}}
+Color3={fromRGB=function(...)return {...}end}
+local Motion=require('AdvancedSkillMotion')
 local Mage=dofile('src/client/K0MageMotion.luau')
 local G=dofile('src/client/SkillEffectGeometry.luau')
 local count,advanced=0,0
@@ -64,11 +83,19 @@ for _,classId in ipairs({'knight','dwarf','elf','mage'}) do
    if classId=='knight' or classId=='dwarf' then
     local total=d.windup+d.active+d.recovery
     for _,hz in ipairs({30,60,144})do
+     local previous={}
      for frame=0,math.ceil(total*hz)do
       local age=frame/hz;local pose=assert(Motion.sample(classId,d,age))
       for channel,angle in pairs(pose.angles) do
        check(angle.X==angle.X and angle.Y==angle.Y and angle.Z==angle.Z,d.id..' finite '..channel)
-       check(math.abs(angle.X)<=180 and math.abs(angle.Y)<=360 and math.abs(angle.Z)<=180,d.id..' bounded '..channel)
+       -- Authored axe curves cross 180 degrees without wrapping the Euler keys.
+       local sweep=channel=='left' and (d.id=='dwarf_low_sweep' or d.id=='dwarf.iron_axe.mountain_sweep')
+       local hook=channel=='right' and d.id=='dwarf_hooking_chop'
+       check(math.abs(angle.X)<=(sweep and 270 or 180) and math.abs(angle.Y)<=360 and math.abs(angle.Z)<=((sweep or hook) and 270 or 180),d.id..' bounded '..channel)
+       if (sweep or hook) and previous[channel] then
+        check((angle-previous[channel]).Magnitude<180,d.id..' continuous axe curve')
+       end
+       previous[channel]=angle
       end
       check(not pose.cutting or (p.effect=='slash' and age>=d.windup-.06 and age<d.windup+d.active),d.id..' trail timing')
      end

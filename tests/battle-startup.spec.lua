@@ -18,8 +18,14 @@ local function forest(world)
  end
  world.positions['DW-01']=true;return world
 end
+local function noop() end
 local function build(name)
- return {create=function(world,epic)
+ return {prepare=noop,finish=noop,apply=noop,openEntrances=noop,openGalleries=noop,
+  connectOverland=noop,retireBlockouts=noop,create=function(world,epic)
+  if name=='CampaignExpansionWorld' or name=='EpicWorldArt' then
+   world.folder.CampaignExpansion=world.folder.CampaignExpansion or {}
+   world.folder.EpicWorldArt=world.folder.EpicWorldArt or {}
+  end
   calls[#calls+1]={name=name,epic=epic}
   if name=='DeepwoodWorld'then return forest(world)end
   return world
@@ -47,7 +53,9 @@ for epic=1,5 do
  calls={};local world=World.create(epic);check(world.loadedEpics[epic],'selected epic ready')
  local expected=({'DeepwoodWorld','LateEpicWorld','FrozenValeWorld','EmberCalderaWorld','LateEpicWorld'})[epic]
  check(calls[1].name==expected,'only selected region builder runs first')
- check(#calls==3,'one region + activity + art, no unrelated regions')
+ local steps={'CampaignExpansionWorld','CampaignCombatRouteWorld','DeepwoodActivityWorld','EpicWorldArt','CampaignQuestSetpieces'}
+ check(#calls==1+#steps,'exactly one regional builder')
+ for i,name in ipairs(steps)do check(calls[i+1].name==name,'world stage '..name)end
  if epic==2 or epic==5 then check(calls[1].epic==epic,'late epic split')end
  local before=#calls;check(World.create(epic,world)==world and #calls==before,'repeat entry reuses completed epic')
  if epic~=1 then

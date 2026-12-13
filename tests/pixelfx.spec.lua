@@ -23,7 +23,8 @@ vm.__index=function(v,k)if k=='Magnitude'then return math.sqrt(v.X*v.X+v.Y*v.Y+v
 Vector3=vector;Vector3.zero=vector.new();Vector3.one=vector.new(1,1,1)
 Vector2={new=function(x,y)return {X=x,Y=y}end};Vector2.zero=Vector2.new(0,0)
 UDim2={fromScale=function(x,y)return {X=x,Y=y}end}
-Enum={ResamplerMode={Pixelated='Pixelated'}}
+RaycastParams={new=function()return {}end}
+Enum={RaycastFilterType={Exclude='Exclude'},ResamplerMode={Pixelated='Pixelated'}}
 local created={}
 local object={}
 object.__index=function(self,k)
@@ -38,7 +39,7 @@ function object:FindFirstChild(k)return self[k]end
 function object:FindFirstChildOfClass(k)for _,c in ipairs(created)do if c.Parent==self and c.ClassName==k then return c end end end
 Instance={new=function(k)local o=setmetatable({ClassName=k,attrs={}},object);table.insert(created,o);return o end}
 typeof=function(v)return getmetatable(v)==vm and 'Vector3'or type(v)end
-workspace={CurrentCamera={CFrame={Position=Vector3.zero}},GetServerTimeNow=function()return 100 end}
+workspace={Raycast=function()return nil end,CurrentCamera={CFrame={Position=Vector3.zero}},GetServerTimeNow=function()return 100 end}
 local RS={Shared={K0Config='K0Config',SkillPresentation='SkillPresentation',PixelFXAssets='PixelFXAssets',PixelFXCatalog='PixelFXCatalog'}}
 local services={ReplicatedStorage=RS,RunService={IsClient=function()return false end},Players={}}
 game={GetService=function(_,k)return assert(services[k],k)end}
@@ -48,7 +49,8 @@ local function loadModule(path)
  source=source:gsub('r.age%+=dt','r.age=r.age+dt')
  return assert(load(source,'@'..path))()
 end
-script={Parent={PixelFX='PixelFX',CuratedVFX='CuratedVFX'}}
+modules.HeroActionStrokes={mount=function()return {}end,step=function()end}
+script={Parent={HeroActionStrokes='HeroActionStrokes',PixelFX='PixelFX',CuratedVFX='CuratedVFX'}}
 modules.PixelFX=loadModule('src/client/PixelFX.luau')
 local FX=modules.PixelFX
 local Controller=loadModule('src/client/PixelFXController.luau')

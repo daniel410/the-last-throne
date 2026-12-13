@@ -62,6 +62,7 @@ check(P.available(migrated,c,gate),'patrol defeat opens downstream objective')
 local bad=P.copy(migrated);bad.flags['GW-01:lantern_patrol']=nil;bad.flags['GW-01:exp_2']=true;bad.activities['GW-01:exp_2']=3
 check(not P.validate(bad),'malformed downstream save rejected')
 local profile=assert(R.addHero(R.new(181),'hero','knight',Items));profile.heroes.hero.level=80;profile.heroes.hero.progression=G.new(80);profile.heroes.hero.deepwood=partial
+profile.heroes.hero.expeditions.modeJournals.Easy=P.copy(partial)
 profile=assert(A.begin(profile,'hero','GW-01','Easy','legacy-active',profile.revision,R,Items,14))
 -- Simulate a previously admitted v14 run whose journal predates the new content.
 profile.heroes.hero.deepwood=P.copy(partial);profile.heroes.hero.expeditions.active.journal=P.copy(partial)
@@ -69,20 +70,35 @@ check(R.validate(profile,Items),'existing admitted run stays loadable')
 local view=A.projection(profile.heroes.hero)
 check(view.combatPacingVersion==1,'Continue projects new content for existing v14 run')
 local gold=profile.wallet.gold
-for _,goal in ipairs(c.goals)do
- local state=A.projection(profile.heroes.hero)
- if P.required(state,goal)and not state.flags[c.id..':'..goal.id]then
-  for _,step in ipairs(goal.activity and goal.activity.steps or {false})do
-   if not step or not P.collected(state,c,goal,(function()for i,s in ipairs(goal.activity.steps)do if s==step then return i end end end)())then
-    profile=assert(A.event(profile,'hero',c.id,goal.id,step and step.choices and step.choices[1].id,step and step.id or nil,R,Items,'legacy-active'))
+local function finishPatrolRun(profile,runId)
+ for _,goal in ipairs(c.goals)do
+  local state=A.projection(profile.heroes.hero)
+  if P.required(state,goal)and not state.flags[c.id..':'..goal.id]then
+   for _,step in ipairs(goal.activity and goal.activity.steps or {false})do
+    if not step or not P.collected(state,c,goal,(function()for i,s in ipairs(goal.activity.steps)do if s==step then return i end end end)())then
+     profile=assert(A.event(profile,'hero',c.id,goal.id,step and step.choices and step.choices[1].id,step and step.id or nil,R,Items,runId))
+    end
    end
   end
  end
+ return profile
 end
+profile=finishPatrolRun(profile,'legacy-active')
 check(profile.heroes.hero.deepwood.clears['GW-01'],'existing Continue completes with new patrol')
 check(profile.wallet.gold-gold==c.reward.coins,'completion Gold unchanged')
 local retry,err=A.event(profile,'hero',c.id,patrol.id,nil,nil,R,Items,'legacy-active')
 check(retry and not err and retry.wallet.gold==profile.wallet.gold and retry.revision==profile.revision,'patrol completion retry does not pay twice')
+-- A saved repeat at the expansion boundary must migrate without a second first-clear award.
+local repeatRun=assert(A.begin(profile,'hero',c.id,'Easy','legacy-repeat',profile.revision,R,Items,13))
+repeatRun.heroes.hero.expeditions.active.journal=P.copy(partial)
+check(R.validate(repeatRun,Items) and not A.projection(repeatRun.heroes.hero).expeditionFirstClear,'saved v13 repeat is eligible')
+local beforeRepeat=repeatRun.wallet.gold
+repeatRun=finishPatrolRun(repeatRun,'legacy-repeat')
+local active=repeatRun.heroes.hero.expeditions.active
+check(active.completed and active.journal.flags['GW-01:lantern_patrol'],'repeat completes the new patrol')
+check(repeatRun.wallet.gold-beforeRepeat==load('Difficulty').completion(c,'Easy',13).gold,'only the v13 repeat award is paid')
+local retried=assert(A.event(repeatRun,'hero',c.id,patrol.id,nil,nil,R,Items,'legacy-repeat'))
+check(retried.wallet.gold==repeatRun.wallet.gold and retried.revision==repeatRun.revision,'repeat retry is idempotent')
 profile.heroes.hero.deepwood=assert(P.enableCombatPacing(oldJournal))
 profile=assert(A.begin(profile,'hero','GW-01','Easy','replay-patrol',profile.revision,R,Items))
 view=A.projection(profile.heroes.hero)

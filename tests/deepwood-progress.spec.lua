@@ -41,9 +41,9 @@ end end
 check(s.main==7 and s.choice=='shared','epic ending')
 check(totalXP==1173 and totalCoins==2290,'approved quest XP and Coins exact')
 check(profile.heroes.hero.deepwood.coins==2290,'same-write balance')
-check(profile.items['hero-DW-05-bossseal'].definitionId=='warlord_seal','warlord seal once')
-check(profile.items['hero-DW-07-bossseal'].quantity==1,'king seal once')
-check(profile.items['hero-DW-01-equipment'].location.kind=='pending','bag full safe grant')
+check(profile.items['hero-Easy-DW-05-bossseal'].definitionId=='warlord_seal','warlord seal once')
+check(profile.items['hero-Easy-DW-07-bossseal'].quantity==1,'king seal once')
+check(profile.items['hero-Easy-DW-01-equipment'].location.kind=='pending','bag full safe grant')
 check(not profile.heroes.hero.deepwood.flags['DW-07:rescue_captives'],'rescue optional')
 local after=P.apply(s,'DW-07','restoration','sanctuary');check(after.choice=='shared','ending immutable on duplicate')
 for _,c in ipairs(C.chapters) do if c.side then s=assert(P.accept(s,c.id));for _,g in ipairs(c.goals) do

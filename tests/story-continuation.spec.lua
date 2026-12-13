@@ -47,7 +47,7 @@ for i,c in ipairs(Content.mainChapters)do
   locked,why=A.event(p,'hero',future.id,future.goals[1].id,nil,nil,R,C,run)
   check(not locked and why=='AdventureChanged','cannot skip current story')
  end
- for _,g in ipairs(c.goals)do if not g.optional then
+ for _,g in ipairs(c.goals)do if P.required(A.projection(p.heroes.hero),g) then
   for _,step in ipairs(g.activity and g.activity.steps or {false})do
    p=assert(event(c,g,step,run))
    local revision,gold,gems=p.revision,p.wallet.gold,R.quantity(p,'hero','enhancement_gem')
@@ -76,27 +76,27 @@ for i,c in ipairs(Content.mainChapters)do
  if i==5 then afterStoryFive=R.copy(p)end
 end
 local clearedCampaign=R.copy(p)
--- Every difficulty can replay all 35 main stories in a single admission.
+-- Every difficulty can clear all 35 main stories in a single admission.
 for _,mode in ipairs({'Hard','Insane','Hell'})do
  p=assert(A.begin(clearedCampaign,'hero','DW-01',mode,'mode_'..mode,clearedCampaign.revision,R,C))
  local gold=p.wallet.gold;local expected=0
  for _,chapter in ipairs(Content.mainChapters)do
   local view=A.projection(p.heroes.hero)
-  check(view.expeditionMission==chapter.id and not view.expeditionFirstClear,'higher difficulty opens each next story as a replay')
-  for _,g in ipairs(chapter.goals)do if not g.optional then
+  check(view.expeditionMission==chapter.id and view.expeditionFirstClear,'each difficulty has independent first clears')
+  for _,g in ipairs(chapter.goals)do if P.required(A.projection(p.heroes.hero),g) then
    for _,step in ipairs(g.activity and g.activity.steps or {false})do p=assert(event(chapter,g,step,'mode_'..mode))end
   end end
-  expected=expected+D.completion(chapter,mode,p.heroes.hero.expeditions.active.balanceVersion).gold
+  expected=expected+math.floor(chapter.reward.coins*7/10)
   check(p.heroes.hero.deepwood.main==35,'replay preserves canonical campaign completion')
  end
- check(p.wallet.gold==gold+expected,'all higher-difficulty replay story rewards paid exactly once')
+ check(p.wallet.gold==gold+expected,'all higher-difficulty first-clear story rewards paid exactly once')
  check(A.continuation(p.heroes.hero.expeditions.active)==nil,'higher difficulty finishes only after story 35')
  clearedCampaign=R.copy(p)
 end
 -- Replays continue while preserving permanent first-clear ownership.
 p=assert(A.begin(p,'hero','DW-02','Easy','replay',p.revision,R,C))
 local c=Content.byId['DW-02']
-for _,g in ipairs(c.goals)do if not g.optional then
+for _,g in ipairs(c.goals)do if P.required(A.projection(p.heroes.hero),g) then
  for _,step in ipairs(g.activity and g.activity.steps or {false})do p=assert(event(c,g,step,'replay'))end
 end end
 check(A.continuation(p.heroes.hero.expeditions.active).id=='DW-03','Easy replay automatically continues')
@@ -107,7 +107,7 @@ check(p.heroes.hero.deepwood.main==35,'replay preserves permanent completion')
 -- Reproduce entry directly into DW-02, as well as old completed-run saves:
 -- projection opens DW-03 without migration writes or replaying the final reward.
 p=assert(A.begin(afterStoryOne,'hero','DW-02','Easy','rescue',afterStoryOne.revision,R,C))
-for _,g in ipairs(c.goals)do if not g.optional then
+for _,g in ipairs(c.goals)do if P.required(A.projection(p.heroes.hero),g) then
  for _,step in ipairs(g.activity and g.activity.steps or {false})do p=assert(event(c,g,step,'rescue'))end
 end end
 local saved=R.copy(p);local gold=p.wallet.gold
@@ -126,7 +126,7 @@ c=Content.byId['DW-06']
 local before=A.projection(p.heroes.hero)
 local unconfirmed={heroId='hero',journal=before,completion={id=c.id}}
 check(not Log.followNext(unconfirmed,{heroId='hero',journal=before}),'unconfirmed completion cannot clear a tracking choice')
-for _,g in ipairs(c.goals)do if not g.optional then
+for _,g in ipairs(c.goals)do if P.required(A.projection(p.heroes.hero),g) then
  for _,step in ipairs(g.activity and g.activity.steps or {false})do p=assert(event(c,g,step,'altar'))end
 end end
 local h=p.heroes.hero
@@ -148,10 +148,10 @@ for _,id in ipairs({'DW-05','DW-06'})do
  local view=A.projection(p.heroes.hero)
  check(view.expeditionFirstClear==(id=='DW-06'),'first/repeat reward status follows the current chapter, not the launch mission')
  local gold=p.wallet.gold
- for _,g in ipairs(chapter.goals)do if not g.optional then
+ for _,g in ipairs(chapter.goals)do if P.required(A.projection(p.heroes.hero),g) then
   for _,step in ipairs(g.activity and g.activity.steps or {false})do p=assert(event(chapter,g,step,'mixed'))end
  end end
- local expected=id=='DW-06'and chapter.reward.coins or D.completion(chapter,'Easy',2).gold
+ local expected=id=='DW-06'and math.floor(chapter.reward.coins*7/10) or D.completion(chapter,'Easy',view.expeditionBalanceVersion).gold
  check(p.wallet.gold==gold+expected,'mixed replay/frontier uses correct story reward')
 end
 check(p.heroes.hero.deepwood.main==6 and A.continuation(p.heroes.hero.expeditions.active).id=='DW-07','replay launch cannot prevent first-time story 6 to 7 progression')

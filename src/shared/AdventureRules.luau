@@ -273,14 +273,18 @@ function A.event(profile,heroId,chapterId,goalId,choice,stepId,R,C,runId)
  local c=Content.byId[chapterId];local p,why,journal,reward
  local allowed,entryError=D.allowed(hero,chapterId,active.difficultyId)
  if not allowed then return nil,entryError end
+ -- The displayed objectives and both reward paths must use the same upgraded journal.
+ local source=active.journal
+ if (active.balanceVersion or 1)>=13 and (source.expansionVersion~=1 or source.combatPacingVersion~=1) then
+  source,why=P.enableExpansion(source)
+  if not source then return nil,why end
+ end
  local firstClear=not Modes.claimed(hero,chapterId,active.difficultyId)
  if firstClear then
-  p,why=R.story(profile,heroId,chapterId,goalId,choice,C,stepId,active.difficultyId,active.balanceVersion or 1,active.growthCycle,active.journal)
+  p,why=R.story(profile,heroId,chapterId,goalId,choice,C,stepId,active.difficultyId,active.balanceVersion or 1,active.growthCycle,source)
   if not p then return nil,why end
   journal=P.copy(p.heroes[heroId].expeditions.active.journal)
  else
-  local source=active.journal
-  if (active.balanceVersion or 1)>=13 then source=assert(P.enableExpansion(source))end
   journal,why,reward=P.apply(source,chapterId,goalId,choice,stepId)
   if not journal then return nil,why end
   if reward.repeated then return R.copy(profile),nil,true end

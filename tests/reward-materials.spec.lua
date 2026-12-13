@@ -33,6 +33,7 @@ local gems,stones,gold=quantity('enhancement_gem'),quantity('magic_stone'),p.wal
 local exchange=command('ExchangeStone','exchange');p=assert(R.shop(p,exchange,{atLobby=true},C))
 check(quantity('enhancement_gem')==gems-5 and quantity('magic_stone')==stones+1 and p.wallet.gold==gold-50,'new material exchange uses gems and RPG Gold')
 check(p.wallet.diamonds==77 and quantity('forge_core')==initialCore,'new economy never consumes Diamonds or old cores')
+assert(F.grant(p,R,C,'hero','knight_weapon_fine',1,'legacy-weapon'))
 local item
 for _,v in pairs(p.items)do if v.definitionId=='knight_weapon_fine'and v.location.kind=='bag'then item=v;break end end
 -- Preserve one historical paid step and add a modern paid step to the same item.

@@ -34,7 +34,7 @@ for _,mode in ipairs(D.order)do for _,boss in ipairs({false,true})do
  local xp,gold=0,0;local oldXP,oldGold=0,0
  for _,s in ipairs(specs)do local x,y=B.rewards(s,mode);xp=xp+x;gold=gold+y;local a,b=B.rewards(s,mode,1);oldXP=oldXP+a;oldGold=oldGold+b end
  check(xp==math.floor(18*(boss and 5 or 1)*D.modes[mode].xp),'scaled XP whole budget survives six-copy split')
- check(gold==math.floor(5*(boss and 10 or 1)*D.goldMultiplier(5,mode)),'scaled Gold whole budget survives six-copy split')
+ check(gold==math.floor(math.floor(5*(boss and 10 or 1)*3/4)*D.goldMultiplier(5,mode)),'scaled Gold whole budget survives six-copy split')
  check(oldXP==18*(boss and 5 or 1)and oldGold==5*(boss and 10 or 1),'legacy rewards remain unscaled')
 end end
 for _,c in ipairs(C.chapters)do for _,mode in ipairs(D.order)do
@@ -67,6 +67,8 @@ local function finish(profile,id)
 end
 p=assert(A.begin(p,'hero','DW-01','Easy','first',p.revision,R,Items,12));p=finish(p,'first')
 p.heroes.hero.expeditions.clears['DW-01']={Easy=true,Hard=true,Insane=true}
+-- A legacy repeat requires a previous Hell receipt as well as access.
+p=assert(A.begin(p,'hero','DW-01','Hell','initial-hell',p.revision,R,Items,1));p=finish(p,'initial-hell')
 p=assert(A.begin(p,'hero','DW-01','Hell','old',p.revision,R,Items,1));p.heroes.hero.expeditions.active.balanceVersion=nil
 check(R.validate(p,Items),'pre-upgrade journal with no balance version loads safely')
 check(D.verifyRun(p.heroes.hero,{id='old',missionId='DW-01',difficultyId='Hell',rulesVersion=1}),'old manifest can rejoin upgraded destination')
@@ -75,7 +77,7 @@ check(p.wallet.gold-gold==135 and R.quantity(p,'hero','forge_core')-cores==3,'v1
 p=assert(A.begin(p,'hero','DW-01','Hell','new',p.revision,R,Items))
 check(p.heroes.hero.expeditions.active.version==1 and p.heroes.hero.expeditions.active.balanceVersion==D.version,'schema stable; new run pins revised rules')
 gold=p.wallet.gold;cores=R.quantity(p,'hero','magic_stone');p=finish(p,'new')
-check(p.wallet.gold-gold==188 and R.quantity(p,'hero','magic_stone')-cores==10,'new completion and material schedule reaches real reducer')
+check(p.wallet.gold-gold==94 and R.quantity(p,'hero','magic_stone')-cores==10,'new completion and material schedule reaches real reducer')
 local completed=assert(A.event(p,'hero','DW-01',C.byId['DW-01'].goals[#C.byId['DW-01'].goals].id,nil,nil,R,Items,'new'))
 check(completed.wallet.gold==p.wallet.gold and R.quantity(completed,'hero','forge_core')==R.quantity(p,'hero','forge_core'),'retries cannot duplicate revised rewards')
 check(not D.verifyRun(p.heroes.hero,{id='new',missionId='DW-01',difficultyId='Hell',rulesVersion=1}),'mismatched rules manifest rejected')

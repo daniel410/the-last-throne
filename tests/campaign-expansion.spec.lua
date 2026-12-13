@@ -14,7 +14,7 @@ local function steps(g,fn)
 end
 local main=profile();local prefixes={[0]=R.copy(main)}
 for _,c in ipairs(C.mainChapters)do for _,g in ipairs(c.coreGoals)do if not g.optional then steps(g,function(choice,id)main=assert(R.story(main,'hero',c.id,g.id,choice,Items,id))end)end end;prefixes[c.number]=R.copy(main)end
-check(main.wallet.gold==19170,'existing first main Gold unchanged')
+check(main.wallet.gold==13419,'rules 19 first main Gold')
 -- A pre-expansion Deepwood clear must enter the new second epic unchanged.
 do
  local before=prefixes[7]
@@ -103,7 +103,7 @@ for _,c in ipairs(C.chapters)do if c.side then
  local expected=assert(A.event(p,'hero',c.id,c.quest.turnIn,nil,nil,R,Items,run))
  p=assert(Guide.apply(p,{action='Report',heroId='hero',questId=c.id,runId=run},R,Items))
  check(eq(p,expected),'expanded Tessa/field result identical '..c.id)
- check(p.wallet.gold-before.wallet.gold==c.reward.coins,'side fixed award unchanged '..c.id)
+ check(p.wallet.gold-before.wallet.gold==math.floor(c.reward.coins*7/10),'rules 19 side award '..c.id)
  check(R.validate(p,Items),'side account valid '..c.id)
 end end
 -- Old rules remain runnable with the original objectives only.
@@ -117,18 +117,22 @@ end
 -- Current replay of an old completion requires the new incidents, not a new first award.
 local replay=assert(A.begin(main,'hero','FV-04','Easy','replay-expanded',main.revision,R,Items))
 for _,g in ipairs(C.byId['FV-04'].goals)do if P.required(A.projection(replay.heroes.hero),g)then steps(g,function(choice,id)replay=assert(A.event(replay,'hero','FV-04',g.id,choice,id,R,Items,'replay-expanded'))end)end end
-check(replay.wallet.gold-main.wallet.gold==D.completion(C.byId['FV-04'],'Easy',13).gold,'expanded replay uses existing repeat budget')
+check(replay.wallet.gold-main.wallet.gold==D.completion(C.byId['FV-04'],'Easy',D.version).gold,'expanded replay uses existing repeat budget')
 -- Migrated old-order completion can return from an expanded replay into the GW gap.
 local old=P.new();old.version=1
 for i=1,21 do local chapter=C.legacyMainChapters[i];for _,goal in ipairs(chapter.coreGoals)do if not goal.optional then steps(goal,function(choice,id)old=assert(P.apply(old,chapter.id,goal.id,choice,id))end)end end end
 local backward=profile(991);backward.heroes.hero.deepwood=assert(P.upgrade(old))
+backward.heroes.hero.expeditions=nil
+A.upgradeHero(backward.heroes.hero)
 backward=assert(A.begin(backward,'hero','FV-07','Easy','expanded-backward',backward.revision,R,Items))
 for _,goal in ipairs(C.byId['FV-07'].goals)do if P.required(A.projection(backward.heroes.hero),goal)then steps(goal,function(choice,id)backward=assert(A.event(backward,'hero','FV-07',goal.id,choice,id,R,Items,'expanded-backward'))end)end end
 local resumed=A.projection(backward.heroes.hero)
-check(resumed.expeditionMission=='GW-01'and resumed.expansionVersion==1,'current replay returns to expanded GW gap')
-for _,goal in ipairs(C.byId['GW-01'].goals)do if P.required(A.projection(backward.heroes.hero),goal)then steps(goal,function(choice,id)backward=assert(A.event(backward,'hero','GW-01',goal.id,choice,id,R,Items,'expanded-backward'))end)end end
+check(resumed.expeditionMission=='EC-01' and resumed.expansionVersion==1,'explicit replay continues in campaign order')
+check(backward.heroes.hero.expeditions.modeJournals.Easy.main==7,'replay preserves the permanent gap')
+backward=assert(A.begin(backward,'hero','GW-01','Easy','expanded-gap',backward.revision,R,Items))
+for _,goal in ipairs(C.byId['GW-01'].goals)do if P.required(A.projection(backward.heroes.hero),goal)then steps(goal,function(choice,id)backward=assert(A.event(backward,'hero','GW-01',goal.id,choice,id,R,Items,'expanded-gap'))end)end end
 check(backward.heroes.hero.deepwood.clears['GW-01']and backward.heroes.hero.deepwood.clears['FV-07'],'backward expanded first-clear preserves old completion')
-check(eq(assert(A.event(backward,'hero','GW-01','lantern',nil,'confirmed',R,Items,'expanded-backward')),backward),'backward retry remains idempotent')
+check(eq(assert(A.event(backward,'hero','GW-01','lantern',nil,'confirmed',R,Items,'expanded-gap')),backward),'backward retry remains idempotent')
 for _,class in ipairs({'knight','elf','dwarf','mage'})do
  local candidate=profile(992,class)
  for i=1,14 do local chapter=C.mainChapters[i];for _,goal in ipairs(chapter.coreGoals)do if not goal.optional then steps(goal,function(choice,id)candidate=assert(R.story(candidate,'hero',chapter.id,goal.id,choice,Items,id))end)end end end

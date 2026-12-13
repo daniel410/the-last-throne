@@ -7,7 +7,8 @@ local scanStart=assert(source:find('startNearbyEncounters=function',1,true))
 local scanEnd=assert(source:find('local function offerQuest',scanStart,true))
 local first=assert(source:find(' local activityElapsed=0',1,true))
 local last=assert(source:find(' local elapsed=0',first,true))
-local body='local '..source:sub(scanStart,scanEnd-1)..source:sub(first,last-1):gsub('activityElapsed%+=dt','activityElapsed=activityElapsed+dt')
+local key=assert(source:match('local function encounterKey[^\n]+'))
+local body=key..'\nlocal '..source:sub(scanStart,scanEnd-1)..source:sub(first,last-1):gsub('activityElapsed%+=dt','activityElapsed=activityElapsed+dt')
 local n,sideBattles,mainBattles=0,0,0
 local function check(v,m)n=n+1;assert(v,m)end
 local player={};local journal,hero,ctx,root,run,callback,started
@@ -16,7 +17,7 @@ local env=setmetatable({Content=C,Progress=P,Routes=Routes,encounters=encounters
  Players={GetPlayers=function()return {player}end},
  RunService={Heartbeat={Connect=function(_,f)callback=f end}},
  companion={stepMotion=function()end,update=function()end},access={update=function()end},
- partyStory={replay=function()end},activities={update=function()end},
+ partyStory={replay=function()end},activities={stepMotion=function()end,update=function()end},
  active=function()return hero end,context=function()return ctx,root end,state=function()return journal end,
  options={world={nodes=nodes},inventory={expedition=function()return run end}},
  begin=function(p,node,automatic)check(p==player and automatic,'server automatic entry');started[#started+1]=node end,

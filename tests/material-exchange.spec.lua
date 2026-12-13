@@ -83,9 +83,11 @@ check(n.wallet.gold==0 and R.quantity(n,'h','enhancement_gem')==1 and R.quantity
 assert(store:close(42));n=assert(store:open(42));check(n.wallet.gold==0 and R.quantity(n,'h','enhancement_gem')==1,'ore conversion persists on rejoin')
 -- Enhancement costs are fixed for every target and supported equipment type.
 for _,id in ipairs({'knight_weapon_fine','traveler_coat','copper_ring'})do for target=1,9 do check(E.cost(C.items[id],target).gold==50,'flat50 Gold on every equipment type and target')end end
-local gear;for _,item in pairs(p.items)do if item.definitionId=='knight_weapon_fine'then gear=item end end
+p=fresh(49)
+assert(F.grant(p,R,C,'h','knight_weapon_fine',1,'fee-weapon'))
+local gear=assert(p.items['fee-weapon-1'])
 local function attempt(profile,id,version)return {action='Enhance',store='blacksmith',requestId=id,heroId='h',revision=profile.revision,instanceId=gear.instanceId,itemVersion=gear.version,rulesVersion=version or E.version,expectedLevel=0}end
-p=fresh(49);F.grant(p,R,C,'h','enhancement_gem',10,'gems');local before=R.quantity(p,'h','enhancement_gem')
+F.grant(p,R,C,'h','enhancement_gem',10,'gems');local before=R.quantity(p,'h','enhancement_gem')
 no,why=trade(p,attempt(p,'fee-poor'),{atLobby=true,enhancementRoll=0});check(not no and why=='NotEnoughGold'and p.wallet.gold==49 and R.quantity(p,'h','enhancement_gem')==before,'fee shortage never consumes materials')
 p.wallet.gold=50;n=assert(trade(p,attempt(p,'fee-exact'),{atLobby=true,enhancementRoll=0}));check(n.wallet.gold==0 and n.operations['fee-exact'].enhancementOutcome.gold==50,'exact fee and receipt saved')
 no,why=trade(p,attempt(p,'old-ui',2),{atLobby=true,enhancementRoll=0});check(not no and why=='EnhancementChanged','old free-cost UI cannot spend with stale confirmation')

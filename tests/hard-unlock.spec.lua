@@ -21,7 +21,7 @@ check(p.wallet.diamonds==5,'Hard first pays only five Hard Diamonds')
 check(p.wallet.heroClaims.hero['DW-01'].Hard and not p.wallet.heroClaims.hero['DW-01'].Easy,'Hard does not consume Easy entitlement')
 check(p.heroes.hero.deepwood.clears['DW-01'],'Hard first advances campaign')
 local gold=p.wallet.gold
-check(gold==Content.byId['DW-01'].reward.coins,'first quest Gold replaces repeat completion Gold')
+check(gold==105,'first quest Gold replaces repeat completion Gold')
 E.upgrade(p);E.upgrade(p)
 check(p.wallet.diamonds==5 and not p.wallet.heroClaims.hero['DW-01'].Easy,'reloading does not infer unplayed Easy')
 complete('Hard','hard_repeat')

@@ -28,10 +28,15 @@ local function previewAndEquip(item,expected)
  local stats=R.stats(p,'hero',C)
  local Preview=dofile('src/shared/SkillStatPreview.luau')
  local derived=Preview.derived('knight',p.heroes.hero.progression,stats)
- for _,row in ipairs(rows)do check(math.abs(row.after-derived[row.key])<.00001,'preview equals actual post-equip stats')end
+ for _,row in ipairs(rows)do check(math.abs(row.after-(row.key=='dexterity' and derived.totalStats.DEX or derived[row.key]))<.00001,'preview equals actual post-equip stats')end
  local retry,why,repeated=R.apply(p,cmd,{safe=true},C)
  check(retry and repeated and not why and retry.revision==p.revision,'same request retry cannot select another slot or swap twice')
  return before
+end
+for _,slot in ipairs({'accessory1','accessory2','hands'})do
+ local item=assert(R.equipped(p,'hero',slot))
+ p=assert(R.apply(p,{action='Unequip',heroId='hero',requestId='remove-'..slot,revision=p.revision,
+  instanceId=item.instanceId,itemVersion=item.version},{safe=true},C))
 end
 local ring=find('copper_ring');local charm=find('amber_charm')
 previewAndEquip(ring,'accessory1')

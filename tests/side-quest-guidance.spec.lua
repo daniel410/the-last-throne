@@ -3,7 +3,7 @@ local P=dofile('src/shared/DeepwoodProgress.luau')
 local Log=dofile('src/shared/DeepwoodQuestLog.luau')
 local f=assert(io.open('src/client/DeepwoodJournal.luau'));local source=f:read('*a');f:close()
 local first=assert(source:find('function Journal.guidance',1,true));local last=assert(source:find('function Journal.start',first,true))
-local env=setmetatable({Journal={},Content=Content,Progress=P,Log=Log,Text=dofile('src/shared/K0Text.luau'),Vector3={new=function(...)return {...}end}},{__index=_G})
+local env=setmetatable({Journal={},Routes=dofile("src/shared/CampaignCombatRoutes.luau"),Content=Content,Progress=P,Log=Log,Text=dofile('src/shared/K0Text.luau'),Vector3={new=function(...)return {...}end}},{__index=_G})
 assert(load(source:sub(first,last-1),'production journal guidance','t',env))()
 local n=0;local function check(v,m)n=n+1;assert(v,m)end
 for _,c in ipairs(Content.chapters)do if c.side then

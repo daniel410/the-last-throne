@@ -13,6 +13,7 @@ for i=1,7 do local c=Content.mainChapters[i];for _,g in ipairs(c.goals)do if not
  else journal=assert(P.apply(journal,c.id,g.id,g.choice and 'sanctuary'))end
 end end end
 local p=assert(R.addHero(R.new(911),'hero','knight',C));p.heroes.hero.level=27;p.heroes.hero.progression=G.new(27);p.heroes.hero.deepwood=journal
+p.heroes.hero.expeditions.modeJournals.Easy=P.copy(journal)
 local function run(id,mode,runId)
  p=assert(A.begin(p,'hero',id,mode,runId,p.revision,R,C))
  local wrong,reason=A.event(p,'hero',id,Content.byId[id].goals[1].id,nil,nil,R,C,'foreign')
@@ -35,7 +36,9 @@ for number=8,35 do
  check(p.heroes.hero.deepwood.main==number,'first clear advances permanent campaign')
  check(p.heroes.hero.expeditions.clears[c.id].Easy,'difficulty clear saved separately')
 end
-check(p.wallet.gold==16880,'FV/EC/HG fixed Gold and implemented GW 2600 Gold are preserved')
+local budget=0
+for i=8,35 do budget=budget+math.floor(Content.mainChapters[i].reward.coins*7/10) end
+check(p.wallet.gold==budget,'current GW/FV/EC/HG first-clear Gold')
 run('GW-01','Easy','replay_gw')
 check(p.heroes.hero.deepwood.main==35 and p.heroes.hero.deepwood.clears['HG-07'],'earlier replay preserves permanent ending')
 local expected=D.completion(Content.byId['HG-07'],'Easy');local before=p.wallet.gold

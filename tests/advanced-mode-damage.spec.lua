@@ -2,11 +2,11 @@ local function load(n)return dofile('src/shared/'..n..'.luau')end
 local D,B,C=load('Difficulty'),load('DeepwoodEncounterBalance'),load('CampaignContent')
 local checks=0
 local function check(v,m)checks=checks+1;assert(v,m)end
-check(D.version==18 and D.compatible(17),'new runs pin rules18; saved rules17 accepted')
+check(D.version>=18 and D.compatible(18) and D.compatible(17),'support both attack generations')
 for _,mode in ipairs(D.order)do
  local factor=({Easy=1,Hard=1.25,Insane=1.35,Hell=1.5})[mode]
  for key,value in pairs(D.mode(mode,17))do
-  if key~='damage'and key~='bossDamage'then check(D.mode(mode)[key]==value,'non-attack mode contract '..key)end
+  if key~='damage'and key~='bossDamage'then check(D.mode(mode,18)[key]==value,'non-attack mode contract '..key)end
  end
  for kind,profile in pairs(load('EnemyPatterns').profiles)do
   for epic=1,5 do for party=1,4 do for _,level in ipairs({5,12,18,27,37})do

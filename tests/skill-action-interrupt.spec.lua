@@ -5,7 +5,7 @@ local function read(path)
  local file=assert(io.open(path));local source=file:read('*a');file:close();return source
 end
 local server=read(os.getenv('TLT_COMBAT_SOURCE') or 'src/server/Combat/CombatService.luau')
-local client=read('src/client/init.client.luau')
+local client=read('src/client/BattleController.luau')
 local Config=dofile('src/shared/K0Config.luau')
 local Rules=dofile('src/server/Combat/K0Rules.luau')
 local checks=0
@@ -20,9 +20,13 @@ local function extract(source,name,nextName,env)
  local stop=assert(source:find('\nlocal function '..nextName..'(',start,true))
  return assert(load(transpile(source:sub(start,stop-1))..'\nreturn '..name,name,'t',env))()
 end
-local env=setmetatable({Config=Config,Rules=Rules,enemyStates={},playerStates={},
+local env=setmetatable({TargetAssistRules=dofile("src/shared/TargetAssistRules.luau"),Config=Config,Rules=Rules,enemyStates={},playerStates={},
  workspace={GetServerTimeNow=function() return 10 end},
  Vector3={new=function() return {} end},
+ publishBowAim=function()end,
+ movementRate=function()return 1 end,
+ Effects={damageMultiplier=function()return 1 end},
+ horizontal=function()return {Magnitude=0}end,
  horizontalUnit=function(direction) return direction end,
  Advanced={isUltimate=function(_,index)return index==99 end,unlocked=function()return true end,ultimate=function()return 99 end},
  Growth={skill=function(_,_,skill)return skill end},
@@ -30,7 +34,7 @@ local env=setmetatable({Config=Config,Rules=Rules,enemyStates={},playerStates={}
  readCombatContext=function()return {} end,
  math=setmetatable({clamp=function(x,lo,hi)return math.max(lo,math.min(x,hi))end},{__index=math}),
 },{__index=_G})
-for _,entry in ipairs({{'updateFeedback','setPlayerState'},{'setPlayerState','releaseDodgeOwnership'},
+for _,entry in ipairs({{'refreshWalkSpeed','setPlayerState'},{'targetForMovement','publishBowAim'},{'updateFeedback','setPlayerState'},{'setPlayerState','releaseDodgeOwnership'},
  {'releaseDodgeOwnership','restoreAutoRotate'},{'restoreAutoRotate','clearAction'},
  {'clearAction','resetCombo'},{'resetCombo','readCombatContext'},
  {'setMana','publishSkills'},{'startSkill','startGuard'}, {'acceptAction','applyPlayerHit'}}) do
@@ -121,6 +125,7 @@ local tableMock=setmetatable({clear=function(t)for k in pairs(t)do t[k]=nil end 
 for _,action in ipairs({'Skill1','Skill5','Ultimate','CastArcane','Attack'}) do
  local sent
  local c=setmetatable({table=tableMock,actionRemote={FireServer=function(_,name)sent=name end},
+  Targeting={resolve=function()end},Settings={enabled=function()return false end},
   player={},combatInputAllowed=function()return true end,attackInputs={mouse=true},
   attackGeneration=3,blockGeneration=4,sprintGeneration=5,heldBlock=true,heldSprint=true,
  },{__index=_G})

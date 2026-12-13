@@ -16,9 +16,10 @@ local function check(v,label)n=n+1;assert(v,label)end
 local function eq(a,b,label)check(a==b,label..': '..tostring(a)..' ~= '..tostring(b))end
 local function new()return assert(R.addHero(R.new(42),'hero','knight',C))end
 local function find(p,id)local fallback;for _,item in pairs(p.items)do if item.definitionId==id then if item.location.kind=='bag'then return item end;fallback=item end end;return fallback end
-local function complete(p,run)
- local c=Content.byId['DW-01']
- for _,g in ipairs(c.goals)do if not g.optional then
+local P=dofile('src/shared/DeepwoodProgress.luau')
+local function complete(p,run,id)
+ local c=Content.byId[id or 'DW-01']
+ for _,g in ipairs(c.goals)do if P.required(A.projection(p.heroes.hero),g) then
   if g.activity and g.activity.steps then
    for _,step in ipairs(g.activity.steps)do p=assert(A.event(p,'hero',c.id,g.id,step.choices and step.choices[1].id,step.id,R,C,run))end
   else p=assert(A.event(p,'hero',c.id,g.id,g.choice and 'sanctuary',nil,R,C,run))end
@@ -31,7 +32,7 @@ dofile('tests/difficulty-level-free.spec.lua')
 p=new();p=assert(A.begin(p,'hero','DW-01','Easy','easy1',p.revision,R,C))
 p=complete(p,'easy1');eq(p.heroes.hero.deepwood.main,1,'original story advances once')
 local originalGold=p.wallet.gold;local originalDiamonds=p.wallet.diamonds
-local g=p.heroes.hero.progression;p.heroes.hero.level=80;p.heroes.hero.progression=Growth.new(80)
+local g=p.heroes.hero.progression;p.heroes.hero.level=99;p.heroes.hero.progression=Growth.new(99)
 for _,mode in ipairs({'Hard','Insane'})do
  p=assert(A.begin(p,'hero','DW-01',mode,mode,p.revision,R,C));p=complete(p,mode)
 end
@@ -44,11 +45,11 @@ for run=1,3 do
  local gold=p.wallet.gold;local cores=R.quantity(p,'hero','magic_stone')
  p=assert(A.event(p,'hero','DW-01',Content.byId['DW-01'].goals[#Content.byId['DW-01'].goals].id,nil,nil,R,C,id))
  eq(p.wallet.gold,gold,'same run cannot recredit Gold');eq(R.quantity(p,'hero','magic_stone'),cores,'same run cannot recredit cores')
- eq(p.heroes.hero.progression.xp,0,'level80 never accumulates XP')
+ eq(p.heroes.hero.progression.xp,0,'level99 never accumulates XP')
 end
-eq(p.wallet.gold-beforeHell,3*D.completion(Content.byId['DW-01'],'Hell').gold,'three fresh Hell clears each credit current repeat Gold')
+eq(p.wallet.gold-beforeHell,105+2*D.completion(Content.byId['DW-01'],'Hell').gold,'Hell first clear and two repeats')
 eq(R.quantity(p,'hero','magic_stone')-coreBefore,30,'three Hell clears credit three material rewards')
-eq(p.wallet.diamonds,originalDiamonds,'replays never regrant story Diamonds')
+eq(p.wallet.diamonds,originalDiamonds+5+7+10,'replays never regrant story Diamonds')
 eq(p.heroes.hero.deepwood.main,1,'replays preserve canonical story')
 eq(p.heroes.hero.deepwood.coins,150,'replays preserve original story budget')
 check(find(p,'equipment_cache_1'),'Hell earns repeat equipment caches')
@@ -57,14 +58,15 @@ local c={action='OpenCache',store='blacksmith',requestId='cache-choice',heroId='
 p=assert(shop(p,c,{atLobby=true},C));p=assert(shop(p,c,{atLobby=false},C));eq(p.wallet.gold,gold,'cache retry neither charges nor duplicates')
 -- Forge exact costs, idempotency, immutable definitions and recovery.
 p.wallet.gold=10000
+local basePower=C.items.knight_weapon_fine.stats.power
 local item=find(p,'knight_weapon_fine');local id=item.instanceId
 for level=1,3 do
  item=p.items[id];local cmd={action='Enhance',store='blacksmith',requestId='enhance'..level,heroId='hero',revision=p.revision,instanceId=id,itemVersion=item.version}
  local oldGold=p.wallet.gold;p=assert(shop(p,cmd,{atLobby=true},C));eq(p.wallet.gold,oldGold-50,'enhancement costs50 Gold per attempt')
  local q=R.quantity(p,'hero','enhancement_gem');p=assert(shop(p,cmd,{atLobby=true},C));eq(R.quantity(p,'hero','enhancement_gem'),q,'retry consumes no extra ore')
 end
-eq(C.items.knight_weapon_fine.stats.power,3,'item definition never overwritten')
-check(math.abs(E.stats(C.items.knight_weapon_fine,p.items[id]).power-3.27)<.00001,'three upgrades add9% to equipment only')
+eq(C.items.knight_weapon_fine.stats.power,basePower,'item definition never overwritten')
+check(math.abs(E.stats(C.items.knight_weapon_fine,p.items[id]).power-basePower*1.09)<.00001,'three upgrades add9% to equipment only')
 local old=p.wallet.gold;local cmd={action='Enhance',store='blacksmith',requestId='cap',heroId='hero',revision=p.revision,instanceId=id,itemVersion=p.items[id].version}
 local capped=R.copy(p);capped.items[id].enhancementLevel=9;cmd.expectedLevel=9
 local no,why=shop(capped,cmd,{atLobby=true},C);check(not no and why=='EnhancementMax','all equipment stops at+9');eq(p.wallet.gold,old,'rejected upgrade costs nothing')
@@ -97,7 +99,9 @@ manifest.difficultyId='Hell';manifest.rulesVersion=99;check(not D.verifyRun(resu
 -- All supported definitions now cap at +9.
 local high=R.copy(C);high.items.test_80={id='test_80',name='Test Sword',category='Equipment',slot='weapon',classId='knight',stats={power=24},level=80,maxStack=1}
 local full=new();full.heroes.hero.level=80;full.heroes.hero.progression=Growth.new(80);full.wallet.gold=100000
-local hitem=find(full,'knight_weapon_fine');hitem.definitionId='test_80'
+local F=dofile('src/shared/EquipmentTransactions.luau')
+assert(F.grant(full,R,high,'hero','test_80',1,'test-gear'))
+local hitem=assert(find(full,'test_80'))
 full.items.gems={instanceId='gems',definitionId='enhancement_gem',definitionVersion=1,ownerUserId=42,quantity=110,version=1,binding='account',locked=false,location={kind='bag',heroId='hero'}}
 full.items.cores={instanceId='cores',definitionId='magic_stone',definitionVersion=1,ownerUserId=42,quantity=28,version=1,binding='account',locked=false,location={kind='bag',heroId='hero'}}
 for step=1,9 do
@@ -106,7 +110,7 @@ end
 eq(full.wallet.gold,99550,'nine successful enhancements cost450 Gold at any level');eq(R.quantity(full,'hero','enhancement_gem'),20,'+9 consumes90 gems');eq(R.quantity(full,'hero','magic_stone'),7,'+9 consumes21 stones')
 check(math.abs(E.stats(high.items.test_80,full.items[hitem.instanceId]).power-30.48)<1e-9,'+9 adds27% once to base stats')
 -- Partial material shortage and foreign locations never mutate the source account.
-local q=new();q.wallet.gold=1000;local gear=find(q,'knight_weapon_fine');gear.enhancementLevel=0
+local q=new();q.wallet.gold=1000;assert(F.grant(q,R,C,'hero','knight_weapon_fine',1,'shortage-gear'));local gear=assert(find(q,'knight_weapon_fine'));gear.enhancementLevel=0
 local bad={action='Enhance',store='blacksmith',heroId='hero',requestId='short',revision=q.revision,instanceId=gear.instanceId,itemVersion=gear.version}
 q.items.gems={instanceId='gems',definitionId='enhancement_gem',definitionVersion=1,ownerUserId=42,quantity=10,version=1,binding='account',locked=false,location={kind='bag',heroId='hero'}}
 find(q,'enhancement_gem').locked=true;local no,why=shop(q,bad,{atLobby=true},C);check(not no and why=='EnhancementMaterials','locked ore cannot pay');eq(q.wallet.gold,1000,'shortage leaves Gold unchanged')
@@ -158,9 +162,7 @@ for number=1,22 do
   elseif number==required then
    check(D.allowed(route.heroes.hero,id,'Easy'),id..' opens when report is reachable')
    local side=assert(A.begin(route,'hero',id,'Easy','side-'..id,route.revision,R,C))
-   for _,goal in ipairs(Content.byId[id].goals)do if not goal.optional then
-    side=assert(A.event(side,'hero',id,goal.id,nil,nil,R,C,'side-'..id))
-   end end
+   side=complete(side,'side-'..id,id)
    check(side.heroes.hero.expeditions.active.completed,id..' can finish inside isolated run')
    eq(side.heroes.hero.deepwood.main,required,id..' preserves main progress')
   end
