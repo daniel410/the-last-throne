@@ -186,12 +186,12 @@ function Motion.forCharacter(character,now)
   -- reaches the authored anchor at the same release timestamp.
   if d.id=="elf.marksman.heavy_draw" then
    draw=1-(1-draw)^2.2
+  elseif Gestures.isHighShot(d) then
+   -- On a lob, start raising the bow before pulling to full draw.
+   draw=draw-.62*draw*(1-draw)^2
   elseif d.id and (d.effect=="aimed" or d.mark or d.consume or d.form=="line") then
    -- Set the sight early on a precision shot, leaving a quiet aim window.
    draw=draw+.72*draw*draw*(1-draw)
-  elseif d.id and d.form=="ground" and not trap then
-   -- On a lob, start raising the bow before pulling to full draw.
-   draw=draw-.62*draw*(1-draw)^2
   end
   t=.8*draw
  elseif age<release+.04 then t=.8+.1*(age-release)/.04

@@ -7,7 +7,7 @@ local Bow=require(Client.K0BowMotion)
 local Melee=require(Client.AdvancedSkillMotion)
 local Config=require(game.ReplicatedStorage.Shared.K0Config)
 local Appearance=require(game.ServerScriptService.Server.Cosmetics.WeaponAppearance)
-local report={checks=0,skills=0,guards=0,spins=0,failures={}}
+local report={checks=0,skills=0,guards=0,spins=0,draws=0,failures={}}
 local function check(ok,label)
  report.checks+=1
  if not ok then table.insert(report.failures,label) end
@@ -64,6 +64,19 @@ local function review(c,classId,rig)
   c:SetAttribute("K0AttackKind",kind)
   local total=d.windup+d.active+d.recovery
   local hit=d.windup+(d.hitDelay or 0)
+  if classId=="elf" and (d.form=="ground" or d.effect=="aimed" or d.id=="elf.marksman.mark_breaker") then
+   -- Validate the actual sampled curve even when the high shot consumes a mark.
+   local mid=Bow.forCharacter(c,100+d.windup*.5)
+   local expected=.59
+   if d.id=="elf.magic_archer.vine_trap" then expected=.5
+   elseif d.form=="ground" and d.id~="elf.magic_archer.vine_burst" then expected=.4225 end
+   check(math.abs(mid.time/.8-expected)<.001,d.id.." draw timing")
+   check(mid.nocked,d.id.." held until release")
+   report.draws+=1
+   c:SetAttribute("K0State","Dodge")
+   Bow.forCharacter(c,99)
+   c:SetAttribute("K0State","Attack")
+  end
   local previous,peak,time,last,arc=nil,0,0,0,0
   local count=0
   local guarded=false
@@ -120,7 +133,7 @@ for _,rig in {Enum.HumanoidRigType.R6,Enum.HumanoidRigType.R15} do
   check(ok,err)
  end
 end
-check(report.skills==128 and report.guards==12 and report.spins==3,"skill coverage")
+check(report.skills==128 and report.guards==12 and report.spins==3 and report.draws==9,"skill coverage")
 report.pass=#report.failures==0
 print("SKILL_ANIMATION_NATIVE "..game.HttpService:JSONEncode(report))
 assert(report.pass,report.failures[1])

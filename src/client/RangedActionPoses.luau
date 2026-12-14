@@ -79,12 +79,18 @@ local function bowStance(d)
     return d.id and bow.sight or bow.field
 end
 
+-- Geometry takes precedence over a mark on high shots. Vines use their
+-- own low planting and detonation gestures.
+function Poses.isHighShot(d)
+    return d.form=="ground" and d.id~="elf.magic_archer.vine_trap" and d.id~="elf.magic_archer.vine_burst"
+end
+
 -- The bow shoulder stays on the release line. The draw arm can now follow
 -- a wide fan, a tight sighted shot, or a high lob past the first recoil.
 local function bowFollow(pose,d,s,load,since,betweenShots,pulse,settle)
     if not d.id then return end
     local fan=d.form=="cone" or d.effect=="multi"
-    local high=d.form=="ground" and s~=bow.vineTrap and s~=bow.vineBurst
+    local high=Poses.isHighShot(d)
     local steady=d.effect=="aimed" or s==bow.sight or s==bow.heavy or d.form=="line"
     if d.id=="elf.marksman.hunter_s_focus" then
         -- A guarded draw pulls the elbow in instead of leaning into the mark.
