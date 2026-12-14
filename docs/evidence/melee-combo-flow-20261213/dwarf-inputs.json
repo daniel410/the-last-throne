@@ -1,0 +1,14 @@
+{
+  "src/shared/K0Config.luau": "babc1cb51128b78b188104973ff21f19d5ba238c09be411305980d61336fa22d",
+  "src/client/K0MeleeMotion.luau": "efd12814f505b5814a76a6932cfab7dfc1868e61db78f88255911f3eace5b382",
+  "src/client/K0DwarfMixamoClips.luau": "ed90202b52d7f5b00ef09813171c6cfc8895fc553cf4994317e792be300cad83",
+  "tests/dwarf-basic-tempo-native.luau": "ca243b41dd86aeb92df048f5aa49e0b3a55dd221ae91a0a7d31c9fb500bcff09",
+  "tests/k0-basic-attacks-native.luau": "bae5fd5d22703396811a7239407ce47a04b46806fd0faf7cf493f506d5ffbddd",
+  "tests/k0-melee-curves-native.luau": "323afffcf2f6f2a12821114e84be2ba99f17cc7a0e782e609b3a7d9d7a65808e",
+  "tests/dwarf-recovery-native.luau": "c315dd1a072ec97d15506749bfc580b0d411fc1387c599dc11806e344c17e9bf",
+  "tests/dwarf-axe-throw-native.luau": "91ff348e9facfaa1d00165aa6b0887ccc55059e88743c87d293206d673bf809c",
+  "src/server/Combat/CombatService.luau": "f659adac39aad8ac83fdfdb77934a331eea70afc5c95c9a31040b0ccaabc9894",
+  "src/client/K0DwarfMixamoBasic.luau": "057590cce13db01f8d9a90519dbb0342083d8d3e703bc78c38c288923a20b26c",
+  "src/client/K0DwarfMixamoSkills.luau": "71e287b3f2d49d5175752f0b2d7998191e7e96d6dda928cd7401a3a73ba4b11e",
+  "tools/prepare-dwarf-three-hit-native.py": "7130a545d640d0b1d349695065d47e74a031b5fe13fd913fb3867ad034dfca02"
+}
