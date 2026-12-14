@@ -86,6 +86,7 @@ local function spawnPlayer(player, legacyResourceAttributes)
 	if not player then
 		nextId += 1
 		player = { Parent = Players, UserId = -nextId }
+		function player:GetAttribute(_) return nil end -- No training route on the test player.
 	end
 	player.Character = model
 	api.activePlayers[player] = true

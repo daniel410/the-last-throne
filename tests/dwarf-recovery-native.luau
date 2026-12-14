@@ -1,4 +1,4 @@
--- Actual renderer/FK: every dwarf action must end at the original idle hand,
+-- Actual renderer/FK: every stopped chain must settle to the original idle hand,
 -- wrist and axe, including the first Idle update and faster basic attacks.
 local Client=game.StarterPlayer.StarterPlayerScripts.Client
 local Melee=require(Client.K0MeleeMotion)
@@ -30,7 +30,13 @@ for _,rig in {Enum.HumanoidRigType.R6,Enum.HumanoidRigType.R15}do
     return frame(hand),frame(weapon.grip)
    end
    -- Evaluate through late recovery; the source socket and hand settle together.
-   for i=0,32 do render(total-d.recovery+d.recovery*i/32)end
+   for i=0,32 do
+    local age=total-d.recovery+d.recovery*i/32
+    render(age)
+    if d.qaCombo then
+     check(Melee.forCharacter(c,100+age/speed).axeStrikeTurn==1,'Basic holds the grip through braking and carry')
+    end
+   end
    local finishHand,finishGrip=render(total)
    local function sameIdle(h,g,label)
     local degrees=math.deg(math.max(angular(h,idleHand),angular(g,idleGrip)))
@@ -39,13 +45,28 @@ for _,rig in {Enum.HumanoidRigType.R6,Enum.HumanoidRigType.R15}do
     check(degrees<.02 and studs<.001,label..' '..(d.id or 'basic')..' '..rig.Name..' degrees='..degrees..' studs='..studs)
     check(root.CFrame==origin,'Recovery never changes authoritative root')
    end
-   sameIdle(finishHand,finishGrip,'Final frame has relaxed palm and original axe orientation')
+   if d.id then
+    sameIdle(finishHand,finishGrip,'Skills still finish at idle')
+   else
+    check(angular(finishGrip,idleGrip)>.1,'Basic keeps the axe ready for the next stroke')
+   end
    local beforeHand,beforeGrip=render(total-.00001)
-   check(angular(beforeHand,finishHand)<.002 and angular(beforeGrip,finishGrip)<.002,'Recovery reaches idle without last-frame snap')
+   check(angular(beforeHand,finishHand)<.002 and angular(beforeGrip,finishGrip)<.002,'Recovery ends without last-frame snap')
    c:SetAttribute('K0State','Idle')
    -- The real server removes SkillId and StartedAt when clearAction runs.
    c:SetAttribute('K0SkillId',nil);c:SetAttribute('K0AttackStartedAt',nil)
-   for _,offset in {.00001,.05,.2,.43,.7}do local h,g=render(total+offset);sameIdle(h,g,'Idle never reintroduces the old guard or socket yaw')end
+   local firstHand,firstGrip=render(total+.00001)
+   check(angular(firstHand,finishHand)<.002 and angular(firstGrip,finishGrip)<.002,'Idle begins from the actual last frame')
+   if not d.id then
+    local previous=finishGrip
+    for i=1,84 do
+     local handFrame,gripFrame=render(total+.42*i/84)
+     check(angular(previous,gripFrame)<.18 and (previous.Position-gripFrame.Position).Magnitude<.35,'Smooth stopped release')
+     previous=gripFrame
+     if i==84 then sameIdle(handFrame,gripFrame,'Stopped basic returns hand and socket to rest')end
+    end
+   end
+   for _,offset in (d.id and {.00001,.05,.2,.43,.7} or {.43,.7})do local h,g=render(total+offset);sameIdle(h,g,'Idle never reintroduces the old guard or socket yaw')end
   end end end
  end,debug.traceback)
  if not ok then table.insert(report.failures,rig.Name..': '..tostring(err))end

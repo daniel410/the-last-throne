@@ -63,7 +63,9 @@ for _, rig in ipairs({Enum.HumanoidRigType.R6, Enum.HumanoidRigType.R15}) do
 				return tip, grip
 			end
 			for combo, d in ipairs(Config.BasicAttackProfiles[classId].attacks) do
-				character:SetAttribute("K0Combo", combo)
+				character:SetAttribute("K0State","Dodge"); Motion.forCharacter(character,99)
+                character:SetAttribute("K0State","Attack")
+                character:SetAttribute("K0Combo", combo)
 				local total, impact = d.windup+d.active+d.recovery, d.windup+(d.hitDelay or 0)
 				local previous, minY, maxStep, maxReach = nil, math.huge, 0, 0
 				local points = {}
@@ -81,7 +83,7 @@ for _, rig in ipairs({Enum.HumanoidRigType.R6, Enum.HumanoidRigType.R15}) do
 				local finish = sample(total, 1/60)
 				local initial = sample(0, 1/60)
 				if classId=="dwarf" then
-                 check((finish-initial).Magnitude<.001,"Ends with the original relaxed hand and axe socket")
+                 check((finish-initial).Magnitude>.15,"Axe stays ready until the chain is stopped")
                 else
                  check(finish.Z < -1.5 and (finish-initial).Magnitude > .15, "Ends combat-ready instead of dropping to neutral")
                 end
@@ -129,6 +131,61 @@ for _, rig in ipairs({Enum.HumanoidRigType.R6, Enum.HumanoidRigType.R15}) do
 				check((low-high).Magnitude < .0001, "30/144Hz observers agree at hit time")
 				table.insert(report.samples, {rig=rig.Name,class=classId,combo=combo,impact=vec(hit),loaded=vec(loaded),minY=minY,maxStep=maxStep,maxReach=maxReach,points=points})
 			end
+            -- Actual chained render path. Include the wrap, late presses during
+            -- release, both playback rates, and the outgoing grip at every join.
+            for _,gap in {0,.06,.21,.36} do
+             for _,rate in {1,2} do
+              character:SetAttribute("K0State","Dodge"); Motion.forCharacter(character,99)
+              character:SetAttribute("K0BasicAttackRate",rate)
+              local start=0
+              local previousTip,previousGrip
+              for i=1,4 do
+               local combo=(i-1)%3+1
+               local d=Config.BasicAttackProfiles[classId].attacks[combo]
+               local total=d.windup+d.active+d.recovery
+               local impact=d.windup+(d.hitDelay or 0)
+               character:SetAttribute("K0State","Attack")
+               character:SetAttribute("K0AttackStartedAt",100+start)
+               character:SetAttribute("K0Combo",combo)
+               local maxStep,latePath=0,0
+               for f=0,120 do
+                local age=f*total/120
+                local tip,grip=sample(start+age/rate,1/60)
+                if previousTip then
+                 local step=(tip-previousTip).Magnitude
+                 if f==0 then
+                  local _,angle=previousGrip:ToObjectSpace(grip):ToAxisAngle()
+                  check(step<.001 and math.abs(angle)<.001,"Weapon continuous across chain")
+                 else
+                  maxStep=math.max(maxStep,step)
+                  if f>96 then latePath+=step end
+                 end
+                end
+                check(tip.Y> -3.4 and Vector3.new(tip.X,0,tip.Z).Magnitude<6.5,"Chained reach and floor clearance")
+                previousTip,previousGrip=tip,grip
+               end
+               check(latePath>.1,"No idle hold in the last fifth")
+               local limit=classId=="knight" and .7 or (combo==1 and 1 or 1.2)
+               check(maxStep<limit,"Bounded chained arc "..rig.Name.."/"..classId.."/"..combo.." gap="..gap.." step="..maxStep)
+               local contact=sample(start+impact/rate,1/30)
+               local ref=report.samples[#report.samples-3+combo].impact
+               check((contact-Vector3.new(ref.x,ref.y,ref.z)).Magnitude<.001,"Chain keeps isolated contact")
+               start+=total/rate
+               if gap>0 then
+                character:SetAttribute("K0State","Idle")
+                character:SetAttribute("K0AttackStartedAt",nil)
+                for j=1,36 do
+                 local tip,grip=sample(start+gap*j/(36*rate),1/60)
+                 check((tip-previousTip).Magnitude<1 and tip.Y> -3.4,"Stopped chain releases smoothly above floor "..rig.Name.."/"..classId.."/"..combo.." at "..j)
+                 previousTip,previousGrip=tip,grip
+                end
+                start+=gap/rate
+               end
+              end
+             end
+            end
+            character:SetAttribute("K0BasicAttackRate",1)
+            character:SetAttribute("K0State","Attack")
 			-- Accepted recovery cancel: position and angular velocity continue from
             -- the outgoing stroke, evaluated at the shared server timestamp.
             character:SetAttribute("K0Combo",1);character:SetAttribute("K0AttackStartedAt",200)
