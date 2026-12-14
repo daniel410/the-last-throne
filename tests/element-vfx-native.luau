@@ -39,14 +39,20 @@ local ok,err=xpcall(function()
  local rise=cast('mage.pyro.earth_rise');local crag=rise:FindFirstChild('RisingCrag',true)
  check(crag and crag.Material==Enum.Material.Slate,'earth erupts as rough stone');local y=crag.Position.Y
  Hero.step(workspace:GetServerTimeNow()+.12);check(crag.Position.Y>y,'stone rises from ground')
- local bolt=cast('mage.cryo.lightning_line');local branch=bolt:FindFirstChild('LightningBranch',true)
- check(branch~=nil and branch.Color.B>branch.Color.R,'electric bolt branches in blue, distinct from violet arcane')
- Hero.step(workspace:GetServerTimeNow()+.18);check(branch.Transparency==1,'electric discharge is short')
+ local bolt=cast('mage.cryo.lightning_line');local branch=assert(bolt:FindFirstChild('LightningLineFork',true))
+ local color=branch.Color.Keypoints[1].Value
+ check(branch:IsA('Beam') and color.B>color.R,'electric bolt branches in blue, distinct from violet arcane')
+ local castAt=workspace:GetServerTimeNow()
+ Hero.step(castAt+.08)
+ check(branch.Transparency.Keypoints[1].Value<.5,'electric fork is visible on release')
+ Hero.step(castAt+.215)
+ check(not branch.Parent or branch.Transparency.Keypoints[1].Value==1,'electric fork fades after its 210ms travel')
  local holyCount=0
  for id,row in pairs(Catalog.byId)do if row.definition.element=='holy'then
   holyCount+=1;check(row.key=='holy','holy element wins over generic shield mapping: '..id)
   local m=cast(id)
-  local edge=m:FindFirstChild('SunwardCross',true) or m:FindFirstChild('DawnSpiralSweep',true)
+  local edge=m:FindFirstChild('OathbreakerEdge',true) or m:FindFirstChild('SunwardCross',true) or m:FindFirstChild('DawnSpiralSweep',true)
+   or m:FindFirstChild('DawnBurstRay',true) or m:FindFirstChild('RadiantOpeningFan',true) or m:FindFirstChild('GuardianShelteringWing',true)
    or m:FindFirstChild('RadiantChargeEdge',true) or m:FindFirstChild('OathChallengeCrown',true)
   if edge then
    local colors=edge.Color.Keypoints

@@ -290,6 +290,20 @@ local function presentation(record, now)
  local d,clip=definitionFor(record.classId,record.combo,record.skillId)
  local total=d.windup+d.active+d.recovery
  local age=(now-record.started)*(record.rate or 1)
+ if record.skillId=="dwarf.common.overhead" and age>=d.windup+d.active then
+  -- Retain the authored impact. Return directly from the low follow pose
+  -- instead of replaying the source shoulder's extra rotation.
+  local start=d.windup+d.active
+  if not record.recovery then
+   local follow=Motion.sample("dwarf",1,start,nil,nil,record.skillId,record.rigType)
+   record.recovery={follow.angles,rest.dwarf}
+  end
+  local pose=frame(record.recovery,{start,total},age)
+  local u=math.clamp((age-start)/d.recovery,0,1)
+  pose.axeStrikeTurn=1-u*u*(3-2*u)
+  pose.cutting=age<=start
+  return pose
+ end
  if not record.skillId and carries[record.classId] and carries[record.classId][record.combo] then
   local pose=recovery(record,d,total,age) or (record.chained and join(record,d,clip,age))
   if pose then return pose end

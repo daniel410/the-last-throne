@@ -123,7 +123,10 @@ local function bombToss(d,age,profile)
  local followTime=d.pulses>1 and .09 or .13
  local rest=resting("dwarf")
  local a,b,u
- if age<launch*.2 then
+ if roll and age<loaded then
+  -- The short ground roll has no time to bring the charge up to the chest.
+  a,b,u=rest.angles,load,age/loaded
+ elseif age<launch*.2 then
   a,b,u=rest.angles,bombPoses.hold,age/(launch*.2)
  elseif age<loaded then
   a,b,u=bombPoses.hold,load,(age-launch*.2)/(loaded-launch*.2)
@@ -151,7 +154,7 @@ local function bombToss(d,age,profile)
  end
  return offhandPose(pose)
 end
-local function gunner(d,kind,age)
+local function gunner(d,kind,age,rigType)
  local pulse,since=Presentation.beat(d,age)
  local phase=age/d.windup
  local ready=smooth(phase/.76)*(1-smooth((age-d.windup-d.active)/d.recovery))
@@ -179,6 +182,11 @@ local function gunner(d,kind,age)
   right=v(90-18*load+8*kick,0,-5)
   elbow=v(-12*kick)
   torso=v(3-6*kick,0,0)
+ end
+ -- The segmented offhand rig needs a lower shoulder at the horizontal
+ -- release. Keep the high arc for mortar casts and the rigid R6 posture.
+ if kind=="shoot" and rigType==Enum.HumanoidRigType.R15 then
+  right-=v(12)
  end
  local brace=kind=="mortar" and (14*load+16*kick+9*finish) or kind=="shoot" and 7*kick or 0
  if d.id=="dwarf.gunner.piercing_round" then
@@ -249,6 +257,21 @@ local function gunner(d,kind,age)
    angles.leftKnee+=v(17*settle)
    angles.torso+=v(14*settle,0,-8*settle)
   end
+ end
+ -- Brace the free arm after discharge, not during the firing pose.
+ -- Mortar rounds have time for a second, lower reset; a burst stays tucked.
+ local braceSpan=math.min(d.interval or .3,d.active+d.recovery)
+ local cycle=pulse>0 and since/braceSpan or 0
+ local catch=smooth((cycle-.12)/.32)*(1-smooth((cycle-.44)/.56))
+ if kind=="mortar" then
+  local side=d.scatter and (pulse%2==0 and -1 or 1) or 0
+  angles.left+=v(22,-12,17)*load+v(13,8,11)*catch
+  angles.torso+=v(9,side*12,6)*catch
+  angles.leftKnee+=v((d.ultimate and 22 or 13)*catch)
+ else
+  local tuck=(d.pulses>1 and .55 or 1)*catch
+  angles.left+=v(14,9,-11)*load+v(-7,8,14)*tuck
+  angles.torso+=v(5,-6,4)*tuck
  end
  local pose={angles={},cutting=false}
  for channel,a in pairs(Clips.rest.dwarf) do pose.angles[channel]=v(unpack(a)):Lerp(angles[channel],ready) end
@@ -403,6 +426,22 @@ local function axeCatch(d,age,contact,ending,base,sample,classId)
  end
  return pose
 end
+-- Hermite turns with a shared angular speed at intermediate contacts.
+-- Start and end at rest, but cross the target without stopping on every spin.
+local function spinTurns(d,age,contact,pulse,since)
+ if pulse==0 then
+  local u=math.clamp(age/contact,0,1)
+  return smooth(u)+(u*u*u-u*u)*contact/math.max(contact,d.interval)
+ end
+ if pulse>=d.pulses then return d.pulses end
+ local u=math.clamp(since/d.interval,0,1)
+ local incoming=pulse==1 and d.interval/math.max(contact,d.interval) or 1
+ local outgoing=pulse+1==d.pulses and 0 or 1
+ -- Center the back-facing silhouette exactly halfway between pulses.
+ local arc=u*(1-u)
+ return pulse+smooth(u)+arc*((1-u)*incoming-u*outgoing)-2*(incoming-outgoing)*arc*arc
+end
+
 function Motion.sample(classId,d,age,rigType)
  if type(age)~="number" or age~=age then return nil end
  local profile=Presentation.get(d);if not profile then return nil end
@@ -410,7 +449,7 @@ function Motion.sample(classId,d,age,rigType)
  if d.id=="knight.paladin.dawn_burst" then kind="chop" end
  local bomb=Bomb.get(d.id)
  if bomb then return bombToss(d,age,bomb) end
- if d.branch=="gunner" then return gunner(d,d.form=="cone" and "shoot" or kind,age) end
+ if d.branch=="gunner" then return gunner(d,d.form=="cone" and "shoot" or kind,age,rigType) end
  if kind=="slash" and classId=="knight" and (d.pulses or 1)>1 then kind="cross" end
  local contact=d.windup+(d.hitDelay or 0)
  local ending=d.windup+d.active
@@ -422,19 +461,37 @@ function Motion.sample(classId,d,age,rigType)
  local pose
  if age<contact then
   local u=math.clamp(age/contact,0,1)
-  if kind=="slam" or kind=="chop" or d.braced then
+  if classId=="dwarf" and (kind=="slam" or kind=="chop") then
+   -- Avoid compressing the source clip's grip change into the first few
+   -- frames. Raise to the loaded pose, then let the original stroke through.
+   local peak=d.id=="dwarf_hooking_chop" and .43 or .52
+   local loaded=kind=="slam" and .53 or .56
+   if u<peak then
+    pose=mix(resting(classId),sample(bContact*loaded),smooth(u/peak))
+   else
+    local phase=(u-peak)/(1-peak)
+    u=loaded+(1-loaded)*phase*phase*(2-phase)
+   end
+  elseif kind=="chop" or d.braced then
    -- Spend more of the windup with the weapon loaded, then accelerate
    -- through the same authored contact pose at the same combat time.
    u=u+.13*math.sin(u*math.pi*2)
   end
-  pose=sample(bContact*u)
+  pose=pose or sample(bContact*u)
  elseif d.returning and kind=="throw" then
   pose=axeCatch(d,age,contact,ending,base,sample,classId)
  elseif age<ending then
   if pulse<(d.pulses or 1) then
    local phase=math.clamp(since/d.interval,0,1)
    local follow=bContact+math.min(.10*(sourceScale or 1),base.active*.7)
-   if phase<.32 then
+   if kind=="slam" then
+    -- Mountain Collapse rebounds directly into its second overhead.
+    -- The original jump clip would replay a full catch and a second grip change.
+    local low=sample(bContact)
+    local high=sample(bContact*.62)
+    local lift=smooth(phase/.58)*(1-smooth((phase-.58)/.42))
+    pose=mix(low,high,lift)
+   elseif phase<.32 then
     pose=sample(bContact+(follow-bContact)*smooth(phase/.32))
    else
     local nextBase,nextSample=source(classId,kind,pulse+1,rigType,d.id)
@@ -449,7 +506,13 @@ function Motion.sample(classId,d,age,rigType)
   end
  else
   local recovery=math.clamp((age-ending)/d.recovery,0,1)
-  pose=mix(sample(base.windup+base.active+base.recovery*recovery),resting(classId),smooth(recovery))
+  if classId=="dwarf" and (kind=="chop" or kind=="slam") then
+   -- The backhand source winds the shoulder around a second time on
+   -- recovery. Take the short rotation back from the actual follow pose.
+   pose=mix(sample(base.windup+base.active),resting(classId),smooth(recovery))
+  else
+   pose=mix(sample(base.windup+base.active+base.recovery*recovery),resting(classId),smooth(recovery))
+  end
  end
  if kind=="shield" and classId=="dwarf" then
   local weight=smooth(age/math.max(.01,contact*.7))*(1-smooth((age-ending)/d.recovery))
@@ -476,8 +539,7 @@ function Motion.sample(classId,d,age,rigType)
   -- root and aim remain available for movement and range presentation.
   local turns
   if (d.pulses or 1)>1 then
-   turns=pulse==0 and smooth(age/contact) or
-    pulse-1+(pulse<d.pulses and smooth(since/d.interval) or 0)
+   turns=spinTurns(d,age,contact,pulse,since)
   else turns=smooth((age-contact+.06)/math.max(.1,d.active+.06)) end
   pose.root=CFrame.Angles(0,-math.pi*2*turns,0)
   pose.torso=rot(v(0,0,0));pose.angles.torso=v()
@@ -507,13 +569,13 @@ function Motion.sample(classId,d,age,rigType)
    offset(pose,"elbow",v(-23*recover))
    offset(pose,"torso",v(-10,-7,3)*recover)
   elseif d.id=="knight_driving_thrust" then
-   local settle=smooth(since/.055)*(1-smooth((since-.055)/.16))
+   local settle=pulse>0 and smooth(since/.055)*(1-smooth((since-.055)/.16)) or 0
    offset(pose,"leftKnee",v(10*settle))
    offset(pose,"rightHip",v(-9*settle,0,-4*settle))
    offset(pose,"torso",v(-6*settle,0,0))
   end
  elseif d.id=="dwarf_hooking_chop" then
-  local pull=smooth(since/.06)*(1-smooth((since-.06)/.16))
+  local pull=pulse>0 and smooth(since/.06)*(1-smooth((since-.06)/.16)) or 0
   offset(pose,"torso",v(-8,14,6)*pull)
   offset(pose,"elbow",v(23,0,0)*pull)
   offset(pose,"rightKnee",v(12,0,0)*pull)
@@ -812,7 +874,7 @@ function Motion.sample(classId,d,age,rigType)
   local weight=smooth((age-contact)/.055)*(1-smooth((age-contact-.055)/.18))
   local pull=smooth((age-contact-.045)/.085)*(1-smooth((age-contact-.13)/.16))
   offset(pose,"torso",v(-8,-11,5)*load+v(12*weight,0,4*weight)+v(-8,6,-4)*pull)
-  offset(pose,"left",v(24,-9,-14)*load)
+  offset(pose,"left",v(24,-9,-5)*load)
   offset(pose,"elbow",v(-19*pull))
   offset(pose,"leftKnee",v(13*weight))
   offset(pose,"rightKnee",v(16*weight+14*load))

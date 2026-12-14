@@ -2056,7 +2056,9 @@ function FX.skill(character,id,first,last,pulse,points,muzzle,castDirection,fanE
  Polish.finish(r,artContext)
  if shape=="frost" and area and id~="mage.cryo.ice_ward" then
   local reach=frostStep and math.min(radius*.48,3.2) or math.min(radius*.65,8)
-  Art.rime(r,floor,reach,frostStep and 3 or 6,phase,character)
+  -- Leave the three rotating crystals readable to nearby allies.
+  local sparseRime=frostStep or (r.compact and id=="mage.cryo.eternal_tempest")
+  Art.rime(r,floor,reach,sparseRime and 3 or 6,phase,character)
   for i=1,frostStep and 1 or 3 do
    local angle=i*2*math.pi/3+phase
    local radial=Vector3.new(math.cos(angle),0,math.sin(angle))
@@ -2540,7 +2542,8 @@ function FX.contact(at,classId,id,direction,scale,compact,consumedMark,appliedMa
   elementalContact(r,at,cf,size)
  end
  if not compact then
-  if row.key=="frost" then
+  -- Glacial Spike already carries moving ice facets along its contact edges.
+  if row.key=="frost" and not (distinctContact and force and force[1]=="GlacialContactShards") then
    Art.iceShatter(r,at,size,4)
   elseif not force and (row.key=="earth"or row.key=="fire"or row.key=="bomb")then
    debris(r,at,3,row.key=="earth"and"RockChip"or"Ember",size)

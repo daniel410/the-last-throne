@@ -79,6 +79,56 @@ local function bowStance(d)
     return d.id and bow.sight or bow.field
 end
 
+-- The bow shoulder stays on the release line. The draw arm can now follow
+-- a wide fan, a tight sighted shot, or a high lob past the first recoil.
+local function bowFollow(pose,d,s,load,since,betweenShots,pulse,settle)
+    if not d.id then return end
+    local fan=d.form=="cone" or d.effect=="multi"
+    local high=d.form=="ground" and s~=bow.vineTrap and s~=bow.vineBurst
+    local steady=d.effect=="aimed" or s==bow.sight or s==bow.heavy or d.form=="line"
+    if d.id=="elf.marksman.hunter_s_focus" then
+        -- A guarded draw pulls the elbow in instead of leaning into the mark.
+        add(pose,"torso",v(-9,16,6)*load)
+        add(pose,"left",v(12,-9,-14)*load)
+    elseif high then
+        add(pose,"neck",v(-9,0,4)*load)
+        add(pose,"left",v(12,-4,5)*load)
+    elseif fan then
+        add(pose,"torso",v(3,-8,7)*load)
+    elseif steady then
+        add(pose,"neck",v(6,8,-4)*load)
+    end
+    -- No post-shot gesture while the server is still holding the nock.
+    if not since then return end
+    local span=betweenShots and (d.interval or d.shotInterval) or math.min(.34,d.recovery)
+    local u=since/span
+    local catch=smooth((u-.10)/.26)*(1-smooth((u-.36)/.64))*settle
+    local hand=betweenShots and .45*catch or catch
+    local side=pulse and pulse%2==0 and -1 or 1
+    if high then
+        -- Keep the forward arm raised between arrows, drop only the empty hand.
+        local sweep=d.branch=="magic_archer" and side*21 or 7
+        add(pose,"right",v(-31,12,sweep)*hand)
+        add(pose,"elbow",v(-19*hand,0,0))
+        add(pose,"neck",v(-7,0,0)*catch)
+    elseif fan then
+        add(pose,"right",v(-9,23,21)*hand)
+        add(pose,"torso",v(-4,10,-7)*hand)
+        add(pose,"leftKnee",v(12*hand,0,0))
+    elseif d.pulseMove or d.move then
+        local back=(d.pulseMove or d.move)<0
+        add(pose,"torso",v(back and -9 or 7,side*6,side*5)*catch)
+        add(pose,back and "rightKnee" or "leftKnee",v(13*catch,0,0))
+    elseif steady then
+        add(pose,"right",v(4,-17,-14)*hand)
+        add(pose,"elbow",v(16*hand,0,0))
+    else
+        local roll=d.branch=="magic_archer" and 19 or 8
+        add(pose,"right",v(-17,9,roll)*hand)
+        add(pose,"torso",v(3,side*7,-4)*catch)
+    end
+end
+
 function Poses.bow(pose,d,age,since,betweenShots,pulse)
     local s = bowStance(d)
     local phase = age/d.windup
@@ -302,6 +352,7 @@ function Poses.bow(pose,d,age,since,betweenShots,pulse)
         add(pose,"elbow",v(-17*recoil,0,0))
         add(pose,"rightKnee",v(14*recoil,0,0))
     end
+    bowFollow(pose,d,s,load,since,betweenShots,pulse,settle)
     local finish = since and FinalBeat.weight(d,pulse,since) or 0
     if finish>0 then
         if d.form=="ground" then
@@ -396,6 +447,53 @@ local function spellGesture(d,profile)
     if d.form=="line" or d.branch=="pyro" then return spells.lance end
     return spells.bolt
 end
+-- The guiding palm finishes the spell after the staff has discharged.
+-- Repeated casts return to the same release socket on each server pulse.
+local function shapeSpell(pose,d,profile,age,contact,gather)
+    if not d.id or profile=="staff_strike" then return end
+    local pulse,since=Presentation.beat(d,age)
+    local count=d.pulses or 1
+    local span=pulse<count and d.interval or d.windup+d.active+d.recovery-contact-(count-1)*(d.interval or 0)
+    local u=pulse>0 and since/span or 0
+    local sweep=smooth((u-.12)/.26)*(1-smooth((u-.38)/.62))
+    local lag=smooth((u-.23)/.28)*(1-smooth((u-.51)/.49))
+    local side=pulse%2==0 and -1 or 1
+    local palm,turn
+    if d.effect=="gravity" then
+        -- Open above the field, then draw both hands back to its center.
+        palm=v(12,-18,23)*gather+v(-23,24,-28)*sweep
+        add(pose,"leftElbow",v(-31*lag,0,0))
+        turn=v(13,-8,0)*sweep
+    elseif profile=="ward" then
+        local outward=d.branch=="pyro"
+        palm=v(15,20,-18)*gather+(outward and v(17,-13,29) or v(26,15,-24))*sweep
+        turn=v(-8,0,outward and -6 or 7)*lag
+    elseif d.id=="mage.common.water_ball" or d.id=="mage_tidal_ring" then
+        palm=v(-17,23,16)*gather+v(21,-29,10)*sweep+v(-15,-8,-18)*lag
+        turn=v(-5,-12,5)*sweep
+    elseif d.form=="ground" or d.form=="area" then
+        -- A rising eruption lifts from below. Hail and frost press down and
+        -- close around the field, alternating shoulders between pulses.
+        local fire=d.branch=="pyro"
+        local lift=fire and 1 or -1
+        local scale=d.ultimate and 1.25 or 1
+        palm=v(-13*lift,0,12)*gather+v(23*lift,side*18,16*lift)*sweep*scale
+        turn=v(-7*lift,side*9,side*5)*lag*scale
+        add(pose,"rightKnee",v(10*lag*scale,0,0))
+    elseif d.element=="lightning" then
+        palm=v(-12,13,10)*gather+v(-15,-23,21)*sweep
+        turn=v(6,11,-6)*lag
+    else
+        -- A narrow projectile retracts toward the sternum after extension.
+        palm=v(6,11,-7)*gather+v(-14,15,-10)*sweep
+        turn=v(-5,-6,0)*lag
+        add(pose,"leftElbow",v(-18*lag,0,0))
+    end
+    add(pose,"left",palm)
+    add(pose,"torso",turn)
+    add(pose,"neck",turn*-.55)
+end
+
 function Poses.mage(pose,d,profile,age)
     local s = spellGesture(d,profile)
     local contact = d.windup+(d.hitDelay or 0)
@@ -535,7 +633,7 @@ function Poses.mage(pose,d,profile,age)
     end
     if s == spells.shatter then
         -- Hold the staff back while the free forearm folds and snaps outward.
-        add(pose,"leftElbow",v(-28*wind+24*follow,0,0))
+        add(pose,"leftElbow",v(-36*wind+24*follow,0,0))
         add(pose,"left",v(10,17,-14)*wind+v(-18,10,13)*follow)
         add(pose,"right",v(-10,-8,18)*guide)
         add(pose,"torso",v(9,-10,8)*wind+v(-5,13,-8)*follow)
@@ -625,6 +723,7 @@ function Poses.mage(pose,d,profile,age)
         add(pose,"torso",v(11,-8,4)*wind+v(-17,9,-5)*lift)
         add(pose,"leftKnee",v(14*wind+19*lift,0,0))
     end
+    shapeSpell(pose,d,profile,age,contact,gather)
     if finish>0 then
         if s == spells.caldera then
             -- Drive the staff down and push the other palm up with the eruption.

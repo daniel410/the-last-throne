@@ -105,6 +105,78 @@ local function accent(phase, peak, ending)
     return smooth(phase/peak) * (1-smooth((phase-peak)/(ending-peak)))
 end
 
+-- The support arm and trunk trail the striking side. These accents die
+-- before the next contact and do not touch the weapon socket or physics root.
+local function followThrough(pose, classId, d, style, phase, since, index)
+    local side = index%2==0 and 1 or -1
+    local pulses = d.pulses or 1
+    local last = index==pulses
+    local span = last and d.active-(d.hitDelay or 0)-(pulses-1)*(d.interval or 0)+d.recovery or d.interval
+    local cycle = since/span
+    local brace = accent(phase,.54,.94)
+    local turn = accent(cycle-.04,.27,.91)
+    local trail = accent(cycle-.14,.33,.85)
+    local cover = d.partyShield or d.requiresShield or style==skills.counter or style==skills.shield
+    local arm, bank, bend
+    if classId=="knight" then
+        if style==skills.challenge or d.taunt then
+            -- Raise the shield like a standard, then lower it after the call.
+            arm = Vector3.new(19*brace+16*trail,-7*brace,13*turn)
+            bank = Vector3.new(-7*brace+6*turn,8*turn,0)
+            bend = 7*turn
+        elseif cover then
+            -- Take the impact on the front leg. Bring cover back over the chest
+            -- before the sword lowers, especially when guarding allies.
+            local guard = d.partyShield and 30 or 19
+            arm = Vector3.new(13*brace+guard*trail,-12*trail,-9*brace+10*turn)
+            bank = Vector3.new(8*brace-7*turn,-8*brace+7*turn,4*turn)
+            bend = (d.move and 17 or 11)*turn
+            pose.leftElbow = (pose.leftElbow or CFrame.identity)*angles(17*trail,0,0)
+        elseif style==skills.thrust then
+            arm = Vector3.new(-14*brace+21*trail,9*turn,13*brace)
+            bank = Vector3.new(-5*brace+9*turn,10*brace,-5*turn)
+            bend = 13*turn
+        else
+            -- Open the shield opposite the stroke. Reverse that counterweight
+            -- on a returning cut, while a sustained turn keeps the same bank.
+            if style==skills.spin or style==skills.sweep then side=1 end
+            local arc = style==skills.spin and 16 or 10
+            arm = Vector3.new(9*brace+11*trail,side*14*turn,side*(17*brace-12*trail))
+            bank = Vector3.new(5*turn,side*arc*(turn-brace),side*6*turn)
+            bend = 9*turn
+        end
+    elseif style==skills.throw then
+        -- Reach with the free hand before throwing. Leave the catch itself clear.
+        arm = Vector3.new(18*brace-12*trail,-13*brace,15*turn)
+        bank = Vector3.new(-5*brace+6*turn,-9*brace+8*turn,-4*turn)
+        bend = 11*turn
+    elseif style==skills.sweep then
+        arm = Vector3.new(5*brace,19*turn,-17*brace+10*trail)
+        bank = Vector3.new(9*brace,-11*brace+13*turn,7*trail)
+        bend = 14*turn
+    else
+        -- A planted blow sinks lower than a shoulder check or short hook.
+        local heavy = style==skills.slam or (d.posture or 0)>=30
+        arm = Vector3.new(15*brace-10*trail,8*turn,-16*brace+14*trail)
+        bank = Vector3.new(-6*brace+(heavy and 10 or 5)*turn,6*turn,5*brace)
+        bend = (heavy and 17 or 9)*turn
+    end
+    pose.left = angles(arm.X,arm.Y,arm.Z)*(pose.left or CFrame.identity)
+    pose.torso = pose.torso*angles(bank.X,bank.Y,bank.Z)
+    if classId=="knight" and d.partyShield and phase<1 then
+        -- Stacking counter, guard and torso rotations can put the shield
+        -- behind the head. Keep cover facing forward as the chest turns.
+        local ready = smooth(phase/.32)*(1-smooth((phase-.68)/.32))
+        pose.torso = pose.torso:Lerp(CFrame.new(pose.torso.Position)*angles(9,-5,0),ready*.48)
+        local front = pose.torso.Rotation:Inverse()*angles(0,-54,0)*angles(80,0,0)
+        pose.left = pose.left:Lerp(front,ready)
+        pose.leftElbow = (pose.leftElbow or CFrame.identity):Lerp(angles(13,0,0),ready)
+    end
+    pose.neck = pose.neck*angles(-bank.X*.55,-bank.Y*.65,-bank.Z*.45)
+    pose.leftHip = pose.leftHip*angles(-bend*.65,0,0)
+    pose.leftKnee = pose.leftKnee*angles(bend,0,0)
+end
+
 function WeightShift.apply(pose, classId, skillId, combo, age)
     if not basics[classId] then return end
     local d, style
@@ -125,8 +197,9 @@ function WeightShift.apply(pose, classId, skillId, combo, age)
     local shoulder = accent(phase,math.min(.76,peak+.13),1)
     local since = age-contact
     local pulses = d.pulses or 1
+    local index = 0
     if pulses > 1 and since >= 0 then
-        local index = math.min(pulses-1, math.floor(since/d.interval))
+        index = math.min(pulses-1, math.floor(since/d.interval))
         since -= index*d.interval
         if index < pulses-1 then
             local cycle = since/d.interval
@@ -192,5 +265,6 @@ function WeightShift.apply(pose, classId, skillId, combo, age)
         pose.left = (pose.left or CFrame.identity) * angles(9*shoulder,0,style.counterArm*transfer)
         pose.leftElbow = (pose.leftElbow or CFrame.identity) * angles(14*load-8*brake,0,0)
     end
+    if skillId then followThrough(pose,classId,d,style,phase,since,index+1) end
 end
 return WeightShift

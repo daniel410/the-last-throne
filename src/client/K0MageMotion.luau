@@ -60,6 +60,13 @@ function Motion.sample(d,profile,age,entry,entrySlope)
    t=start+(anchor-start)*ease
   else t=.82 end
  end
+ -- Spread the fast final shoulder extension over more of a short cast.
+ -- The time curve is monotone, anchored at 0 and at the exact release key.
+ if d.id and profile~="staff_strike" and age<w then
+  local u=t/.65
+  local lead=(profile=="ground_area" or profile=="elemental_heavy") and .55 or .35
+  t=.65*(u+lead*u*u*(1-u))
+ end
  local pose=Motion.raw(profile,t);if not pose then return nil end
  Gestures.mage(pose,d,profile,age)
  local opening=w*.3

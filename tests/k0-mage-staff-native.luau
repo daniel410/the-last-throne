@@ -108,7 +108,9 @@ for _,rig in ipairs({Enum.HumanoidRigType.R6,Enum.HumanoidRigType.R15}) do
   local along=math.clamp((tip.WorldPosition-first):Dot(flat.Unit),0,flat.Magnitude-.05)
   local rayPoint=first+flat.Unit*along
   local expected=Vector3.new(rayPoint.X,tip.WorldPosition.Y,rayPoint.Z)
-  check((orb.Position-expected).Magnitude<.002,"Server-approved shot starts on its ray at the rendered staff tip height")
+  -- Mana Bolt now trails its launch point by half the crystal length.
+  local front=orb.CFrame:PointToWorldSpace(Vector3.new(0,0,-orb.Size.Z*.5))
+  check(orb.Shape==Enum.PartType.Block and (front-expected).Magnitude<.002,"Crystal tip starts on its ray at the rendered staff tip height")
   check(orb.Anchored and not orb.CanCollide and not orb.CanTouch and not orb.CanQuery,"Projectile is inert presentation")
   Visual.renderCharacter(character,1/144,now)
   local count=0;for _,o in ipairs(workspace:GetChildren()) do if o.Name=="K0VisualSpell" then count+=1 end end
