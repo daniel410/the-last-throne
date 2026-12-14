@@ -1,0 +1,181 @@
+SKILL_COMPILE_PASS
+ELEMENT_VFX_NATIVE {"failures":[],"pass":true,"checks":85}
+QA_END element-vfx
+HERO_WEAPON_RELEASES_NATIVE {"budgets":{"self":{"beams":13,"faces":16,"particles":0,"glows":0},"ally":{"beams":10,"faces":16,"particles":0,"glows":0}},"failures":[],"pass":true,"checks":43}
+QA_END hero-weapon-releases
+HERO_DIRECTIONAL_RELEASES_NATIVE {"overlap":{"beams":31,"redSegments":16,"surfaces":19,"particles":0,"glows":0},"failures":[],"pass":true,"checks":72}
+QA_END hero-directional-releases
+HERO_CONTACT_WEIGHT_NATIVE {"failures":[],"pass":true,"checks":53}
+QA_END hero-contact-weight
+HERO_ULTIMATE_FINISH_NATIVE {"budget":{"elf.marksman.grand_volley":{"ally":{"beams":6,"particles":0,"surfaces":0},"own":{"beams":37,"particles":16,"surfaces":28}},"dwarf.iron_axe.mountain_collapse":{"ally":{"beams":6,"particles":0,"surfaces":4},"own":{"beams":27,"particles":16,"surfaces":13}},"dwarf.gunner.siege_barrage":{"ally":{"beams":2,"particles":0,"surfaces":0},"own":{"beams":12,"particles":23,"surfaces":0}},"mage.cryo.eternal_tempest":{"ally":{"beams":8,"particles":0,"surfaces":9},"own":{"beams":39,"particles":9,"surfaces":64}},"elf.magic_archer.spirit_arrowfall":{"ally":{"beams":9,"particles":0,"surfaces":6},"own":{"beams":19,"particles":16,"surfaces":24}},"mage.pyro.caldera_s_judgment":{"ally":{"beams":10,"particles":0,"surfaces":4},"own":{"beams":42,"particles":35,"surfaces":58}},"knight.steel_knight.unyielding_front":{"ally":{"beams":3,"particles":0,"surfaces":6},"own":{"beams":30,"particles":16,"surfaces":18}},"knight.paladin.oath_of_dawn":{"ally":{"beams":9,"particles":0,"surfaces":4},"own":{"beams":24,"particles":16,"surfaces":18}}},"failures":[],"pass":true,"checks":88}
+QA_END hero-ultimate-finish
+FROST_READABILITY_NATIVE {"pass":true,"checks":21}
+QA_END frost-readability
+HERO_CROSSED_RELEASES_NATIVE {"failures":[],"pass":true,"checks":42}
+QA_END hero-crossed-releases
+HERO_CAST_SHAPES_NATIVE {"failures":[],"pass":true,"checks":148}
+QA_END hero-cast-shapes
+HERO_WEIGHTED_RELEASES_NATIVE {"failures":[],"pass":true,"checks":50}
+QA_END hero-weighted-releases
+SK 010.4 knight.common.bash peak=0.050 hit=0.200 end=0.700 arc=230.6 last=0.0
+SK 018.7 knight.common.whirlwind peak=0.358 hit=0.250 end=0.830 arc=693.1 last=0.1
+SK 007.0 knight.common.provoke peak=0.217 hit=0.250 end=0.650 arc=195.2 last=0.1
+SK 012.1 knight.steel_knight.counter_slash peak=0.367 hit=0.300 end=0.770 arc=367.8 last=0.0
+SK 018.2 knight.steel_knight.steel_sweep peak=0.492 hit=0.300 end=0.770 arc=407.7 last=0.0
+SK 016.5 knight.steel_knight.challenging_strike peak=0.158 hit=0.300 end=0.770 arc=553.3 last=0.0
+SK 021.8 knight.steel_knight.twin_cyclone peak=0.575 hit=0.300 end=1.120 arc=1104.8 last=0.0
+SK 006.9 knight.steel_knight.shield_breaker peak=0.075 hit=0.300 end=0.770 arc=240.8 last=0.0
+SK 012.9 knight.steel_knight.guardian_counter peak=0.367 hit=0.300 end=0.770 arc=402.0 last=0.0
+SK 017.5 knight.steel_knight.rallying_slash peak=0.492 hit=0.300 end=0.770 arc=393.1 last=0.0
+SK 010.8 knight.steel_knight.breaker_charge peak=0.467 hit=0.300 end=1.070 arc=377.5 last=0.0
+SK 021.9 knight.steel_knight.vanguard_strike peak=0.250 hit=0.300 end=0.770 arc=299.1 last=0.0
+SK 024.6 knight.steel_knight.blade_storm peak=1.142 hit=0.300 end=1.670 arc=2039.7 last=0.0
+SK 020.1 knight.steel_knight.sweeping_break peak=0.492 hit=0.300 end=0.770 arc=464.2 last=0.0
+SK 019.1 knight.steel_knight.warcry_assault peak=0.542 hit=0.300 end=1.370 arc=907.1 last=0.0
+SK 010.9 knight.steel_knight.unyielding_front peak=1.067 hit=0.900 end=1.670 arc=316.2 last=0.0
+SK 018.4 knight.paladin.oathblade peak=0.542 hit=0.300 end=1.070 arc=647.4 last=0.0
+SK 018.9 knight.paladin.radiant_sweep peak=0.492 hit=0.300 end=0.770 arc=431.1 last=0.0
+SK 016.8 knight.paladin.oath_challenge peak=0.492 hit=0.300 end=0.770 arc=444.6 last=0.0
+SK 020.7 knight.paladin.dawn_burst peak=0.267 hit=0.300 end=0.770 arc=480.2 last=0.0
+SK 019.9 knight.paladin.oathbreaker_strike peak=0.267 hit=0.300 end=0.770 arc=473.0 last=0.0
+SK 006.7 knight.paladin.shield_verdict peak=0.075 hit=0.300 end=0.770 arc=215.5 last=0.0
+SK 017.3 knight.paladin.guardian_slash peak=0.483 hit=0.300 end=0.770 arc=367.8 last=0.0
+SK 010.5 knight.paladin.radiant_charge peak=0.467 hit=0.300 end=1.070 arc=395.8 last=0.0
+SK 006.0 knight.paladin.valiant_advance peak=0.058 hit=0.300 end=0.770 arc=196.4 last=0.0
+SK 025.6 knight.paladin.dawn_spiral peak=0.842 hit=0.300 end=1.370 arc=1624.4 last=0.0
+SK 018.3 knight.paladin.sunward_cross peak=0.542 hit=0.300 end=1.070 arc=688.5 last=0.0
+SK 019.1 knight.paladin.oathbound_assault peak=0.542 hit=0.300 end=1.370 arc=858.1 last=0.0
+SK 014.0 knight.paladin.oath_of_dawn peak=1.067 hit=0.900 end=1.670 arc=401.5 last=0.0
+SK 027.0 knight_driving_thrust peak=0.208 hit=0.250 end=0.670 arc=287.4 last=0.0
+SK 019.1 knight_crescent_cut peak=0.425 hit=0.250 end=0.670 arc=370.5 last=0.0
+SK 009.4 knight_guarded_strike peak=0.067 hit=0.250 end=0.670 arc=250.1 last=0.0
+SK 020.5 dwarf.common.overhead peak=0.767 hit=0.710 end=1.130 arc=883.2 last=0.2
+SK 016.3 dwarf.common.throw peak=0.275 hit=0.300 end=0.700 arc=420.3 last=0.4
+SK 038.9 dwarf.common.ground peak=0.367 hit=0.410 end=0.930 arc=914.6 last=0.3
+SK 023.3 dwarf.iron_axe.armor_splitter peak=0.292 hit=0.300 end=0.770 arc=846.8 last=0.0
+SK 016.3 dwarf.iron_axe.returning_echo peak=0.275 hit=0.300 end=1.070 arc=582.3 last=0.0
+SK 032.7 dwarf.iron_axe.mountain_sweep peak=0.292 hit=0.300 end=0.770 arc=788.5 last=0.0
+SK 023.3 dwarf.iron_axe.crag_cleave peak=0.292 hit=0.300 end=0.770 arc=881.1 last=0.0
+SK 016.3 dwarf.iron_axe.breaker_throw peak=0.275 hit=0.300 end=0.770 arc=485.6 last=0.0
+SK 033.0 dwarf.iron_axe.stonebound_leap peak=0.275 hit=0.300 end=0.770 arc=777.6 last=0.0
+SK 011.1 dwarf.iron_axe.iron_shoulder peak=0.333 hit=0.300 end=0.770 arc=297.1 last=0.0
+SK 016.3 dwarf.iron_axe.crosscut_axe peak=0.275 hit=0.300 end=1.070 arc=578.3 last=0.0
+SK 032.4 dwarf.iron_axe.mountain_strike peak=0.275 hit=0.300 end=0.770 arc=758.8 last=0.0
+SK 016.9 dwarf.iron_axe.shatter_blow peak=0.583 hit=0.650 end=1.120 arc=804.3 last=0.0
+SK 033.0 dwarf.iron_axe.twin_axe_path peak=0.483 hit=0.300 end=0.970 arc=771.4 last=0.0
+SK 033.6 dwarf.iron_axe.tremor_guard peak=0.275 hit=0.300 end=0.770 arc=812.5 last=0.0
+SK 019.3 dwarf.iron_axe.mountain_collapse peak=1.150 hit=0.900 end=1.670 arc=1162.1 last=0.0
+SK 004.6 dwarf.gunner.gunner_shot peak=0.325 hit=0.300 end=0.770 arc=125.8 last=0.0
+SK 008.8 dwarf.gunner.bomb_toss peak=0.033 hit=0.650 end=1.120 arc=173.4 last=0.0
+SK 007.4 dwarf.gunner.shell_burst peak=0.442 hit=0.350 end=0.820 arc=207.7 last=0.0
+SK 003.2 dwarf.gunner.quickfire peak=0.317 hit=0.300 end=1.070 arc=148.9 last=0.0
+SK 008.9 dwarf.gunner.shrapnel_toss peak=0.575 hit=0.650 end=1.720 arc=442.4 last=0.0
+SK 007.0 dwarf.gunner.blast_step peak=0.325 hit=0.300 end=0.770 arc=132.2 last=0.0
+SK 008.0 dwarf.gunner.scatter_shot peak=0.317 hit=0.300 end=0.770 arc=146.9 last=0.0
+SK 007.4 dwarf.gunner.skipping_charge peak=0.542 hit=0.650 end=1.420 arc=300.1 last=0.0
+SK 003.2 dwarf.gunner.field_mortar peak=1.183 hit=1.000 end=3.270 arc=425.0 last=0.0
+SK 003.5 dwarf.gunner.piercing_round peak=0.325 hit=0.300 end=0.770 arc=106.3 last=0.0
+SK 016.7 dwarf.gunner.rolling_charge peak=0.033 hit=0.300 end=0.770 arc=196.9 last=0.0
+SK 003.4 dwarf.gunner.siege_pattern peak=0.833 hit=0.650 end=1.720 arc=242.3 last=0.0
+SK 003.7 dwarf.gunner.siege_barrage peak=1.067 hit=0.900 end=2.870 arc=434.5 last=0.0
+SK 039.1 dwarf_hooking_chop peak=0.050 hit=0.200 end=0.620 arc=844.0 last=0.1
+SK 036.7 dwarf_low_sweep peak=0.242 hit=0.250 end=0.670 arc=723.8 last=0.0
+SK 014.8 dwarf_braced_throw peak=0.525 hit=0.550 end=0.970 arc=437.0 last=0.0
+SK 004.9 elf.common.aimed peak=0.058 hit=0.450 end=0.850 arc=157.6 last=0.0
+SK 007.9 elf.common.rapid peak=0.033 hit=0.240 end=1.020 arc=207.7 last=0.0
+SK 008.9 elf.common.multi peak=0.250 hit=0.300 end=0.750 arc=282.0 last=0.1
+SK 007.3 elf.marksman.weakpoint_shot peak=0.042 hit=0.300 end=0.770 arc=157.8 last=0.0
+SK 006.4 elf.marksman.moving_volley peak=0.042 hit=0.300 end=1.370 arc=221.3 last=0.0
+SK 007.6 elf.marksman.piercing_line peak=0.042 hit=0.300 end=0.770 arc=179.3 last=0.0
+SK 005.5 elf.marksman.heavy_draw peak=0.842 hit=0.800 end=1.270 arc=167.6 last=0.0
+SK 007.1 elf.marksman.precision_volley peak=0.042 hit=0.300 end=1.370 arc=207.2 last=0.0
+SK 010.6 elf.marksman.fan_break peak=0.333 hit=0.300 end=0.770 arc=316.3 last=0.0
+SK 006.3 elf.marksman.hunter_s_focus peak=0.042 hit=0.300 end=0.770 arc=151.3 last=0.0
+SK 005.4 elf.marksman.retreating_fire peak=0.042 hit=0.300 end=0.770 arc=158.0 last=0.0
+SK 007.2 elf.marksman.piercing_volley peak=0.042 hit=0.300 end=0.770 arc=222.8 last=0.0
+SK 007.4 elf.marksman.mark_breaker peak=0.042 hit=0.300 end=0.770 arc=178.0 last=0.0
+SK 010.5 elf.marksman.crossfire peak=0.633 hit=0.300 end=1.070 arc=289.9 last=0.0
+SK 007.0 elf.marksman.arrow_rain peak=1.875 hit=0.650 end=2.320 arc=610.3 last=0.8
+SK 007.5 elf.marksman.grand_volley peak=1.533 hit=0.900 end=1.970 arc=554.3 last=0.0
+SK 006.5 elf.magic_archer.elemental_arrow peak=0.042 hit=0.300 end=0.770 arc=158.5 last=0.0
+SK 006.0 elf.magic_archer.spark_volley peak=0.042 hit=0.300 end=1.370 arc=234.4 last=0.0
+SK 007.4 elf.magic_archer.vine_trap peak=0.683 hit=0.650 end=2.320 arc=203.0 last=0.0
+SK 008.0 elf.magic_archer.bloom_shot peak=0.042 hit=0.300 end=0.770 arc=236.4 last=0.0
+SK 004.6 elf.magic_archer.storm_arrow peak=0.808 hit=0.650 end=1.120 arc=343.9 last=1.0
+SK 007.9 elf.magic_archer.rooting_fan peak=0.042 hit=0.300 end=0.770 arc=280.8 last=0.0
+SK 005.7 elf.magic_archer.warden_arrow peak=0.042 hit=0.300 end=0.770 arc=163.7 last=0.0
+SK 007.8 elf.magic_archer.gliding_shot peak=0.050 hit=0.300 end=0.770 arc=288.8 last=0.0
+SK 003.6 elf.magic_archer.spirit_rain peak=1.892 hit=0.650 end=2.320 arc=323.0 last=0.5
+SK 007.9 elf.magic_archer.elemental_pierce peak=0.042 hit=0.300 end=0.770 arc=229.1 last=0.0
+SK 006.0 elf.magic_archer.echo_arrows peak=0.042 hit=0.300 end=1.670 arc=252.3 last=0.0
+SK 007.5 elf.magic_archer.vine_burst peak=0.683 hit=0.650 end=1.120 arc=287.7 last=0.5
+SK 004.1 elf.magic_archer.spirit_arrowfall peak=1.667 hit=0.900 end=1.970 arc=514.9 last=0.9
+SK 006.2 elf_retreating_shot peak=0.033 hit=0.250 end=0.670 arc=195.3 last=0.0
+SK 007.9 elf_pinning_shot peak=0.033 hit=0.250 end=0.670 arc=168.0 last=0.0
+SK 008.1 elf_arrow_screen peak=0.058 hit=0.250 end=1.670 arc=327.8 last=0.7
+SK 010.0 mage.common.mana_bolt peak=0.483 hit=0.450 end=1.020 arc=255.0 last=0.0
+SK 007.8 mage.common.water_ball peak=0.442 hit=0.350 end=0.820 arc=244.4 last=0.0
+SK 012.9 mage.common.gravity peak=0.308 hit=0.400 end=0.920 arc=331.2 last=0.0
+SK 010.2 mage.pyro.ember_lance peak=0.333 hit=0.300 end=0.770 arc=341.5 last=0.0
+SK 011.3 mage.pyro.steam_burst peak=0.742 hit=0.650 end=1.120 arc=337.2 last=0.0
+SK 020.2 mage.pyro.cinder_ring peak=0.233 hit=0.300 end=1.770 arc=1047.5 last=0.0
+SK 015.1 mage.pyro.flame_dart peak=0.125 hit=0.150 end=0.620 arc=226.7 last=0.0
+SK 011.0 mage.pyro.earth_rise peak=0.742 hit=0.650 end=1.120 arc=352.6 last=0.0
+SK 020.1 mage.pyro.ember_step peak=0.233 hit=0.300 end=0.770 arc=417.2 last=0.0
+SK 010.0 mage.pyro.stone_lance peak=0.333 hit=0.300 end=0.770 arc=339.2 last=0.0
+SK 007.0 mage.pyro.searing_ward peak=0.342 hit=0.300 end=0.770 arc=228.9 last=0.0
+SK 011.0 mage.pyro.lava_eruption peak=0.992 hit=0.900 end=1.370 arc=343.3 last=0.0
+SK 015.4 mage.pyro.magma_spear peak=0.333 hit=0.300 end=0.770 arc=371.0 last=0.0
+SK 026.7 mage.pyro.molten_line peak=0.342 hit=0.300 end=1.670 arc=856.6 last=0.0
+SK 018.4 mage.pyro.ashfall peak=0.708 hit=0.650 end=2.620 arc=1276.8 last=0.0
+SK 024.7 mage.pyro.caldera_s_judgment peak=1.317 hit=0.900 end=1.970 arc=1078.9 last=0.0
+SK 008.3 mage.cryo.frost_lance peak=0.392 hit=0.300 end=0.770 arc=217.3 last=0.0
+SK 011.0 mage.cryo.ice_shard peak=0.250 hit=0.300 end=0.770 arc=333.9 last=0.0
+SK 021.2 mage.cryo.frost_ring peak=0.233 hit=0.300 end=0.770 arc=424.9 last=0.0
+SK 008.9 mage.cryo.shatter_dart peak=0.400 hit=0.300 end=0.770 arc=244.3 last=0.0
+SK 010.8 mage.cryo.chain_lightning peak=0.250 hit=0.300 end=0.770 arc=299.5 last=0.0
+SK 017.1 mage.cryo.frost_step peak=0.233 hit=0.300 end=0.770 arc=358.4 last=0.0
+SK 012.8 mage.cryo.thunder_spear peak=0.333 hit=0.300 end=0.770 arc=334.5 last=0.0
+SK 003.0 mage.cryo.ice_ward peak=0.392 hit=0.300 end=0.770 arc=117.8 last=0.0
+SK 011.2 mage.cryo.froststorm peak=0.742 hit=0.650 end=1.120 arc=437.9 last=0.0
+SK 008.1 mage.cryo.glacial_spike peak=0.392 hit=0.300 end=0.770 arc=218.6 last=0.0
+SK 012.5 mage.cryo.lightning_line peak=0.242 hit=0.300 end=0.770 arc=434.4 last=0.0
+SK 018.4 mage.cryo.hailfall peak=2.208 hit=0.650 end=2.620 arc=1127.2 last=0.0
+SK 019.8 mage.cryo.eternal_tempest peak=0.958 hit=0.900 end=1.970 arc=916.5 last=0.0
+SK 011.6 mage_wind_lance peak=0.208 hit=0.250 end=0.670 arc=309.8 last=0.0
+SK 024.0 mage_tidal_ring peak=0.200 hit=0.250 end=0.670 arc=523.9 last=0.0
+SK 006.1 mage_arcane_ward peak=0.200 hit=0.250 end=0.670 arc=199.0 last=0.0
+SKILL_ANIMATION_NATIVE {"guards":12,"failures":[],"checks":445,"spins":3,"skills":128,"pass":true,"draws":9}
+QA_END skill-animation
+MELEE_ACTION_BEATS_NATIVE {"rigActions":140,"contacts":204,"pass":true,"checks":2147}
+QA_END melee-action-beats
+DWARF_RECOVERY_NATIVE {"pass":true,"maxEndStuds":6.678428920992019e-10,"checks":6608,"maxEndDegrees":0,"kind":"DWARF_RECOVERY_NATIVE","actions":280,"failures":[]}
+QA_END dwarf-recovery
+HERO_SKILL_SOCKETS_NATIVE {"checks":16,"samples":[{"id":"knight_driving_thrust","forwardDot":1.0000001192092896,"tipHeight":0.794403076171875,"rig":"R6"},{"id":"dwarf.gunner.gunner_shot","forwardDot":0.9958299994468689,"rig":"R6"},{"id":"knight_driving_thrust","forwardDot":1,"tipHeight":0.770477294921875,"rig":"R15"},{"id":"dwarf.gunner.gunner_shot","forwardDot":0.9936832189559937,"rig":"R15"}],"failures":[],"pass":true,"kind":"HERO_SKILL_SOCKETS_NATIVE"}
+QA_END hero-skill-sockets
+SHIELD_BASH_LEADING_NATIVE {"checks":86,"samples":[{"dt":0.03333333333333333,"gap":0.7412312030792236,"faceDot":0.918335497379303,"age":0.195,"rig":"R6"},{"dt":0.03333333333333333,"gap":0.7495732307434082,"faceDot":0.9178091883659363,"age":0.2,"rig":"R6"},{"dt":0.03333333333333333,"gap":0.9471995830535889,"faceDot":0.939734160900116,"age":0.25,"rig":"R6"},{"dt":0.03333333333333333,"gap":0.8403589725494385,"faceDot":0.9126116037368774,"age":0.299,"rig":"R6"},{"dt":0.006944444444444444,"gap":0.7412312030792236,"faceDot":0.918335497379303,"age":0.195,"rig":"R6"},{"dt":0.006944444444444444,"gap":0.7495732307434082,"faceDot":0.9178091883659363,"age":0.2,"rig":"R6"},{"dt":0.006944444444444444,"gap":0.9471995830535889,"faceDot":0.939734160900116,"age":0.25,"rig":"R6"},{"dt":0.006944444444444444,"gap":0.8403589725494385,"faceDot":0.9126116037368774,"age":0.299,"rig":"R6"},{"dt":0.03333333333333333,"gap":1.4113487005233765,"faceDot":0.9183354377746582,"age":0.195,"rig":"R15"},{"dt":0.03333333333333333,"gap":1.4329508543014527,"faceDot":0.917809247970581,"age":0.2,"rig":"R15"},{"dt":0.03333333333333333,"gap":1.5780863761901856,"faceDot":0.939734160900116,"age":0.25,"rig":"R15"},{"dt":0.03333333333333333,"gap":1.5124521255493165,"faceDot":0.9126114845275879,"age":0.299,"rig":"R15"},{"dt":0.006944444444444444,"gap":1.4113487005233765,"faceDot":0.9183354377746582,"age":0.195,"rig":"R15"},{"dt":0.006944444444444444,"gap":1.4329508543014527,"faceDot":0.917809247970581,"age":0.2,"rig":"R15"},{"dt":0.006944444444444444,"gap":1.5780863761901856,"faceDot":0.939734160900116,"age":0.25,"rig":"R15"},{"dt":0.006944444444444444,"gap":1.5124521255493165,"faceDot":0.9126114845275879,"age":0.299,"rig":"R15"}],"failures":[],"pass":true,"kind":"SHIELD_BASH_LEADING_NATIVE"}
+QA_END shield-bash-leading
+K0_MELEE_CURVES_NATIVE {"checks":71742,"samples":[{"maxReach":4.628363609313965,"combo":1,"loaded":{"y":4.148681640625,"x":1.8816702365875245,"z":1.9624903202056885},"class":"knight","rig":"R6","minY":-1.931915283203125,"points":[{"age":0,"tip":{"y":0.73199462890625,"x":1.4991145133972169,"z":-2.9021623134613039}},{"age":0.098,"tip":{"y":4.098114013671875,"x":1.8835127353668213,"z":2.035682201385498}},{"age":0.196,"tip":{"y":0.60150146484375,"x":0.8087950348854065,"z":-4.550116539001465}},{"age":0.294,"tip":{"y":-1.342010498046875,"x":-0.36181139945983889,"z":-4.360446929931641}},{"age":0.392,"tip":{"y":-1.92266845703125,"x":-1.115007758140564,"z":-3.791182041168213}},{"age":0.49,"tip":{"y":-1.7025146484375,"x":-1.0512793064117432,"z":-3.8677539825439455}},{"age":0.588,"tip":{"y":-1.218505859375,"x":-0.9566413164138794,"z":-4.022845268249512}}],"impact":{"y":-0.39971923828125,"x":0.4653327465057373,"z":-4.539106369018555},"maxStep":0.6835651397705078},{"maxReach":4.677966117858887,"combo":2,"loaded":{"y":-2.8631591796875,"x":-1.6507368087768555,"z":-2.9429240226745607},"class":"knight","rig":"R6","minY":-2.897796630859375,"points":[{"age":0,"tip":{"y":0.73199462890625,"x":1.4991145133972169,"z":-2.9021623134613039}},{"age":0.10733333333333334,"tip":{"y":-2.798583984375,"x":-1.623660922050476,"z":-2.9886653423309328}},{"age":0.21466666666666668,"tip":{"y":-1.02215576171875,"x":0.02920323610305786,"z":-4.412130355834961}},{"age":0.322,"tip":{"y":2.8050537109375,"x":2.0687451362609865,"z":-3.4383225440979006}},{"age":0.42933333333333337,"tip":{"y":4.023223876953125,"x":1.4128129482269288,"z":2.4663825035095217}},{"age":0.5366666666666667,"tip":{"y":4.2513427734375,"x":2.39693546295166,"z":1.3230924606323243}},{"age":0.644,"tip":{"y":2.4154052734375,"x":3.8927409648895265,"z":-2.0761778354644777}}],"impact":{"y":-0.39971923828125,"x":0.4653327465057373,"z":-4.539106369018555},"maxStep":0.4386615753173828},{"maxReach":4.966396808624268,"combo":3,"loaded":{"y":0.775604248046875,"x":4.908161640167236,"z":-0.7407944202423096},"class":"knight","rig":"R6","minY":0.4903564453125,"points":[{"age":0,"tip":{"y":0.73199462890625,"x":1.4991145133972169,"z":-2.9021623134613039}},{"age":0.14466666666666667,"tip":{"y":0.7520751953125,"x":4.881978988647461,"z":-0.8485605716705322}},{"age":0.28933333333333335,"tip":{"y":0.790802001953125,"x":4.0336995124816898,"z":-2.6430375576019289}},{"age":0.434,"tip":{"y":0.8170166015625,"x":-2.9798245429992677,"z":-2.750828266143799}},{"age":0.5786666666666667,"tip":{"y":0.49871826171875,"x":-1.5594909191131592,"z":-3.908446788787842}},{"age":0.7233333333333333,"tip":{"y":1.57733154296875,"x":0.11816447973251343,"z":-4.1419148445129398}},{"age":0.868,"tip":{"y":2.557464599609375,"x":1.7086329460144044,"z":-3.4148812294006349}}],"impact":{"y":0.798431396484375,"x":0.4038277864456177,"z":-4.4144697189331059},"maxStep":0.5855147838592529},{"maxReach":4.416747093200684,"combo":1,"loaded":{"y":1.26904296875,"x":4.188800811767578,"z":-0.7055107355117798},"class":"dwarf","rig":"R6","minY":-2.31744384765625,"points":[{"age":0,"tip":{"y":0.74798583984375,"x":2.298231601715088,"z":-2.006641387939453}},{"age":0.13333333333333334,"tip":{"y":0.37274169921875,"x":3.767258405685425,"z":-2.18949031829834}},{"age":0.26666666666666669,"tip":{"y":2.107757568359375,"x":4.008201599121094,"z":0.17931202054023744}},{"age":0.4,"tip":{"y":0.222381591796875,"x":1.4825897216796876,"z":-3.724339246749878}},{"age":0.5333333333333333,"tip":{"y":-2.30877685546875,"x":0.8565494418144226,"z":-2.886054515838623}},{"age":0.6666666666666666,"tip":{"y":-1.4984130859375,"x":1.3995227813720704,"z":-3.3111701011657717}},{"age":0.8,"tip":{"y":0.31689453125,"x":2.8775877952575685,"z":-3.1316850185394289}}],"impact":{"y":-0.9591064453125,"x":1.1977107524871827,"z":-3.475191593170166},"maxStep":0.7460009455680847},{"maxReach":4.246280670166016,"combo":2,"loaded":{"y":1.69024658203125,"x":3.6930997371673586,"z":-0.9967796802520752},"class":"dwarf","rig":"R6","minY":-2.198486328125,"points":[{"age":0,"tip":{"y":0.74798583984375,"x":2.298231601715088,"z":-2.006641387939453}},{"age":0.11333333333333334,"tip":{"y":0.659332275390625,"x":3.7715516090393068,"z":-1.9509741067886353}},{"age":0.22666666666666669,"tip":{"y":2.743499755859375,"x":3.2387423515319826,"z":-0.42526358366012576}},{"age":0.34,"tip":{"y":3.15582275390625,"x":2.382500648498535,"z":-1.9408984184265137}},{"age":0.45333333333333339,"tip":{"y":-1.537933349609375,"x":2.1120448112487795,"z":-2.7786877155303957}},{"age":0.5666666666666667,"tip":{"y":-2.0731201171875,"x":1.96077299118042,"z":-2.520505905151367}},{"age":0.68,"tip":{"y":-0.1007080078125,"x":2.249281644821167,"z":-3.506920576095581}}],"impact":{"y":-0.906524658203125,"x":2.0798935890197756,"z":-3.046903133392334},"maxStep":0.48295098543167117},{"maxReach":4.445525646209717,"combo":3,"loaded":{"y":1.300506591796875,"x":4.19108247756958,"z":-1.0874431133270264},"class":"dwarf","rig":"R6","minY":-2.560638427734375,"points":[{"age":0,"tip":{"y":0.74798583984375,"x":2.298231601715088,"z":-2.006641387939453}},{"age":0.15333333333333336,"tip":{"y":0.560516357421875,"x":3.6807808876037599,"z":-2.465348243713379}},{"age":0.3066666666666667,"tip":{"y":1.9228515625,"x":4.25,"z":0.37907955050468447}},{"age":0.4600000000000001,"tip":{"y":2.630279541015625,"x":3.601120710372925,"z":-0.9231175184249878}},{"age":0.6133333333333334,"tip":{"y":-1.687896728515625,"x":-0.08862666040658951,"z":-3.3887534141540529}},{"age":0.7666666666666668,"tip":{"y":-2.244598388671875,"x":0.02343231439590454,"z":-3.082705020904541}},{"age":0.9200000000000002,"tip":{"y":0.371124267578125,"x":2.101620674133301,"z":-3.7137274742126467}}],"impact":{"y":-0.982086181640625,"x":0.23390595614910127,"z":-3.662262201309204},"maxStep":0.6115213632583618},{"maxReach":5.059069633483887,"combo":1,"loaded":{"y":4.805328369140625,"x":0.6228798031806946,"z":0.8409045338630676},"class":"knight","rig":"R15","minY":-2.175597906112671,"points":[{"age":0,"tip":{"y":0.696686327457428,"x":1.471251368522644,"z":-2.9162957668304445}},{"age":0.098,"tip":{"y":4.79083251953125,"x":0.6651840209960938,"z":0.8005824089050293}},{"age":0.196,"tip":{"y":1.9121406078338624,"x":0.7061150074005127,"z":-4.766418933868408}},{"age":0.294,"tip":{"y":-0.485595166683197,"x":-0.6076239347457886,"z":-4.920716285705566}},{"age":0.392,"tip":{"y":-2.148468017578125,"x":-2.2850372791290285,"z":-2.950835943222046}},{"age":0.49,"tip":{"y":-1.9382323026657105,"x":-2.26206374168396,"z":-2.904874801635742}},{"age":0.588,"tip":{"y":-1.6917418241500855,"x":-1.8968771696090699,"z":-3.2075042724609377}}],"impact":{"y":0.6568304896354675,"x":0.3009825646877289,"z":-5.014362335205078},"maxStep":0.6870157122612},{"maxReach":5.025119304656982,"combo":2,"loaded":{"y":-2.885345458984375,"x":-2.815337657928467,"z":-1.783308982849121},"class":"knight","rig":"R15","minY":-2.952972412109375,"points":[{"age":0,"tip":{"y":0.696686327457428,"x":1.471251368522644,"z":-2.9162957668304445}},{"age":0.10733333333333334,"tip":{"y":-2.815826416015625,"x":-2.7850186824798586,"z":-1.759434461593628}},{"age":0.21466666666666668,"tip":{"y":0.05224665254354477,"x":-0.305152952671051,"z":-4.986488342285156}},{"age":0.322,"tip":{"y":4.159913063049316,"x":2.0520238876342775,"z":-2.5823347568511965}},{"age":0.42933333333333337,"tip":{"y":4.75341796875,"x":0.33139845728874209,"z":1.354993224143982}},{"age":0.5366666666666667,"tip":{"y":4.922027587890625,"x":1.1932905912399293,"z":0.4613281786441803}},{"age":0.644,"tip":{"y":3.797729969024658,"x":2.635830879211426,"z":-2.0802013874053957}}],"impact":{"y":0.6568304896354675,"x":0.3009825646877289,"z":-5.014362335205078},"maxStep":0.5993819832801819},{"maxReach":4.867701053619385,"combo":3,"loaded":{"y":0.8033758997917175,"x":4.815293788909912,"z":-0.6897169947624207},"class":"knight","rig":"R15","minY":0.696686327457428,"points":[{"age":0,"tip":{"y":0.696686327457428,"x":1.471251368522644,"z":-2.9162957668304445}},{"age":0.14466666666666667,"tip":{"y":0.7875983119010925,"x":4.8252034187316898,"z":-0.6418123841285706}},{"age":0.28933333333333335,"tip":{"y":0.8033149838447571,"x":3.9810116291046144,"z":-2.566054344177246}},{"age":0.434,"tip":{"y":0.809814453125,"x":-3.030233383178711,"z":-2.8205995559692385}},{"age":0.5786666666666667,"tip":{"y":1.735779047012329,"x":-1.6295677423477173,"z":-3.9271790981292726}},{"age":0.7233333333333333,"tip":{"y":2.572754383087158,"x":0.1803169548511505,"z":-4.040962219238281}},{"age":0.868,"tip":{"y":3.3664863109588625,"x":1.547879695892334,"z":-3.1644084453582765}}],"impact":{"y":0.7940679788589478,"x":0.4036790430545807,"z":-4.3989338874816898},"maxStep":0.6038931012153626},{"maxReach":4.875616550445557,"combo":1,"loaded":{"y":2.578552007675171,"x":2.5898683071136476,"z":3.2804205417633058},"class":"dwarf","rig":"R15","minY":-2.218566656112671,"points":[{"age":0,"tip":{"y":0.712677538394928,"x":2.2703685760498049,"z":-2.0207748413085939}},{"age":0.13333333333333334,"tip":{"y":1.1969916820526124,"x":4.1262311935424809,"z":-1.8312106132507325}},{"age":0.26666666666666669,"tip":{"y":2.585174322128296,"x":2.4795775413513185,"z":3.6294703483581545}},{"age":0.4,"tip":{"y":2.1023569107055666,"x":3.3409535884857179,"z":-3.3127026557922365}},{"age":0.5333333333333333,"tip":{"y":-1.6439512968063355,"x":-2.1015424728393556,"z":-2.678039789199829}},{"age":0.6666666666666666,"tip":{"y":-1.0566402673721314,"x":-0.5397956967353821,"z":-4.2170562744140629}},{"age":0.8,"tip":{"y":-2.218566656112671,"x":-0.017557915300130845,"z":-2.9202802181243898}}],"impact":{"y":0.43008503317832949,"x":2.435065269470215,"z":-4.179688930511475},"maxStep":0.992162823677063},{"maxReach":4.9174299240112309,"combo":2,"loaded":{"y":-1.2749625444412232,"x":3.695044755935669,"z":-2.8282766342163088},"class":"dwarf","rig":"R15","minY":-3.120849132537842,"points":[{"age":0,"tip":{"y":0.712677538394928,"x":2.2703685760498049,"z":-2.0207748413085939}},{"age":0.11333333333333334,"tip":{"y":-0.8553770780563355,"x":-0.7116743326187134,"z":-1.7053625583648682}},{"age":0.22666666666666669,"tip":{"y":-0.9127189517021179,"x":4.382585525512695,"z":-2.098881959915161}},{"age":0.34,"tip":{"y":-2.557494640350342,"x":3.296241283416748,"z":-0.6539546847343445}},{"age":0.45333333333333339,"tip":{"y":1.6425482034683228,"x":1.2774837017059327,"z":-4.245593547821045}},{"age":0.5666666666666667,"tip":{"y":3.050048828125,"x":-1.2641477584838868,"z":-2.8308823108673097}},{"age":0.68,"tip":{"y":3.198638677597046,"x":-1.7295747995376588,"z":-0.038496240973472598}}],"impact":{"y":-1.7942500114440919,"x":1.1515674591064454,"z":-3.39762282371521},"maxStep":0.9605225324630737},{"maxReach":5.580532073974609,"combo":3,"loaded":{"y":1.5543209314346314,"x":0.16938701272010804,"z":2.87398099899292},"class":"dwarf","rig":"R15","minY":-1.4199515581130982,"points":[{"age":0,"tip":{"y":0.712677538394928,"x":2.2703685760498049,"z":-2.0207748413085939}},{"age":0.15333333333333336,"tip":{"y":1.888671875,"x":-1.845051884651184,"z":-1.9938781261444092}},{"age":0.3066666666666667,"tip":{"y":1.409667730331421,"x":0.7209746241569519,"z":3.0532219409942629}},{"age":0.4600000000000001,"tip":{"y":3.472503900527954,"x":1.5768555402755738,"z":-0.048222821205854419}},{"age":0.6133333333333334,"tip":{"y":-1.3145132064819337,"x":3.6136934757232668,"z":-4.193559646606445}},{"age":0.7666666666666668,"tip":{"y":1.0269783735275269,"x":4.8572516441345219,"z":-2.2040750980377199}},{"age":0.9200000000000002,"tip":{"y":1.9468085765838624,"x":4.863977909088135,"z":-1.217667818069458}}],"impact":{"y":-1.1718436479568482,"x":1.9606343507766724,"z":-5.218225002288818},"maxStep":0.9361533522605896}],"failures":[],"pass":true,"kind":"K0_MELEE_CURVES_NATIVE"}
+QA_END k0-melee-curves
+K0_ELF_BOW_NATIVE {"maxDegreesError":0.000015495374100282789,"checks":4890,"failures":[],"kind":"K0_ELF_BOW_NATIVE","pass":true,"maxNockError":0.000030519673600792888}
+QA_END k0-elf-bow
+K0_MAGE_STAFF_NATIVE {"minReleaseForward":0.9328643679618836,"checks":17087,"maxDegreesError":0.000038152233173605058,"kind":"K0_MAGE_STAFF_NATIVE","pass":true,"failures":[]}
+QA_END k0-mage-staff
+ELF_LATE_SHOT_NATIVE {"timeline":{"elf.marksman.heavy_draw":{"release":0.8,"snap":0.8499999999999901,"after":0.9325581395348818},"elf.marksman.crossfire":{"release":0.8,"snap":0.8499999999999901,"after":0.5138461538461479},"basic":{"release":0.8,"snap":0.8499999999999919,"after":0.9534210158586968},"elf.common.rapid":{"release":0.8,"snap":0.8499999999999901,"after":0.7999999999999647},"elf.marksman.grand_volley":{"release":0.8,"snap":0.8499999999999901,"after":0.5138461538461479},"elf.common.aimed":{"release":0.8,"snap":0.8499999999999901,"after":0.9388888888888871}},"failures":[],"pass":true,"checks":43}
+QA_END elf-late-shot-motion
+ELF_CONFIRMED_RELEASE {"passed":true,"checks":13}
+QA_END elf-confirmed-release
+RANGED_ACTION_POSES_NATIVE {"checks":158,"pass":true,"maxRedrawJumpDegrees":0.013970485888421536,"actions":132,"rigs":["R6","R15"]}
+QA_END ranged-action-poses
+HERO_PULSE_RHYTHM_NATIVE {"beamCounts":{"ally":[1,1,1],"caster":[1,1,1]},"failures":[],"pass":true,"checks":220}
+QA_END hero-pulse-rhythm
+HERO_SKILL_WINDUP_NATIVE {"styles":{"CrystalTips":9,"WardPetals":3,"WaterCurl":2,"SwordPoint":2,"RisingGrit":15,"BoreBrackets":4,"ShieldBrace":10,"GatheringFork":4,"SightDraw":14,"LeafDraw":12,"MortarBrace":5,"DrawnEdge":17,"AxeCoil":5,"HighDraw":2,"EmberCurl":7,"FuseCurl":4},"skills":115,"pass":true,"checks":1400}
+QA_END hero-skill-windup
+HERO_GUARD_CHAIN_NATIVE {"budget":{"self":{"beams":55,"faces":0,"particles":0,"glows":0},"ally":{"beams":38,"faces":0,"particles":0,"glows":0}},"failures":[],"pass":true,"checks":53}
+QA_END hero-guard-chain
+HERO_FINAL_BEAT_NATIVE {"skills":8,"pass":true,"checks":99}
+QA_END hero-final-beat
+HERO_GROUND_BEATS {"failures":[],"checks":103}
+QA_END hero-ground-beats
+HERO_SKILLS_NATIVE {"failures":[],"checks":244520,"rigs":["R6/knight","R6/dwarf","R6/elf","R6/mage","R15/knight","R15/dwarf","R15/elf","R15/mage"],"kind":"HERO_SKILLS_NATIVE","pass":true,"skills":256}
+QA_END hero-skills

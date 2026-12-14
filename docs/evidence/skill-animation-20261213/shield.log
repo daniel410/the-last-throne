@@ -1,0 +1,26 @@
+0.117.32
+SHIELD R6 knight.steel_knight.guardian_counter 0.5 -1.02 2.01 0.65  n -0.57
+SHIELD R6 knight.steel_knight.unyielding_front 0.5 0.14 0.83 0.06  n 0.51
+SHIELD R6 knight.paladin.dawn_burst 0.5 -0.43 0.86 -2.02  n 0.53
+SHIELD R6 knight.paladin.guardian_slash 0.5 -1.20 1.39 -1.12  n 0.03
+SHIELD R6 knight.paladin.valiant_advance 0.5 -0.06 1.17 0.52  n -0.02
+SHIELD R6 knight.paladin.oath_of_dawn 0.5 -0.02 1.06 -0.39  n 0.90
+SHIELD R15 knight.steel_knight.guardian_counter 0.5 -0.25 2.13 1.78  n -0.55
+SHIELD R15 knight.steel_knight.unyielding_front 0.5 0.90 1.06 0.65  n 0.52
+SHIELD R15 knight.paladin.dawn_burst 0.5 -0.12 1.51 -2.19  n 0.51
+SHIELD R15 knight.paladin.guardian_slash 0.5 -0.25 2.12 -1.19  n 0.09
+SHIELD R15 knight.paladin.valiant_advance 0.5 0.52 1.29 1.63  n 0.00
+SHIELD R15 knight.paladin.oath_of_dawn 0.5 0.39 1.78 -0.08  n 0.90
+0.117.33
+SHIELD R6 knight.steel_knight.guardian_counter 0.5 -0.75 0.30 -1.21  n 0.81
+SHIELD R6 knight.steel_knight.unyielding_front 0.5 -0.82 0.15 -1.07  n 0.81
+SHIELD R6 knight.paladin.dawn_burst 0.5 -0.37 0.25 -1.79  n 0.81
+SHIELD R6 knight.paladin.guardian_slash 0.5 -0.37 0.29 -1.46  n 0.81
+SHIELD R6 knight.paladin.valiant_advance 0.5 -0.84 0.10 -1.08  n 0.81
+SHIELD R6 knight.paladin.oath_of_dawn 0.5 -0.87 0.14 -1.40  n 0.81
+SHIELD R15 knight.steel_knight.guardian_counter 0.5 -0.13 0.59 -1.04  n 0.81
+SHIELD R15 knight.steel_knight.unyielding_front 0.5 -0.25 0.53 -1.05  n 0.81
+SHIELD R15 knight.paladin.dawn_burst 0.5 0.10 0.66 -1.99  n 0.81
+SHIELD R15 knight.paladin.guardian_slash 0.5 0.28 0.76 -1.69  n 0.81
+SHIELD R15 knight.paladin.valiant_advance 0.5 -0.31 0.44 -0.95  n 0.81
+SHIELD R15 knight.paladin.oath_of_dawn 0.5 -0.39 0.59 -1.58  n 0.81

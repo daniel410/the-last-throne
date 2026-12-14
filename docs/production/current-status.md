@@ -4,7 +4,7 @@
 
 | 확인 범위 | 상태 | 근거 |
 | --- | --- | --- |
-| 최신 고정 빌드 | 0.117.32에서 기사·드워프 기본 3연격의 연결과 중단 후 복귀를 조정했다. | [Studio 비교·회귀 검사](../evidence/melee-combo-flow-20261213/README.md) · [빌드 명세](../evidence/melee-combo-flow-20261213/build.json) |
+| 최신 고정 빌드 | 0.117.34에서 네 직업 스킬의 준비·발동·회수 동작과 냉기 효과를 조정했다. | [Studio 전후 비교·회귀 검사](../evidence/skill-animation-20261213/README.md) · [빌드 명세](../evidence/skill-animation-20261213/build.json) |
 | 최신 비공개 게시 | 0.117.26, 로비 127·배틀 52. 두 게시 버전의 스크립트를 고정 빌드와 대조했다. | [게시와 스크립트 검증](../evidence/release-0.117.26-20261130/README.md) |
 | Roblox Player의 로비 진입 검증 기록 | 0.115.33에서 Dawnspire 입장과 기존 영웅 표시를 확인했다. | [해당 Player 확인](../evidence/release-0.115.33-20261121/README.md) |
 

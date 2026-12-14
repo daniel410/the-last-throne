@@ -47,6 +47,28 @@ print("SKILL_COMPILE_PASS")"""
         yield "end,debug.traceback)"
         yield f'if not ok then print("QA_FAIL {name}",err) else print("QA_END {name}") end end'
 
+def verify(output):
+    lines = output.splitlines()
+    if "SKILL_COMPILE_PASS" not in lines:
+        raise SystemExit("Missing compilation result")
+    # A suite may report failures without throwing or setting a pass flag.
+    # Require an actual report for each suite, including return-only checks.
+    cursor = lines.index("SKILL_COMPILE_PASS") + 1
+    for name in suites:
+        try:
+            end = lines.index(f"QA_END {name}", cursor)
+        except ValueError:
+            raise SystemExit(f"Incomplete Studio checks for {name}") from None
+        reports = [json.loads(line.split(" ", 1)[1]) for line in lines[cursor:end]
+                   if line.partition(" ")[2].startswith("{")]
+        if len(reports) != 1:
+            raise SystemExit(f"Expected one Studio report for {name}")
+        report = reports[0]
+        if report.get("pass") is False or report.get("passed") is False or report.get("failures"):
+            raise SystemExit(f"Failed Studio checks for {name}")
+        cursor = end + 1
+
+
 if __name__ == "__main__":
     version = (ROOT / "VERSION").read_text().strip()
     place = ROOT / f"builds/{version}/TheLastThrone-{version}.rbxlx"
@@ -57,8 +79,4 @@ if __name__ == "__main__":
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     print(result.stdout, end="")
     result.check_returncode()
-    lines = result.stdout.splitlines()
-    if "SKILL_COMPILE_PASS" not in lines or any(f"QA_END {name}" not in lines for name in suites):
-        raise SystemExit("Incomplete Studio checks")
-    if '"pass":false' in result.stdout:
-        raise SystemExit("Failed Studio checks")
+    verify(result.stdout)
