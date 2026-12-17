@@ -7,6 +7,7 @@ local TweenService = game:GetService("TweenService")
 local EquipmentAssets = require(script.Parent.EquipmentAssetLoading)
 local Workspace = game:GetService("Workspace")
 local Config = require(game:GetService("ReplicatedStorage").Shared.K0Config)
+local AttackFacing = require(script.Parent.AttackFacing)
 local AdvancedMotion = require(script.Parent.AdvancedSkillMotion)
 local WeightShift = require(script.Parent.MeleeWeightShift)
 local MeleeMotion = require(script.Parent.K0MeleeMotion)
@@ -31,6 +32,11 @@ local VFXStyle = require(script.Parent.CombatVFXStyle)
 local VFXPalette = require(game.ReplicatedStorage.Shared.CombatVFXPalette)
 local Visual = {}
 local seenHeroEffects = setmetatable({}, {__mode="k"})
+local castWindups = {}
+for _, classId in {"elf","mage"} do
+ for _, d in Config.Skills[classId] do castWindups[d.id]=d.windup end
+end
+local castTurns=setmetatable({}, {__mode="k"})
 local commonDefinitions = {}
 for _, list in pairs(Config.Skills) do for _, d in ipairs(list) do if not d.advanced then commonDefinitions[d.id] = d end end end
 local SideDiveMotion = require(script.Parent.K0SideDiveMotion)
@@ -394,13 +400,49 @@ function Visual.overheadSpinAngle(startedAt, now)
 	return 2 * math.pi * math.clamp((now - startedAt) / overheadSmash.windup, 0, 1)
 end
 
--- The visible hop lands at the server's configured hit window. It does not
--- move the HumanoidRootPart or change server combat geometry.
-function Visual.groundSlamLift(phase, startedAt, now)
-	if (phase ~= "Windup" and phase ~= "Active") or type(startedAt) ~= "number" then return 0 end
-	local landing = groundSlam.windup + (groundSlam.hitDelay or 0)
-	local progress = math.clamp((now - startedAt) / landing, 0, 1)
-	return 1.1 * math.sin(math.pi * progress)
+-- AttackFacing locks the accepted direction immediately. Carry the previous
+-- running heading on the visual joint for just the start of a ranged windup.
+local function easeCastTurn(character,mode,skillId,motion,now)
+ local root=character:FindFirstChild("HumanoidRootPart")
+ if not root then return end
+ local turn=castTurns[character]
+ if mode=="Idle" then
+  turn=turn or {}
+  turn.active=false
+  turn.yaw=nil
+  turn.look=root.CFrame.LookVector
+  turn.at=now
+  castTurns[character]=turn
+  return
+ end
+ local windup=castWindups[skillId]
+ local started=character:GetAttribute("K0AttackStartedAt")
+ if mode~="Attack" or not windup or not turn or not motion or type(started)~="number"
+  or math.abs(started-turn.at)>.12 then
+  castTurns[character]=nil
+  return
+ end
+ local u=math.clamp((now-started)/math.min(.16,windup*.58),0,1)
+ if u>=1 then
+  castTurns[character]=nil
+  if turn.active then motion.root=CFrame.identity end
+  return
+ end
+ -- The local facing controller can run later in this same PreSimulation.
+ -- Resolve both against its accepted heading on the very first frame.
+ local player=Players.LocalPlayer
+ local direction=player and character==player.Character and AttackFacing.direction(character)
+ local facing=direction and CFrame.lookAt(Vector3.zero,direction) or root.CFrame
+ local look=facing:VectorToObjectSpace(turn.look)
+ local yaw=math.atan2(-look.X,-look.Z)
+ -- A replicated heading can drift across the +/-pi seam during a reversal.
+ -- Stay on the same arc before scaling the angle by the remaining windup.
+ if turn.yaw then yaw=turn.yaw+(yaw-turn.yaw+math.pi)%(2*math.pi)-math.pi end
+ turn.yaw=yaw
+ if turn.active or math.abs(yaw)>.025 then
+  turn.active=true
+  motion.root=CFrame.Angles(0,yaw*(1-u*u*(3-2*u)),0)
+ end
 end
 
 -- Avatar arms are presentation-only. PreSimulation runs after animation
@@ -418,7 +460,8 @@ function Visual.renderArms(character, dt, now)
 	local bowPose=BowMotion.forCharacter(character,now or Workspace:GetServerTimeNow())
 	local magePose=character and MageMotion.forCharacter(character,now or Workspace:GetServerTimeNow())
 	motion=motion or bowPose or magePose
-	if classId == "elf" then phase = Visual.bowPhase(character, phase, now or Workspace:GetServerTimeNow()) end
+ if classId=="elf" or classId=="mage" then easeCastTurn(character,mode,skillId,motion,now) end
+ if classId == "elf" then phase = Visual.bowPhase(character, phase, now or Workspace:GetServerTimeNow()) end
 	local right, left, rightElbow, torso, rightHipPose, rightKneePose, leftHipPose, leftKneePose
 	local elapsed = type(dt) == "number" and dt == dt and dt > 0 and dt < math.huge and math.min(dt, 0.1) or 1 / 60
 	local usesIK = updateElfIK(character, mode, phase, elapsed,bowPose)
@@ -586,7 +629,6 @@ function Visual.renderArms(character, dt, now)
 	local lowerTorso = character:FindFirstChild("LowerTorso")
 	local rootPart = character:FindFirstChild("HumanoidRootPart")
 	local rootJoint = lowerTorso and lowerTorso:FindFirstChild("Root") or (rootPart and rootPart:FindFirstChild("RootJoint"))
-	local slamming = classId == "dwarf" and mode == "Attack" and skillId == "dwarf.common.ground"
 	if rootJoint and (rootJoint:IsA("Motor6D") or rootJoint:IsA("AnimationConstraint")) then
 		if motion and motion.root and lowerTorso then
 			local basis = rootJoint.C0.Rotation
@@ -597,13 +639,6 @@ function Visual.renderArms(character, dt, now)
 			-- Roll the visual rig, leaving the authoritative physics root upright.
 			local basis = rootJoint.C0.Rotation
 			local pose = basis:Inverse() * sideDive.root * basis
-			rootJoint.Transform = pose
-			armPoses[rootJoint] = { pose = pose, returning = 0 }
-			groundSlamJoints[rootJoint] = true
-		elseif slamming then
-			local lift = Visual.groundSlamLift(phase, character:GetAttribute("K0SkillStartedAt"), now)
-			local basis = rootJoint.C0.Rotation
-			local pose = basis:Inverse() * CFrame.new(0, lift, 0) * basis
 			rootJoint.Transform = pose
 			armPoses[rootJoint] = { pose = pose, returning = 0 }
 			groundSlamJoints[rootJoint] = true
@@ -625,7 +660,7 @@ function Visual.renderArms(character, dt, now)
 				local basis = rootJoint.C0.Rotation
 				rootPose = basis:Inverse() * rootPose * basis
 			end
-			if not slamming and not rolling then apply(rootJoint, rootPose) end
+			if not rolling then apply(rootJoint, rootPose) end
 		end
 	end
 	local function applyLeg(side, pose, kneePose)

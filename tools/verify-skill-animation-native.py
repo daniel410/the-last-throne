@@ -7,12 +7,13 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 modules = (
     "AdvancedSkillMotion", "K0MeleeMotion", "MeleeWeightShift", "K0MageMotion",
-    "K0BowMotion", "RangedActionPoses", "HeroVFX",
+    "K0BowMotion", "RangedActionPoses", "HeroVFX", "K0SwordVisual", "AttackFacing",
 )
 suites = (
     "element-vfx", "hero-weapon-releases", "hero-directional-releases",
     "hero-contact-weight", "hero-ultimate-finish", "frost-readability",
     "hero-crossed-releases", "hero-cast-shapes", "hero-weighted-releases",
+    "skill-play", "cast-facing", "k0-skill-animation", "dwarf-natural-grip",
     "skill-animation", "melee-action-beats", "dwarf-recovery",
     "hero-skill-sockets", "shield-bash-leading", "k0-melee-curves",
     "k0-elf-bow", "k0-mage-staff", "elf-late-shot-motion",

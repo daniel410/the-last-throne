@@ -178,7 +178,11 @@ function Motion.sample(classId, combo, age, entry, entrySlope, skillId, rigType,
   result.root=CFrame.new(0,sampleAxis(clip.rootLift,time),0)
  end
  if classId=="knight" and skillId=="knight.common.whirlwind" then
-  local turn=math.clamp((age-w)/a,0,1)
+  -- Ease into the turn during anticipation and coast into recovery.
+  -- At 30 Hz a linear spin confined to Active skipped 67 degrees per frame.
+  local lead,follow=w*.52,r*.4
+  local u=math.clamp((age-w+lead)/(lead+a+follow),0,1)
+  local turn=u*u*(3-2*u)
   result.root=CFrame.Angles(0,-2*math.pi*turn,0)
  end
  return result
@@ -283,6 +287,57 @@ local function join(record,d,clip,age)
  return pose
 end
 
+-- The imported combo crosses behind the back after the first contact.
+-- For the two single impacts keep the head in front through the low catch.
+local function axePose(chest,arm,bend,grip,free,brace)
+ local key=table.clone(rest.dwarf)
+ key.torso=chest
+ key.neck=chest*-.58
+ key.right=arm
+ key.elbow=angles(bend)
+ key.weapon=angles(grip)
+ key.left=free
+ key.leftElbow=angles(brace)
+ return key
+end
+
+local gather=axePose(angles(3,-9,3),angles(53,5,19),34,-66,angles(45,-23,-14),35)
+local high=axePose(angles(10,-11,3),angles(122,19,8),28,-128,angles(90,-35,-9),28)
+local drive=axePose(angles(-6,3,0),angles(93,0,-4),19,-128,angles(63,-19,-14),22)
+local catch=axePose(angles(-25,15,-4),angles(69,0,-9),9,-128,angles(7,9,-24),19)
+local land=axePose(angles(-30,10,-3),angles(68,0,-7),7,-128,angles(23,-18,-19),27)
+local lift=axePose(angles(-9,7,-3),angles(42,-3,4),18,-81,angles(16,-8,-8),24)
+local function dwarfStrike(record,d,age)
+ local slam=record.skillId=="dwarf.common.ground"
+ local contact=d.windup+d.hitDelay
+ local ending=d.windup+d.active
+ local total=ending+d.recovery
+ if not record.strike then
+  local loaded=contact*(slam and .55 or .68)
+  record.strike={
+   keys={record.entry,gather,high,drive,slam and land or catch,lift,rest.dwarf},
+   times={0,loaded*.47,loaded,contact-(slam and .091 or .105),contact+.034,ending+d.recovery*.38,total},
+   loaded=loaded,
+  }
+ end
+ local track=record.strike
+ local pose=frame(track.keys,track.times,age,record.entrySlope)
+ local function blend(u)
+  u=math.clamp(u,0,1)
+  return u*u*(3-2*u)
+ end
+ local grip=82/110
+ pose.axeStrikeTurn=(record.entryTurn+(grip-record.entryTurn)*blend(age/track.loaded))
+  *(1-blend((age-ending)/d.recovery))
+ pose.cutting=age>=contact-.11 and age<=ending
+ if slam then
+  -- Lift the rig only. One ballistic arc replaces the midair hold.
+  local u=math.clamp(age/contact,0,1)
+  pose.root=CFrame.new(0,4*1.16*u*(1-u),0)
+ end
+ return pose
+end
+
 -- Continue from the last accepted action's evaluated pose, including a new
 -- attack accepted during recovery. A late observer needs no frame history to
 -- reproduce an isolated strike, and playback never accumulates frame delta.
@@ -290,19 +345,8 @@ local function presentation(record, now)
  local d,clip=definitionFor(record.classId,record.combo,record.skillId)
  local total=d.windup+d.active+d.recovery
  local age=(now-record.started)*(record.rate or 1)
- if record.skillId=="dwarf.common.overhead" and age>=d.windup+d.active then
-  -- Retain the authored impact. Return directly from the low follow pose
-  -- instead of replaying the source shoulder's extra rotation.
-  local start=d.windup+d.active
-  if not record.recovery then
-   local follow=Motion.sample("dwarf",1,start,nil,nil,record.skillId,record.rigType)
-   record.recovery={follow.angles,rest.dwarf}
-  end
-  local pose=frame(record.recovery,{start,total},age)
-  local u=math.clamp((age-start)/d.recovery,0,1)
-  pose.axeStrikeTurn=1-u*u*(3-2*u)
-  pose.cutting=age<=start
-  return pose
+ if record.skillId=="dwarf.common.overhead" or record.skillId=="dwarf.common.ground" then
+  return dwarfStrike(record,d,age)
  end
  if not record.skillId and carries[record.classId] and carries[record.classId][record.combo] then
   local pose=recovery(record,d,total,age) or (record.chained and join(record,d,clip,age))
