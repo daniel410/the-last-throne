@@ -54,7 +54,7 @@ local rows={
  Lich={'caster','soulStaff',20,11,.35,18},
  LichSovereign={'controller','soulStaff',21,12,.4,22},
  DreadCommander={'commander','greatsword',6,0,.35,22},
- Veyr={'controller','soulStaff',18,8,.45,28},
+ Veyr={'commander','soulStaff',8,0,.45,28},
 }
 local bossKinds={Warlord=true,GoblinKing=true,KingOgre=true,EnragedWarlord=true,KingShaman=true,
  AncientHollowbark=true,HollowbarkSovereign=true,VenomcoilKing=true,WidowQueen=true,
@@ -107,7 +107,7 @@ function P.get(kind)
 end
 function P.resolve(kind,base,difficulty,healthRatio)
  local profile=P.get(kind);if not profile then return copy(base)end
- local d=copy(base);local mode=P.mode(difficulty);local weapon=weaponShapes[profile.weapon]
+ local d=copy(base);local mode=P.mode(difficulty);local weapon=weaponShapes[kind=='Veyr' and 'greatsword' or profile.weapon]
  d.weapon=profile.weapon;d.combatProfileVersion=P.version
  d.phase=Mechanics.phase(kind,healthRatio)
  d.name=names[d.id]or d.name

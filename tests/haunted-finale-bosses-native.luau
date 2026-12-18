@@ -65,6 +65,7 @@ check(math.abs(royal.TdMonsterVisual.Skin.Position.Y - royal.TdMonsterVisual.Ski
 
 local veyrMotion = assert(motion.bind(veyr))
 check(veyrMotion.weaponFX.part == veyr.TdMonsterVisual.ArmL and #veyrMotion.weaponFX.shards == 3, "Veyr charge follows the real staff")
+check((veyrMotion.weaponFX.a.WorldPosition - veyr.TdMonsterVisual.ArmL.EnemyCastSocket.WorldPosition).Magnitude < .001, "Veyr's replicated casting socket matches the animated staff's tip")
 for _, health in ipairs({1, .6, .2}) do
 	for _, attack in ipairs(patterns.get("Veyr").attacks) do
 		local resolved = profiles.resolve("Veyr", attack, "Easy", health)

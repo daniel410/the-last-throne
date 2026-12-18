@@ -1,6 +1,7 @@
 -- Derived solid geometry and sockets on the existing TD originals. No asset IDs or collision changes.
 local Profiles=require(game:GetService('ReplicatedStorage').Shared.EnemyPatterns)
 local BladeRigs = require(game.ReplicatedStorage.Shared.BladeMonsterRigs)
+local HauntedRigs = require(game.ReplicatedStorage.Shared.HauntedGraveyardRigs)
 local Details={version=2}
 local colors={arcane=Color3.fromRGB(178,105,255),frost=Color3.fromRGB(115,227,253),fire=Color3.fromRGB(255,136,56),venom=Color3.fromRGB(158,208,74),web=Color3.fromRGB(206,174,234),soul=Color3.fromRGB(96,218,170),shadow=Color3.fromRGB(181,110,235),physical=Color3.fromRGB(185,144,77)}
 local casters={Shaman=true,KingShaman=true,IceElf=true,QueenIceElf=true,VolcanoShaman=true,KingVolcanoShaman=true,Lich=true,LichSovereign=true}
@@ -36,7 +37,14 @@ function Details.attach(rig,kind,visual,footOffset,height)
    for _,side in ipairs({-1,1})do piece('FocusProng','WedgePart',Vector3.new(.025,.12,.04)*height,tip*CFrame.new(side*height*.055,-height*.015,0)*CFrame.Angles(0,0,-side*.25),Enum.Material.Metal,staff)end
   end
  end
- local cast=Instance.new('Attachment');cast.Name='EnemyCastSocket';cast.Position=Vector3.new(height*.18,height*.15,-height*.22);cast.Parent=torso
+ local cast=Instance.new('Attachment');cast.Name='EnemyCastSocket'
+ local staff=kind=='Veyr' and visual:FindFirstChild(HauntedRigs.LichSovereign.weaponArm)
+ if staff then
+  cast.Position=staff.Size*Vector3.new(table.unpack(HauntedRigs.LichSovereign.socket.tip))
+  cast.Parent=staff
+ else
+  cast.Position=Vector3.new(height*.18,height*.15,-height*.22);cast.Parent=torso
+ end
  rig:SetAttribute('EnemyModelDetailVersion',Details.version)
  folder.Parent=visual;return folder
 end
