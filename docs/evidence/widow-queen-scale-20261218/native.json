@@ -1,0 +1,24 @@
+{
+  "scale": {
+    "afterWidth": 15.547999382019043,
+    "beforeWidth": 11.960000038146973,
+    "beforeHeight": 3.771331244240279,
+    "afterHeight": 4.902730617512362
+  },
+  "checks": 12107,
+  "cases": 28,
+  "widowQueenAtStoryScale": [
+    {
+      "gravityOffsetError": 0,
+      "kind": "WidowQueen",
+      "multiplier": 1.69,
+      "welds": 2
+    },
+    {
+      "height": 4.902730617512362,
+      "kind": "WidowQueen",
+      "multiplier": 1.69,
+      "bodyOffsetError": 0
+    }
+  ]
+}
