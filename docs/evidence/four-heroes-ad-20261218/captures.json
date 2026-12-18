@@ -1,0 +1,118 @@
+{
+  "task": "AD-20S-20261218",
+  "build": "0.117.38",
+  "sourceCommit": "f0ac7e4ffda2fb6c761414329f85388499d97762",
+  "buildSha256": "4548049e398cd2ab55221d953abac89e036e23ce3c62c7e6ceae77b0b9ee8184",
+  "bgm": {
+    "assetId": 108283995084441,
+    "sourceSha256": "ad8e21d617f90b042978bfe6992c7c0ff3d59dfa1b8ecf9888d8ab7c3bad0900",
+    "inSeconds": 42.565,
+    "outSeconds": 62.565
+  },
+  "studioCaptures": [
+    {
+      "shot": "InfernoOverlord",
+      "recordingId": "wob-50629000275",
+      "localFile": "inferno.mp4",
+      "sha256": "ae0d84b094e7c9d6ccfbe151f1480eda962cf1655ed123acd816edf544fbdbe4"
+    },
+    {
+      "shot": "Knight at the portal",
+      "recordingId": "wob-50629000278",
+      "localFile": "portal.mp4",
+      "sha256": "1e188bd406f3a9e63ddd646201f1a29e064f02641d5d4fdc64f6f7469a91e516"
+    },
+    {
+      "shot": "Dwarf",
+      "recordingId": "wob-50629000267",
+      "localFile": "drun.mp4",
+      "sha256": "a218f4c067fa7a72ca60a7bea4020a55129085350564eadeec9bcda7ba0f97b1"
+    },
+    {
+      "shot": "Elf Archer",
+      "recordingId": "wob-50629000268",
+      "localFile": "erun.mp4",
+      "sha256": "ba2a75d36fe00b5419b5027a9442a96470fb4ec09fbff805b586f5766ec7dc1c"
+    },
+    {
+      "shot": "Knight",
+      "recordingId": "wob-50629000277",
+      "localFile": "krun.mp4",
+      "sha256": "77853438f641b73148a4951e1b0fa481e1bf471d9fabeee5fd73b54220b08cf5"
+    },
+    {
+      "shot": "Mage",
+      "recordingId": "wob-50629000272",
+      "localFile": "mrun.mp4",
+      "sha256": "b3b310a8d636a6cf0a424c6d8ac12f7cc1cc074342aa5e99f0f2189a4c7b93aa"
+    },
+    {
+      "shot": "Dwarf vs Ogre",
+      "recordingId": "wob-50629000265",
+      "localFile": "dwarf.mp4",
+      "sha256": "58a08875050d8b69d5de254dfc8f97b557c894df336910b7101813d11433a567"
+    },
+    {
+      "shot": "Dwarf vs Ogre",
+      "recordingId": "wob-50629000266",
+      "localFile": "dwarf2.mp4",
+      "sha256": "30fbaa6064cf2b6b2e1b04c60b4eeabd883ae9dc704ed8c72fb513666bd3e777"
+    },
+    {
+      "shot": "Elf Archer vs QueenIceElf (portrait)",
+      "recordingId": "wob-50629000269",
+      "localFile": "elf2.mp4",
+      "sha256": "a1031a1b550ffdcb47577c5af47864f540ec73c77ea787633d5469ae23a45ee2"
+    },
+    {
+      "shot": "Elf Archer vs QueenIceElf",
+      "recordingId": "wob-50629000271",
+      "localFile": "elfB.mp4",
+      "sha256": "c6ee65602aec88034db84f8727bd74f4f3dd2de45d8a4c35c9b70c6fc07b2a96"
+    },
+    {
+      "shot": "Knight vs SkeletonKnight",
+      "recordingId": "wob-50629000279",
+      "localFile": "knight2.mp4",
+      "sha256": "5d78da15f204c0ae4f647a6d61d108b612ac2ea212673cee911206a88ae64352"
+    },
+    {
+      "shot": "Knight vs SkeletonKnight",
+      "recordingId": "wob-50629000281",
+      "localFile": "skeleton.mp4",
+      "sha256": "4c26c43b413aee751d4dfcc2cafe3de734e9f10b1920da6f13fe13adcc4e8d4e"
+    },
+    {
+      "shot": "Mage vs InfernoOverlord",
+      "recordingId": "wob-50629000274",
+      "localFile": "mage3.mp4",
+      "sha256": "5a3409b0ea51f8d0d079c87ca731a472e0f4d60c5c18a468fa78f605068574b4"
+    },
+    {
+      "shot": "Mage vs InfernoOverlord",
+      "recordingId": "wob-50629000276",
+      "localFile": "final.mp4",
+      "sha256": "0d9079b4131c0f0a1d178b364cd707f92ddbe004bc5f0c6385c94dbb4a353df8"
+    }
+  ],
+  "exports": [
+    {
+      "file": "assets/marketing/trailer-20s-v1/The-Last-Throne-16x9.mp4",
+      "width": 1920,
+      "height": 1080,
+      "frames": 600,
+      "fps": 30,
+      "durationSeconds": 20.0,
+      "sha256": "6369b4d0fb884278b6cb48fa04b94cfafc92fed4f9a64e82d830cb93b1c09a2a"
+    },
+    {
+      "file": "assets/marketing/trailer-20s-v1/The-Last-Throne-9x16.mp4",
+      "width": 1080,
+      "height": 1920,
+      "frames": 600,
+      "fps": 30,
+      "durationSeconds": 20.0,
+      "sha256": "02b148e977f169430048f5c94ddb0e6150c467ce039f6b03f1313bb021650cd2"
+    }
+  ]
+}
