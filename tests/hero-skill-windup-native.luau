@@ -1,7 +1,7 @@
 assert(game.PlaceId==0 and #game.Players:GetPlayers()==0,"isolated Studio fixture required")
 local Client=game.StarterPlayer.StarterPlayerScripts.Client
 local Config=require(game.ReplicatedStorage.Shared.K0Config)
-local Presentation=require(game.ReplicatedStorage.Shared.SkillPresentation)
+local Preparation=require(Client.SkillPreparation)
 local Visual=require(Client.AdvancedSkillVisual)
 local FX=require(Client.HeroVFX)
 local Motion=require(Client.AdvancedSkillMotion)
@@ -29,15 +29,31 @@ local function begin(d)
  character:SetAttribute("K0SkillId",d.id)
  character:SetAttribute("K0State","Attack")
  local now=workspace:GetServerTimeNow()
- return now-d.windup*.45
+ return now-Preparation.byId[d.id].duration*.35
 end
 
 for _,classId in ipairs({"knight","dwarf","elf","mage"}) do
  for _,d in ipairs(Config.Skills[classId]) do
-  if d.advanced and d.id~="mage_wind_lance" then
+  local plan=assert(Preparation.byId[d.id])
+  local start=CFrame.Angles(.1,.2,.3)
+  local chest=Preparation.pose(plan,plan.duration*.52,start,start)
+  check(chest~=start and plan.duration>0,d.id.." anticipation")
+  for _,time in {0,plan.duration,d.windup+(d.hitDelay or 0)} do
+   local upper,arm=Preparation.pose(plan,time,start,start)
+   check(upper==start and arm==start,d.id.." preserves grip at release")
+  end
+  if plan.style=="MortarBrace" then
+   local launch=d.windup+(d.hitDelay or 0)-FX.groundLead(d)
+   for i=1,d.pulses do
+    local at=launch+(i-1)*d.interval
+    local before=Motion.sample(classId,d,at-.001,Enum.HumanoidRigType.R15)
+    local after=Motion.sample(classId,d,at+.06,Enum.HumanoidRigType.R15)
+    check(after.angles.leftElbow.X<before.angles.leftElbow.X-10,d.id.." recoil at launch "..i)
+   end
+  end
+  if d.id~="mage_wind_lance" then
    local started=begin(d)
-   local profile=Presentation.get(d)
-   local cue=assert(FX.windup(character,d,profile.motion,profile.effect,root.Position,seq,started,socket),d.id)
+   local cue=assert(FX.windup(character,d,root.Position,seq,started,socket),d.id)
    local style=cue:GetAttribute("Style")
    report.styles[style]=(report.styles[style] or 0)+1
    report.skills+=1
@@ -54,7 +70,7 @@ for _,classId in ipairs({"knight","dwarf","elf","mage"}) do
    check(beams>=2 and beams<=6,d.id.." beam budget")
    local beam=cue:FindFirstChildWhichIsA("Beam",true)
    local point=beam.Attachment0.WorldPosition
-   local sample=started+d.windup*.6
+   local sample=started+Preparation.byId[d.id].duration*.75
    FX.step(sample)
    local beforeMove=beam.Attachment0.WorldPosition
    check((beforeMove-point).Magnitude>.01,d.id.." animates")
@@ -92,9 +108,8 @@ check(workspace:FindFirstChild("HeroSkillWindup")==nil,"delayed packet cannot re
 FX.clear()
 
 started=begin(d)
-local profile=Presentation.get(d)
 character:SetAttribute("K0AttackSeq",seq-1)
-local unreplicated=assert(FX.windup(character,d,profile.motion,profile.effect,origin,seq,started,socket))
+local unreplicated=assert(FX.windup(character,d,origin,seq,started,socket))
 check(unreplicated.Parent~=nil,"preparation tolerates attribute replication after the event")
 character:SetAttribute("K0AttackSeq",seq)
 FX.step(started+d.windup*.55)
@@ -103,6 +118,16 @@ character:SetAttribute("K0AttackSeq",seq+1)
 FX.step(started+d.windup*.6)
 check(unreplicated.Parent==nil,"a newer action clears the effect")
 
+-- A cancellation can be the first state replicated for this sequence.
+started=begin(d)
+character:SetAttribute("K0AttackSeq",seq-1)
+local cancelled=assert(FX.windup(character,d,origin,seq,started,socket))
+character:SetAttribute("K0AttackSeq",seq)
+character:SetAttribute("K0State","Dodge")
+character:SetAttribute("K0SkillId",nil)
+FX.step(started+d.windup*.5)
+check(cancelled.Parent==nil,"cancellation beats replication")
+check(report.skills==127,"one dedicated wind renderer")
 local hand=Instance.new("Part")
 hand.Name="RightHand"
 hand.Anchored=true

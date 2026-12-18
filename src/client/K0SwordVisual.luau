@@ -28,6 +28,9 @@ local HitFeedback = require(script.Parent.K0PlayerHitFeedback)
 local CombatAudio = require(script.Parent.K0CombatAudio)
 local HitStop = require(script.Parent.K0HitStop)
 local HeroVFX = require(script.Parent.HeroVFX)
+local Geometry = require(script.Parent.SkillEffectGeometry)
+local Preparation = require(script.Parent.SkillPreparation)
+local seenPreparations = setmetatable({}, {__mode="k"})
 local VFXStyle = require(script.Parent.CombatVFXStyle)
 local VFXPalette = require(game.ReplicatedStorage.Shared.CombatVFXPalette)
 local Visual = {}
@@ -120,7 +123,7 @@ local function meleeEffect(model, joint, classId)
 	VFXStyle.trail(trail,'weapon')
 	trail.Enabled = false
 	trail.Parent = blade
-	local effect = { joint = joint, blade = blade, trail = trail }
+	local effect = { joint = joint, blade = blade, trail = trail, baseColor = trail.Color, baseLife = trail.Lifetime }
 	effects[model] = effect
 	return effect
 end
@@ -591,6 +594,10 @@ function Visual.renderArms(character, dt, now)
             WeightShift.apply(motion, classId, skillId, character:GetAttribute("K0Combo"), (now-began)*rate)
         end
 		right, left, rightElbow, torso = motion.right, motion.left, motion.elbow, motion.torso
+        local plan = mode=="Attack" and Preparation.byId[skillId]
+        if plan and type(began)=="number" then
+            torso,left = Preparation.pose(plan,now-began,torso,left)
+        end
 		local humanoid = character:FindFirstChildOfClass("Humanoid")
 		if humanoid and humanoid.RigType == Enum.HumanoidRigType.R6 and motion.r6FollowAcross then
 			right = CFrame.Angles(0, math.rad(20) * motion.r6FollowAcross, 0) * right
@@ -801,11 +808,12 @@ local function impact(position, color)
 	task.delay(.15, function() part:Destroy() end)
 end
 
-local function areaPulse(position, color, radius)
+local function areaPulse(character, position, color, radius)
 	local part = arrowPart(workspace, "K0SkillArea", Vector3.new(0.15, 0.5, 0.5), color, Enum.Material.Neon)
 	part.Shape = Enum.PartType.Cylinder
-	part.CFrame = CFrame.new(position) * CFrame.Angles(0, 0, math.rad(90))
-	part.Transparency = 0.55
+	-- HeroVFX draws the edge and impact. Keep only a faint wash underfoot.
+	part.CFrame = CFrame.new(Geometry.floor(position,character,.07)) * CFrame.Angles(0, 0, math.rad(90))
+	part.Transparency = HeroVFX.isOtherHero(character) and .97 or .91
 	TweenService:Create(part, TweenInfo.new(0.35), { Size = Vector3.new(0.15, radius * 2, radius * 2), Transparency = 1 }):Play()
 	task.delay(0.4, function() part:Destroy() end)
 end
@@ -1198,6 +1206,22 @@ function Visual.render(model, phase, combo, dt, attackKind, now, sampledPose)
 	else
 		local effect = meleeEffect(model, joint, classId)
 		if effect then
+			if effect.skillId ~= skillId then
+				local plan = Preparation.byId[skillId]
+				local trail = effect.trail
+				effect.skillId = skillId
+				trail:Clear()
+				if plan then
+					local color,hot = VFXPalette.resolve(classId,skillId)
+					trail.Color = ColorSequence.new(hot,color)
+					-- Keep fast turns legible without painting a solid disc.
+					local motionType = plan.motion
+					trail.Lifetime = motionType=="spin" and .076 or motionType=="thrust" and .065
+						or (motionType=="chop" or motionType=="slam") and .15 or .11
+				else
+					trail.Color,trail.Lifetime = effect.baseColor,effect.baseLife
+				end
+			end
 			effect.trail.Enabled = motion and motion.cutting or not motion and attackKind ~= "Arcane" and (phase == "Active" or (classId == "dwarf" and skillId == "dwarf.common.overhead" and phase == "Windup"))
 		end
 	end
@@ -1214,7 +1238,14 @@ function Visual.renderCharacter(character, dt, now, sampledPose)
  local start=character:GetAttribute("K0SkillStartedAt")
  if d and root and seq and type(start)=="number" and character:GetAttribute("K0State")=="Attack" then
   local age=(now or Workspace:GetServerTimeNow())-start-d.windup-(d.hitDelay or 0)
+  -- Starter skills have no K0AdvancedEffect opening packet.
+  if age<0 and character:GetAttribute("K0AttackPhase")=="Windup" and seenPreparations[character]~=seq then
+   HeroVFX.endWindup(character,seq)
+   seenPreparations[character]=seq
+   HeroVFX.windup(character,d,root.Position,seq,start)
+  end
   if age>=0 and age<=.15 and seenHeroEffects[character]~=seq then
+   if seenPreparations[character]==seq then HeroVFX.endWindup(character,seq) end
    seenHeroEffects[character]=seq
    if not d.ranged then HeroVFX.skill(character,id,root.Position,root.Position+root.CFrame.LookVector*(d.range or 5),1) end
   end
@@ -1226,7 +1257,7 @@ function Visual.renderCharacter(character, dt, now, sampledPose)
 		if root and seq and seenSkillEffects[character] ~= seq and (skillId == "knight.common.whirlwind" or skillId == "knight.common.provoke" or shieldSkills[skillId]) then
 			seenSkillEffects[character] = seq
 			if shieldSkills[skillId] then shieldBashPulse(root)
-			else areaPulse(root.Position, skillId == "knight.common.whirlwind" and Color3.fromRGB(255, 222, 151) or Color3.fromRGB(255, 147, 75), skillId == "knight.common.whirlwind" and 7 or 12) end
+			else areaPulse(character, root.Position, skillId == "knight.common.whirlwind" and Color3.fromRGB(255, 222, 151) or Color3.fromRGB(255, 147, 75), d.range) end
 		end
 	end
 	if classId == "dwarf" and character:GetAttribute("K0AttackPhase") == "Active"
@@ -1236,7 +1267,7 @@ function Visual.renderCharacter(character, dt, now, sampledPose)
 		local landed = type(startedAt) ~= "number" or Workspace:GetServerTimeNow() - startedAt >= groundSlam.windup + (groundSlam.hitDelay or 0)
 		if root and seq and landed and seenSkillEffects[character] ~= seq then
 			seenSkillEffects[character] = seq
-			areaPulse(root.Position, Color3.fromRGB(255, 168, 64), 6)
+			areaPulse(character, root.Position, Color3.fromRGB(255, 168, 64), d.range)
 		end
 	end
 	if classId == "mage" then
@@ -1247,7 +1278,7 @@ function Visual.renderCharacter(character, dt, now, sampledPose)
 			x, y, z = tonumber(x), tonumber(y), tonumber(z)
 			if seq and finite(x) and finite(y) and finite(z) then
     local at=Vector3.new(x,y,z)
-    areaPulse(at, Color3.fromRGB(126, 65, 211), gravity.areaRadius)
+    areaPulse(character, at, Color3.fromRGB(126, 65, 211), gravity.areaRadius)
     HeroVFX.skill(character,"mage.common.gravity",at,at,1)
    end
 		end

@@ -16,6 +16,7 @@ local Surfaces=require(script.Parent.HeroVFXSurfaces)
 local Style=require(script.Parent.CombatVFXStyle)
 local Palette=require(RS.Shared.CombatVFXPalette)
 local Windup=require(script.Parent.SkillWindupStrokes)
+local Preparation=require(script.Parent.SkillPreparation)
 local FinalBeat=require(script.Parent.SkillFinalBeat)
 local Bomb=require(script.Parent.BombVisual)
 local FX={}
@@ -285,7 +286,7 @@ function FX.step(now)
    or (r.windup and not r.windup()) or (r.incoming and not r.incoming()) then erase(i)
   else
    local fade=r.key=="lightning"and math.clamp((now-r.at)/.16,0,1)or math.clamp((u-.12)/.88,0,1)
-   if r.windup then fade=.14+.73*(1-u)^2 end
+   if r.windup then fade=(r.compact and .31 or .065)+.58*(1-u)^2 end
    if r.incoming then fade=.16*(1-u) end
    local bucket=math.floor(fade*24)
    local changed=r.fadeBucket~=bucket
@@ -453,10 +454,12 @@ function FX.endWindup(character,seq)
   if r.windup and r.character==character and r.seq<=seq then erase(i) end
  end
 end
-function FX.windup(character,d,motion,effect,origin,seq,startedAt,socket)
+function FX.windup(character,d,origin,seq,startedAt,socket)
  if not character or not finite(seq) or not finite(startedAt) then return end
  local now=workspace:GetServerTimeNow()
- local duration=d.windup+(d.hitDelay or 0)
+ local plan=Preparation.byId[d.id]
+ if not plan or plan.count==0 then return end
+ local duration=plan.duration
  local remaining=startedAt+duration-now
  if remaining<.045 or startedAt>now+.1 then return end
  local compact=FX.isOtherHero(character)
@@ -467,14 +470,17 @@ function FX.windup(character,d,motion,effect,origin,seq,startedAt,socket)
  if not root or not root:IsA("BasePart") then return end
  local color,hot,key,row=Palette.resolve(d.id:match("^(%a+)"),d.id)
  if not row then return end
- local style,count=Windup.style(row.classId,d,motion,effect)
+ local style,count=plan.style,plan.count
+ local sparse=compact or Input.TouchEnabled
+ if sparse then count=math.min(count==5 and 3 or 4,count) end
+ socket=socket or Preparation.socket(character,plan.motion,d.id)
  local consumed=false
  local function refresh()
   if not character.Parent or not root.Parent or character:GetAttribute("TLTDeathFalling") then return false end
   local current=character:GetAttribute("K0AttackSeq")
   if type(current)=="number" and current>seq then return false end
   local matches=current==seq and character:GetAttribute("K0SkillId")==d.id and character:GetAttribute("K0State")=="Attack"
-  if consumed and not matches then return false end
+  if (consumed or current==seq) and not matches then return false end
   consumed=consumed or matches
   local anchor=socket and socket.Parent and (socket:IsA("Attachment") and socket.WorldPosition or socket.Position)
   return true,root.CFrame.Rotation+ (anchor or root.CFrame:PointToWorldSpace(Vector3.new(.65,.45,-1)))
@@ -492,12 +498,34 @@ function FX.windup(character,d,motion,effect,origin,seq,startedAt,socket)
   return ok
  end
  r.model:SetAttribute("Style",style)
- local scale=d.ultimate and 1.4 or d.windup>=.55 and 1.15 or .88
+ local scale=plan.scale*(compact and .81 or 1)
+ -- A single light source in the drawing, with no extra world light or particles.
+ if not sparse and (d.magic or key=="holy") then
+  local gui=Instance.new("BillboardGui")
+  gui.Name="CastFocus";gui.LightInfluence=0;gui.MaxDistance=80;gui.Parent=r.carrier
+  local halo=Instance.new("ImageLabel")
+  halo.BackgroundTransparency=1;halo.Image="rbxasset://textures/glow.png"
+  halo.Size=UDim2.fromScale(1,1);halo.ImageColor3=color;halo.Parent=gui
+  local core=halo:Clone()
+  core.Size=UDim2.fromScale(.36,.36);core.Position=UDim2.fromScale(.32,.32)
+  core.ImageColor3=hot;core.ZIndex=2;core.Parent=gui
+  r.payload=function(u)
+   local size=scale*(.72+1.58*u)
+   gui.StudsOffsetWorldSpace=frame.Position-r.carrier.Position
+   gui.Size=UDim2.fromScale(size,size)
+   halo.ImageTransparency=.76-.53*u
+   core.ImageTransparency=1-u*u
+  end
+ end
+ local width=compact and .074 or d.ultimate and .156 or .118
+ -- Keep the two outside lanes on lower detail and use a finer tip.
+ -- Suppress automatic glow clones so the outline stays inside the beam cap.
  for i=1,count do
+  local lane=count==plan.count and i or math.round(1+(i-1)*(plan.count-1)/(count-1))
   line(r,style,function(u)
-   local a,b=Windup.stroke(style,i,u,scale)
+   local a,b=Windup.stroke(style,lane,u,scale)
    return frame:PointToWorldSpace(a),frame:PointToWorldSpace(b)
-  end,.073,i%2==0 and hot or color,.035)
+  end,width,i%2==0 and hot or color,.026,true)
  end
  FX.step(now)
  return r.model
@@ -522,7 +550,7 @@ local function shell(r,at,strong)
   return at+Vector3.yAxis*(y+size.Y+.56),at+Vector3.yAxis*(y+size.Y-.08)
  end,strong and .16 or .09,palette.bomb)
 end
-local groundLead={mortar=.24,rain=.21,hail=.19,ash=.25}
+local groundLead={mortar=Preparation.mortarFlight,rain=.21,hail=.19,ash=.25}
 local rainNames={rain="ArrowRain",hail="HailDescent",ash="AshDescent"}
 
 local function siegeCount(compact)

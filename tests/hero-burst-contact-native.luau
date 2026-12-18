@@ -67,14 +67,15 @@ local ok, err = xpcall(function()
             rig.Name.." Dawn Burst draws the shield in during preparation")
         check(strike.angles.leftKnee.X > 27, rig.Name.." Dawn Burst plants the front knee")
 
-        local ready = Melee.sample("dwarf", shell, shell.windup*.61, rig)
-        local recoil = Melee.sample("dwarf", shell, shell.windup+.034, rig)
-        local settle = Melee.sample("dwarf", shell, shell.windup+.111, rig)
+        local launch = shell.windup - FX.groundLead(shell)
+        local ready = Melee.sample("dwarf", shell, launch*.61, rig)
+        local recoil = Melee.sample("dwarf", shell, launch+.034, rig)
+        local settle = Melee.sample("dwarf", shell, launch+.111, rig)
         check(ready.offhand and recoil.offhand and settle.offhand, rig.Name.." Shell Burst uses the off hand")
         check(recoil.angles.leftElbow.X < settle.angles.leftElbow.X-20,
             rig.Name.." Shell Burst lowers the tube after recoil")
         check(recoil.angles.rightKnee.X > settle.angles.rightKnee.X+12,
-            rig.Name.." Shell Burst braces the rear leg on contact")
+            rig.Name.." Shell Burst braces the rear leg on launch")
     end
 
     local draw, release = {angles={}}, {angles={}}

@@ -5,6 +5,12 @@ local Visual=require(Client.AdvancedSkillVisual)
 local Config=require(game.ReplicatedStorage.Shared.K0Config)
 local Sword=require(Client.K0SwordVisual)
 local Catalog=require(game.ReplicatedStorage.Shared.PixelFXCatalog)
+-- Contact accents can use debris or the hot core of a mixed element.
+local contactKeys={
+ ['dwarf.iron_axe.mountain_sweep']='earth',
+ ['dwarf.iron_axe.breaker_throw']='earth',
+ ['mage.pyro.lava_eruption']='fire',
+}
 local report={checks=0,skills=0,failures={}}
 local function check(v,m)report.checks+=1;assert(v,m)end
 local camera=workspace.CurrentCamera;local old=camera.CFrame;camera.CFrame=CFrame.new(0,8,12)
@@ -33,7 +39,7 @@ local ok,err=xpcall(function()
    check(model.Parent==nil and FX.count()==0,'complete cleanup')
    end
    local hit=FX.contact(last,class,d.id,Vector3.new(0,0,-1),1)
-   check(hit~=nil and hit:GetAttribute('Style')==Catalog.byId[d.id].key,'elemental contact '..d.id)
+   check(hit~=nil and hit:GetAttribute('Style')==(contactKeys[d.id] or Catalog.byId[d.id].key),'elemental contact '..d.id)
    report.skills+=1
   end
   FX.clear();check(FX.contact(last,class,nil,Vector3.new(0,0,-1),1)~=nil,'class basic contact')
@@ -46,13 +52,16 @@ local ok,err=xpcall(function()
    if not d.ranged then
     FX.clear();seq+=1
     char:SetAttribute('K0ClassId',classId);char:SetAttribute('K0SkillId',d.id)
-    char:SetAttribute('K0State','Attack');char:SetAttribute('K0AttackPhase','Active')
+    char:SetAttribute('K0State','Attack');char:SetAttribute('K0AttackPhase','Windup')
     char:SetAttribute('K0AttackSeq',seq);char:SetAttribute('K0SkillStartedAt',workspace:GetServerTimeNow())
     local at=char:GetAttribute('K0SkillStartedAt')+d.windup+(d.hitDelay or 0)
-    Sword.renderCharacter(char,1/60,at-.02)
-    check(FX.count()==0,'common effect waits for contact '..d.id)
+    Sword.renderCharacter(char,1/60,at-d.windup*.65)
+    Sword.renderCharacter(char,1/60,at-d.windup*.55)
+    local cue=assert(workspace:FindFirstChild('HeroSkillWindup'))
+    check(FX.count()==1 and cue:GetAttribute('SkillId')==d.id,'one starter preparation '..d.id)
+    char:SetAttribute('K0AttackPhase','Active')
     Sword.renderCharacter(char,1/60,at+.01)
-    check(FX.count()==1,'common attribute wiring '..d.id)
+    check(FX.count()==1 and not cue.Parent,'common attribute wiring '..d.id)
     Sword.renderCharacter(char,1/60,at+.02)
     check(FX.count()==1,'common effect plays once '..d.id)
    end
@@ -83,7 +92,8 @@ local ok,err=xpcall(function()
   check(FX.count()==1,'advanced event wiring '..d.id)
   -- Same sequence: a charge packet cannot run after its release, including
   -- ground telegraphs and temporary weapon props.
-  local sequence=2000+report.skills
+  seq+=1
+  local sequence=2000+seq
   Visual.play(char,d.id,first,last,1,{},sequence,workspace:GetServerTimeNow())
   local before=#workspace:GetDescendants()
   Visual.play(char,d.id,first,last,0,nil,sequence)

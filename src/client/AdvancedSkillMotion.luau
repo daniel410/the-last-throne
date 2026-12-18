@@ -4,6 +4,7 @@ local Config=require(game.ReplicatedStorage.Shared.K0Config)
 local Presentation=require(game.ReplicatedStorage.Shared.SkillPresentation)
 local FinalBeat=require(script.Parent.SkillFinalBeat)
 local Bomb=require(script.Parent.BombVisual)
+local Preparation=require(script.Parent.SkillPreparation)
 local Clips=require(script.Parent.K0MeleeClips)
 local Melee=require(script.Parent.K0MeleeMotion)
 local KnightBasic=require(script.Parent.K0KnightMixamoBasic)
@@ -74,7 +75,7 @@ local gunRecoil={
  ["dwarf.gunner.scatter_shot"]={gain=1.45,settle=.22},
  ["dwarf.gunner.piercing_round"]={gain=1.20,settle=.23},
  ["dwarf.gunner.blast_step"]={gain=1.30,settle=.23},
- ["dwarf.gunner.shell_burst"]={gain=1.18,settle=.18},
+ ["dwarf.gunner.shell_burst"]={gain=1.18,settle=.145},
  ["dwarf.gunner.siege_barrage"]={gain=1.25,settle=.30},
 }
 local bombPoses={
@@ -156,7 +157,14 @@ local function bombToss(d,age,profile)
 end
 local function gunner(d,kind,age,rigType)
  local pulse,since=Presentation.beat(d,age)
+ -- Shells leave the tube before landing. Recoil and reloading follow
+ -- launch time, but the final planted pose follows the last impact.
+ local finish=FinalBeat.weight(d,pulse,since)
  local phase=age/d.windup
+ if kind=="mortar" then
+  pulse,since=Presentation.beat(d,age+Preparation.mortarFlight)
+  phase=age/(d.windup+(d.hitDelay or 0)-Preparation.mortarFlight)
+ end
  local ready=smooth(phase/.76)*(1-smooth((age-d.windup-d.active)/d.recovery))
  local recoil=gunRecoil[d.id]
  local span=math.min(d.interval or .3,recoil and recoil.settle or .24)
@@ -165,7 +173,6 @@ local function gunner(d,kind,age,rigType)
  -- the shoulder into the stance on a wider arc before the next lift.
  local peak=kind=="mortar" and .31 or .15
  local kick=pulse>0 and gain*smooth(since/(span*peak))*(1-smooth((since/span-peak)/(1-peak))) or 0
- local finish=FinalBeat.weight(d,pulse,since)
  local load=smooth(phase/.55)*(1-smooth((phase-.55)/.45))
  local right,elbow,torso
  if kind=="mortar" then
@@ -929,7 +936,7 @@ function Motion.forCharacter(character,now)
  local humanoid=character:FindFirstChildOfClass("Humanoid")
  record.rigType=humanoid and humanoid.RigType
  local pose=Motion.sample(classId,d,age,humanoid and humanoid.RigType)
- local blend=smooth(age/math.max(.01,d.windup*.35))
+ local blend=smooth(age/math.max(.01,Preparation.byId[d.id].duration*.35))
  if record.entry and blend<1 then
   local target=pose;pose=mix(record.entry,target,blend)
   pose.root=(record.entry.root or CFrame.identity):Lerp(target.root or CFrame.identity,blend)

@@ -124,19 +124,6 @@ local function source(character,origin,d)
  end
  return origin
 end
-local function windupSocket(character,motion)
- if motion=="shield" or motion=="counter" then
-  local shield=character:FindFirstChild("ShieldGrip",true)
-  if shield and shield:IsA("BasePart") then return shield end
- elseif motion=="draw" or motion=="rain" then
-  local arrow=character:FindFirstChild("NockedArrow",true)
-  if arrow and arrow:IsA("BasePart") then return arrow end
- end
- local prop=character:FindFirstChild("BranchSkillProp")
- local tip=prop and (prop:FindFirstChild("BombFuseEmber") or prop:FindFirstChild("SkillMuzzle",true))
-  or character:FindFirstChild("WeaponTip",true)
- return tip and (tip:IsA("Attachment") or tip:IsA("BasePart")) and tip or nil
-end
 local props=setmetatable({},{__mode="k"})
 local function clearProp(character)
  local record=props[character];if not record then return end
@@ -380,7 +367,7 @@ function Visual.play(character,id,origin,center,pulse,points,attackSeq,firedAt,s
  if pulse==0 then
   if character then
    branchProp(character,d,attackSeq)
-   HeroVFX.windup(character,d,profile.motion,profile.effect,origin,attackSeq,opening,windupSocket(character,profile.motion))
+   HeroVFX.windup(character,d,origin,attackSeq,opening)
    if typeof(stepFrom)=="Vector3" then HeroVFX.stepWake(character,d,stepFrom,origin,opening) end
   end
   local firstContact=opening+d.windup+(d.hitDelay or 0)

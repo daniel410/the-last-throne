@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 modules = (
     "AdvancedSkillMotion", "K0MeleeMotion", "MeleeWeightShift", "K0MageMotion",
     "K0BowMotion", "RangedActionPoses", "HeroVFX", "K0SwordVisual", "AttackFacing",
+    "SkillWindupStrokes", "SkillPreparation", "AdvancedSkillVisual",
 )
 suites = (
     "element-vfx", "hero-weapon-releases", "hero-directional-releases",
@@ -19,7 +20,9 @@ suites = (
     "k0-elf-bow", "k0-mage-staff", "elf-late-shot-motion",
     "elf-confirmed-release", "ranged-action-poses", "hero-pulse-rhythm",
     "hero-skill-windup", "hero-guard-chain", "hero-final-beat",
-    "hero-ground-beats", "hero-skills",
+    "hero-ground-beats", "hero-skills", "hero-burst-contact", "hero-vfx-priority",
+    "hero-windup-interrupt", "hero-ground-impact", "hero-skill-impact",
+    "skill-vfx-individual", "hero-vfx",
 )
 
 def prepare():

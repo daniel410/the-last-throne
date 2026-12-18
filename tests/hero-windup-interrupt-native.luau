@@ -61,7 +61,7 @@ local function pending(committed)
     return {started = 10, definition = {windup = .4}, sampledActive = committed}
 end
 local function hit(target, row, sample, isBasic)
-    local player = {character = character, root = characterRoot, baseClassId = row.classId,
+    local player = {player = stage, character = character, root = characterRoot, baseClassId = row.classId,
         feedbackSeq = 0, attackSeq = 1, heroId = "fixture"}
     local attack = {hits = {}, hitCount = 0, attackPower = 50, definition = row.definition,
         isSkill = not isBasic, direction = aim, resolvedSampleAt = sample}

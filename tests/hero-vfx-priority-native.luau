@@ -2,7 +2,6 @@ assert(game.PlaceId == 0 and #game.Players:GetPlayers() == 0, "Isolated Studio p
 local Client = game.StarterPlayer.StarterPlayerScripts.Client
 local Shared = game.ReplicatedStorage.Shared
 local Catalog = require(Shared.PixelFXCatalog)
-local Presentation = require(Shared.SkillPresentation)
 local FX = require(Client.HeroVFX)
 local Visual = require(Client.AdvancedSkillVisual)
 local Hits = require(Client.K0HitEffects)
@@ -69,13 +68,15 @@ FX.endIncoming(allies[1], 2, 1)
 check(not incoming or not incoming.Parent, "The corresponding confirmation removes the incoming effect")
 FX.clear()
 
-local charge = definition("elf.marksman.heavy_draw")
-local cue = Presentation.get(charge)
-local firstAlly = FX.windup(allies[1], charge, cue.motion, cue.effect, at, 1, workspace:GetServerTimeNow())
+local charge = definition("mage.cryo.frost_lance")
+local firstAlly = FX.windup(allies[1], charge, at, 1, workspace:GetServerTimeNow())
 check(firstAlly ~= nil, "At least one ally windup is readable")
-for i = 2, 3 do FX.windup(allies[i], charge, cue.motion, cue.effect, at, 1, workspace:GetServerTimeNow()) end
-local mine = FX.windup(owner, charge, cue.motion, cue.effect, at, 1, workspace:GetServerTimeNow())
+check(not firstAlly:FindFirstChild("CastFocus",true),"No extra light on party members")
+for i = 2, 3 do FX.windup(allies[i], charge, at, 1, workspace:GetServerTimeNow()) end
+local mine = FX.windup(owner, charge, at, 1, workspace:GetServerTimeNow())
 check(mine and mine:FindFirstChildWhichIsA("Beam", true), "Other windups reserve space for the owner's weapon cue")
+local touch=game:GetService("UserInputService").TouchEnabled
+check((mine:FindFirstChild("CastFocus",true)~=nil)==(not touch),"Only the non-touch caster receives a magic focus")
 FX.endWindup(owner, 1)
 check(not mine or not mine.Parent, "Owner windup still clears on interrupt")
 FX.clear()
