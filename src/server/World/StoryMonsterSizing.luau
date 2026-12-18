@@ -16,7 +16,7 @@ local sizes = {
  MagmaImp = {1, 1.3}, MagmaGolem = {1, 1.5},
  InfernoOverlord = {1, 1.4}, CalderaTitan = {1, 1.3},
  KingVolcanoShaman = {1, 1.3},
- DeathKnight = {1, 1.5},
+ DeathKnight = {1, 1.275},
 }
 
 local Sizing = {}

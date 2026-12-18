@@ -40,7 +40,7 @@ training = (root / 'src/server/World/TrainingField.luau').read_text()
 assert re.search(r'makeEnemy\(enemies, "Orc",[^\n]*1\.65, 1\.5\)', training)
 assert re.search(r'makeEnemy\(enemies, "Ogre",[^\n]*2\.475, 2\.475 / 1\.45\)', training)
 assert scales['Orc'] == (1.65, 1.5)
-assert scales['DeathKnight'] == (1, 1.5)
+assert scales['DeathKnight'] == (1, 1.275)
 assert abs(scales['Ogre'][0] - 2.475) < 1e-6
 assert abs(scales['Ogre'][1] - 2.475 / 1.45) < 1e-6
 assert visual['Ogre'] > visual['Orc'] and visual['KingOgre'] > visual['Ogre']
