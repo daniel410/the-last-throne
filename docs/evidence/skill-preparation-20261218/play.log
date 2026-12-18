@@ -1,0 +1,768 @@
+CAST_INPUT knight.common.bash 1797570849.88257
+CAST_SERVER knight.common.bash true true 315
+CAST_CLIENT knight.common.bash 41 true -
+CAST_INPUT knight.common.whirlwind 1797570851.015917
+CAST_SERVER knight.common.whirlwind true true 394
+CAST_CLIENT knight.common.whirlwind 50 true -
+CAST_INPUT knight.common.provoke 1797570852.265632
+CAST_SERVER knight.common.provoke true true 0
+CAST_CLIENT knight.common.provoke 39 true -
+CAST_INPUT knight.steel_knight.counter_slash 1797570853.333872
+CAST_SERVER knight.steel_knight.counter_slash true true 585
+CAST_CLIENT knight.steel_knight.counter_slash 47 true ShieldBrace
+CAST_INPUT knight.steel_knight.steel_sweep 1797570854.533587
+CAST_SERVER knight.steel_knight.steel_sweep true true 477
+CAST_CLIENT knight.steel_knight.steel_sweep 47 true DrawnEdge
+CAST_INPUT knight.steel_knight.challenging_strike 1797570855.733145
+CAST_SERVER knight.steel_knight.challenging_strike true true 542
+CAST_CLIENT knight.steel_knight.challenging_strike 47 true DrawnEdge
+CAST_INPUT knight.steel_knight.twin_cyclone 1797570856.933927
+CAST_SERVER knight.steel_knight.twin_cyclone true true 694
+CAST_CLIENT knight.steel_knight.twin_cyclone 68 true DrawnEdge
+CAST_INPUT knight.steel_knight.shield_breaker 1797570858.483944
+CAST_SERVER knight.steel_knight.shield_breaker true true 723
+CAST_CLIENT knight.steel_knight.shield_breaker 47 true ShieldBrace
+CAST_INPUT knight.steel_knight.guardian_counter 1797570859.683923
+CAST_SERVER knight.steel_knight.guardian_counter true true 433
+CAST_CLIENT knight.steel_knight.guardian_counter 47 true ShieldBrace
+CAST_INPUT knight.steel_knight.rallying_slash 1797570860.882678
+CAST_SERVER knight.steel_knight.rallying_slash true true 532
+CAST_CLIENT knight.steel_knight.rallying_slash 47 true DrawnEdge
+CAST_INPUT knight.steel_knight.breaker_charge 1797570862.082435
+CAST_SERVER knight.steel_knight.breaker_charge true true 866
+CAST_CLIENT knight.steel_knight.breaker_charge 65 true ShieldBrace
+CAST_INPUT knight.steel_knight.vanguard_strike 1797570863.582005
+CAST_SERVER knight.steel_knight.vanguard_strike true true 715
+CAST_CLIENT knight.steel_knight.vanguard_strike 47 true SwordPoint
+CAST_INPUT knight.steel_knight.blade_storm 1797570864.782269
+CAST_SERVER knight.steel_knight.blade_storm true true 1128
+CAST_CLIENT knight.steel_knight.blade_storm 101 true DrawnEdge
+CAST_INPUT knight.steel_knight.sweeping_break 1797570866.883726
+CAST_SERVER knight.steel_knight.sweeping_break true true 552
+CAST_CLIENT knight.steel_knight.sweeping_break 47 true DrawnEdge
+CAST_INPUT knight.steel_knight.warcry_assault 1797570868.082037
+CAST_SERVER knight.steel_knight.warcry_assault true true 1045
+CAST_CLIENT knight.steel_knight.warcry_assault 83 true DrawnEdge
+CAST_INPUT knight.steel_knight.unyielding_front 1797570869.882107
+CAST_SERVER knight.steel_knight.unyielding_front true true 1560
+CAST_CLIENT knight.steel_knight.unyielding_front 101 true ShieldBrace
+CAST_INPUT knight.paladin.oathblade 1797570871.982521
+CAST_SERVER knight.paladin.oathblade true true 1064
+CAST_CLIENT knight.paladin.oathblade 65 true DrawnEdge
+CAST_INPUT knight.paladin.radiant_sweep 1797570873.481326
+CAST_SERVER knight.paladin.radiant_sweep true true 493
+CAST_CLIENT knight.paladin.radiant_sweep 47 true DrawnEdge
+CAST_INPUT knight.paladin.oath_challenge 1797570874.681401
+CAST_SERVER knight.paladin.oath_challenge true true 691
+CAST_CLIENT knight.paladin.oath_challenge 47 true DrawnEdge
+CAST_INPUT knight.paladin.dawn_burst 1797570875.881434
+CAST_SERVER knight.paladin.dawn_burst true true 607
+CAST_CLIENT knight.paladin.dawn_burst 47 true DrawnEdge
+CAST_INPUT knight.paladin.oathbreaker_strike 1797570877.064649
+CAST_SERVER knight.paladin.oathbreaker_strike true true 607
+CAST_CLIENT knight.paladin.oathbreaker_strike 47 true DrawnEdge
+CAST_INPUT knight.paladin.shield_verdict 1797570878.264589
+CAST_SERVER knight.paladin.shield_verdict true true 749
+CAST_CLIENT knight.paladin.shield_verdict 47 true ShieldBrace
+CAST_INPUT knight.paladin.guardian_slash 1797570879.464727
+CAST_SERVER knight.paladin.guardian_slash true true 552
+CAST_CLIENT knight.paladin.guardian_slash 47 true DrawnEdge
+CAST_INPUT knight.paladin.radiant_charge 1797570880.648166
+CAST_SERVER knight.paladin.radiant_charge true true 866
+CAST_CLIENT knight.paladin.radiant_charge 65 true ShieldBrace
+CAST_INPUT knight.paladin.valiant_advance 1797570882.148052
+CAST_SERVER knight.paladin.valiant_advance true true 650
+CAST_CLIENT knight.paladin.valiant_advance 47 true ShieldBrace
+CAST_INPUT knight.paladin.dawn_spiral 1797570883.349851
+CAST_SERVER knight.paladin.dawn_spiral true true 930
+CAST_CLIENT knight.paladin.dawn_spiral 83 true DrawnEdge
+CAST_INPUT knight.paladin.sunward_cross 1797570885.148059
+CAST_SERVER knight.paladin.sunward_cross true true 745
+CAST_CLIENT knight.paladin.sunward_cross 65 true DrawnEdge
+CAST_INPUT knight.paladin.oathbound_assault 1797570886.647868
+CAST_SERVER knight.paladin.oathbound_assault true true 990
+CAST_CLIENT knight.paladin.oathbound_assault 83 true DrawnEdge
+CAST_INPUT knight.paladin.oath_of_dawn 1797570888.447951
+CAST_SERVER knight.paladin.oath_of_dawn true true 1560
+CAST_CLIENT knight.paladin.oath_of_dawn 101 true ShieldBrace
+CAST_INPUT knight_driving_thrust 1797570890.548184
+CAST_SERVER knight_driving_thrust true true 0
+CAST_CLIENT knight_driving_thrust 41 true SwordPoint
+CAST_INPUT knight_crescent_cut 1797570891.64751
+CAST_SERVER knight_crescent_cut true true 414
+CAST_CLIENT knight_crescent_cut 41 true DrawnEdge
+CAST_INPUT knight_guarded_strike 1797570892.730881
+CAST_SERVER knight_guarded_strike true true 374
+CAST_CLIENT knight_guarded_strike 41 true ShieldBrace
+CAST_INPUT dwarf.common.overhead 1797570895.332534
+CAST_SERVER dwarf.common.overhead true true 552
+CAST_CLIENT dwarf.common.overhead 68 true -
+CAST_INPUT dwarf.common.throw 1797570897.016123
+CAST_SERVER dwarf.common.throw true true 433
+CAST_CLIENT dwarf.common.throw 42 true -
+CAST_INPUT dwarf.common.ground 1797570898.131354
+CAST_SERVER dwarf.common.ground true true 473
+CAST_CLIENT dwarf.common.ground 56 true -
+CAST_INPUT dwarf.iron_axe.armor_splitter 1797570899.480382
+CAST_SERVER dwarf.iron_axe.armor_splitter true true 591
+CAST_CLIENT dwarf.iron_axe.armor_splitter 47 true RisingGrit
+CAST_INPUT dwarf.iron_axe.returning_echo 1797570900.680598
+CAST_SERVER dwarf.iron_axe.returning_echo true true 710
+CAST_CLIENT dwarf.iron_axe.returning_echo 65 true AxeCoil
+CAST_INPUT dwarf.iron_axe.mountain_sweep 1797570902.182264
+CAST_SERVER dwarf.iron_axe.mountain_sweep true true 512
+CAST_CLIENT dwarf.iron_axe.mountain_sweep 47 true RisingGrit
+CAST_INPUT dwarf.iron_axe.crag_cleave 1797570903.365551
+CAST_SERVER dwarf.iron_axe.crag_cleave true true 591
+CAST_CLIENT dwarf.iron_axe.crag_cleave 47 true RisingGrit
+CAST_INPUT dwarf.iron_axe.breaker_throw 1797570904.563508
+CAST_SERVER dwarf.iron_axe.breaker_throw true true 670
+CAST_CLIENT dwarf.iron_axe.breaker_throw 47 true AxeCoil
+CAST_INPUT dwarf.iron_axe.stonebound_leap 1797570905.764264
+CAST_SERVER dwarf.iron_axe.stonebound_leap true true 630
+CAST_CLIENT dwarf.iron_axe.stonebound_leap 47 true RisingGrit
+CAST_INPUT dwarf.iron_axe.iron_shoulder 1797570906.964222
+CAST_SERVER dwarf.iron_axe.iron_shoulder true true 532
+CAST_CLIENT dwarf.iron_axe.iron_shoulder 47 true RisingGrit
+CAST_INPUT dwarf.iron_axe.crosscut_axe 1797570908.164093
+CAST_SERVER dwarf.iron_axe.crosscut_axe true true 394
+CAST_CLIENT dwarf.iron_axe.crosscut_axe 65 true AxeCoil
+CAST_INPUT dwarf.iron_axe.mountain_strike 1797570909.663606
+CAST_SERVER dwarf.iron_axe.mountain_strike true true 827
+CAST_CLIENT dwarf.iron_axe.mountain_strike 47 true RisingGrit
+CAST_INPUT dwarf.iron_axe.shatter_blow 1797570910.863548
+CAST_SERVER dwarf.iron_axe.shatter_blow true true 670
+CAST_CLIENT dwarf.iron_axe.shatter_blow 68 true RisingGrit
+CAST_INPUT dwarf.iron_axe.twin_axe_path 1797570912.414616
+CAST_SERVER dwarf.iron_axe.twin_axe_path true true 986
+CAST_CLIENT dwarf.iron_axe.twin_axe_path 59 true AxeCoil
+CAST_INPUT dwarf.iron_axe.tremor_guard 1797570913.81459
+CAST_SERVER dwarf.iron_axe.tremor_guard true true 591
+CAST_CLIENT dwarf.iron_axe.tremor_guard 47 true RisingGrit
+CAST_INPUT dwarf.iron_axe.mountain_collapse 1797570914.998383
+CAST_SERVER dwarf.iron_axe.mountain_collapse true true 1576
+CAST_CLIENT dwarf.iron_axe.mountain_collapse 101 true RisingGrit
+CAST_INPUT dwarf.gunner.gunner_shot 1797570917.096469
+CAST_SERVER dwarf.gunner.gunner_shot true true 630
+CAST_CLIENT dwarf.gunner.gunner_shot 47 true BoreBrackets
+CAST_INPUT dwarf.gunner.bomb_toss 1797570918.296406
+CAST_SERVER dwarf.gunner.bomb_toss true true 709
+CAST_CLIENT dwarf.gunner.bomb_toss 68 true FuseCurl
+CAST_INPUT dwarf.gunner.shell_burst 1797570919.846147
+CAST_SERVER dwarf.gunner.shell_burst true true 552
+CAST_CLIENT dwarf.gunner.shell_burst 50 true MortarBrace
+CAST_INPUT dwarf.gunner.quickfire 1797570921.096287
+CAST_SERVER dwarf.gunner.quickfire true true 768
+CAST_CLIENT dwarf.gunner.quickfire 65 true BoreBrackets
+CAST_INPUT dwarf.gunner.shrapnel_toss 1797570922.598038
+CAST_SERVER dwarf.gunner.shrapnel_toss true true 630
+CAST_CLIENT dwarf.gunner.shrapnel_toss 104 true FuseCurl
+CAST_INPUT dwarf.gunner.blast_step 1797570924.745969
+CAST_SERVER dwarf.gunner.blast_step true true 552
+CAST_CLIENT dwarf.gunner.blast_step 47 true MortarBrace
+CAST_INPUT dwarf.gunner.scatter_shot 1797570925.94605
+CAST_SERVER dwarf.gunner.scatter_shot true true 690
+CAST_CLIENT dwarf.gunner.scatter_shot 47 true BoreBrackets
+CAST_INPUT dwarf.gunner.skipping_charge 1797570927.146448
+CAST_SERVER dwarf.gunner.skipping_charge true true 866
+CAST_CLIENT dwarf.gunner.skipping_charge 86 true FuseCurl
+CAST_INPUT dwarf.gunner.field_mortar 1797570928.979917
+CAST_SERVER dwarf.gunner.field_mortar true true 1576
+CAST_CLIENT dwarf.gunner.field_mortar 197 true MortarBrace
+CAST_INPUT dwarf.gunner.piercing_round 1797570932.679228
+CAST_SERVER dwarf.gunner.piercing_round true true 749
+CAST_CLIENT dwarf.gunner.piercing_round 47 true BoreBrackets
+CAST_INPUT dwarf.gunner.rolling_charge 1797570933.879131
+CAST_SERVER dwarf.gunner.rolling_charge true true 709
+CAST_CLIENT dwarf.gunner.rolling_charge 47 true FuseCurl
+CAST_INPUT dwarf.gunner.siege_pattern 1797570935.079168
+CAST_SERVER dwarf.gunner.siege_pattern true true 1064
+CAST_CLIENT dwarf.gunner.siege_pattern 105 true MortarBrace
+CAST_INPUT dwarf.gunner.siege_barrage 1797570937.229947
+CAST_SERVER dwarf.gunner.siege_barrage true true 2048
+CAST_CLIENT dwarf.gunner.siege_barrage 173 true MortarBrace
+CAST_INPUT dwarf_hooking_chop 1797570940.503516
+CAST_SERVER dwarf_hooking_chop true true 414
+CAST_CLIENT dwarf_hooking_chop 38 true RisingGrit
+CAST_INPUT dwarf_low_sweep 1797570941.511312
+CAST_SERVER dwarf_low_sweep true true 430
+CAST_CLIENT dwarf_low_sweep 41 true RisingGrit
+CAST_INPUT dwarf_braced_throw 1797570942.610703
+CAST_SERVER dwarf_braced_throw true true 532
+CAST_CLIENT dwarf_braced_throw 59 true AxeCoil
+CAST_INPUT elf.common.aimed 1797570945.762548
+CAST_SERVER elf.common.aimed true true 552
+CAST_CLIENT elf.common.aimed 52 true -
+CAST_INPUT elf.common.rapid 1797570947.027318
+CAST_SERVER elf.common.rapid true true 651
+CAST_CLIENT elf.common.rapid 62 true -
+CAST_INPUT elf.common.multi 1797570948.462405
+CAST_SERVER elf.common.multi true true 296
+CAST_CLIENT elf.common.multi 45 true -
+CAST_INPUT elf.marksman.weakpoint_shot 1797570949.627563
+CAST_SERVER elf.marksman.weakpoint_shot true true 650
+CAST_CLIENT elf.marksman.weakpoint_shot 47 true SightDraw
+CAST_INPUT elf.marksman.moving_volley 1797570950.82734
+CAST_SERVER elf.marksman.moving_volley true true 846
+CAST_CLIENT elf.marksman.moving_volley 83 true SightDraw
+CAST_INPUT elf.marksman.piercing_line 1797570952.627042
+CAST_SERVER elf.marksman.piercing_line true true 630
+CAST_CLIENT elf.marksman.piercing_line 47 true SightDraw
+CAST_INPUT elf.marksman.heavy_draw 1797570953.827188
+CAST_SERVER elf.marksman.heavy_draw true true 906
+CAST_CLIENT elf.marksman.heavy_draw 77 true SightDraw
+CAST_INPUT elf.marksman.precision_volley 1797570955.526805
+CAST_SERVER elf.marksman.precision_volley true true 976
+CAST_CLIENT elf.marksman.precision_volley 83 true SightDraw
+CAST_INPUT elf.marksman.fan_break 1797570957.312019
+CAST_SERVER elf.marksman.fan_break true true 552
+CAST_CLIENT elf.marksman.fan_break 47 true SightDraw
+CAST_INPUT elf.marksman.hunter_s_focus 1797570958.511958
+CAST_SERVER elf.marksman.hunter_s_focus true true 657
+CAST_CLIENT elf.marksman.hunter_s_focus 47 true SightDraw
+CAST_INPUT elf.marksman.retreating_fire 1797570959.710181
+CAST_SERVER elf.marksman.retreating_fire true true 630
+CAST_CLIENT elf.marksman.retreating_fire 47 true SightDraw
+CAST_INPUT elf.marksman.piercing_volley 1797570960.910631
+CAST_SERVER elf.marksman.piercing_volley true true 749
+CAST_CLIENT elf.marksman.piercing_volley 47 true SightDraw
+CAST_INPUT elf.marksman.mark_breaker 1797570962.110353
+CAST_SERVER elf.marksman.mark_breaker true true 788
+CAST_CLIENT elf.marksman.mark_breaker 47 true SightDraw
+CAST_INPUT elf.marksman.crossfire 1797570963.310606
+CAST_SERVER elf.marksman.crossfire true true 433
+CAST_CLIENT elf.marksman.crossfire 65 true SightDraw
+CAST_INPUT elf.marksman.arrow_rain 1797570964.81014
+CAST_SERVER elf.marksman.arrow_rain true true 1354
+CAST_CLIENT elf.marksman.arrow_rain 140 true HighDraw
+CAST_INPUT elf.marksman.grand_volley 1797570967.559578
+CAST_SERVER elf.marksman.grand_volley true true 1773
+CAST_CLIENT elf.marksman.grand_volley 119 true SightDraw
+CAST_INPUT elf.magic_archer.elemental_arrow 1797570969.959805
+CAST_SERVER elf.magic_archer.elemental_arrow true true 1731
+CAST_CLIENT elf.magic_archer.elemental_arrow 47 true LeafDraw
+CAST_INPUT elf.magic_archer.spark_volley 1797570971.142896
+CAST_SERVER elf.magic_archer.spark_volley true true 2424
+CAST_CLIENT elf.magic_archer.spark_volley 83 true LeafDraw
+CAST_INPUT elf.magic_archer.vine_trap 1797570972.942734
+CAST_SERVER elf.magic_archer.vine_trap true true 2076
+CAST_CLIENT elf.magic_archer.vine_trap 140 true LeafDraw
+CAST_INPUT elf.magic_archer.bloom_shot 1797570975.678092
+CAST_SERVER elf.magic_archer.bloom_shot true true 2804
+CAST_CLIENT elf.magic_archer.bloom_shot 47 true LeafDraw
+CAST_INPUT elf.magic_archer.storm_arrow 1797570976.877398
+CAST_SERVER elf.magic_archer.storm_arrow true true 2077
+CAST_CLIENT elf.magic_archer.storm_arrow 67 true GatheringFork
+CAST_INPUT elf.magic_archer.rooting_fan 1797570978.426758
+CAST_SERVER elf.magic_archer.rooting_fan true true 1673
+CAST_CLIENT elf.magic_archer.rooting_fan 47 true LeafDraw
+CAST_INPUT elf.magic_archer.warden_arrow 1797570979.60957
+CAST_SERVER elf.magic_archer.warden_arrow true true 1731
+CAST_CLIENT elf.magic_archer.warden_arrow 47 true LeafDraw
+CAST_INPUT elf.magic_archer.gliding_shot 1797570980.793869
+CAST_SERVER elf.magic_archer.gliding_shot true true 1904
+CAST_CLIENT elf.magic_archer.gliding_shot 47 true LeafDraw
+CAST_INPUT elf.magic_archer.spirit_rain 1797570981.992733
+CAST_SERVER elf.magic_archer.spirit_rain true true 3692
+CAST_CLIENT elf.magic_archer.spirit_rain 140 true LeafDraw
+CAST_INPUT elf.magic_archer.elemental_pierce 1797570984.742823
+CAST_SERVER elf.magic_archer.elemental_pierce true true 2077
+CAST_CLIENT elf.magic_archer.elemental_pierce 47 true LeafDraw
+CAST_INPUT elf.magic_archer.echo_arrows 1797570985.942902
+CAST_SERVER elf.magic_archer.echo_arrows true true 3462
+CAST_CLIENT elf.magic_archer.echo_arrows 101 true LeafDraw
+CAST_INPUT elf.magic_archer.vine_burst 1797570988.0439
+CAST_SERVER elf.magic_archer.vine_burst true true 2308
+CAST_CLIENT elf.magic_archer.vine_burst 68 true LeafDraw
+CAST_INPUT elf.magic_archer.spirit_arrowfall 1797570989.576023
+CAST_SERVER elf.magic_archer.spirit_arrowfall true true 4848
+CAST_CLIENT elf.magic_archer.spirit_arrowfall 120 true LeafDraw
+CAST_INPUT elf_retreating_shot 1797570991.976636
+CAST_SERVER elf_retreating_shot true true 355
+CAST_CLIENT elf_retreating_shot 41 true SightDraw
+CAST_INPUT elf_pinning_shot 1797570993.059457
+CAST_SERVER elf_pinning_shot true true 335
+CAST_CLIENT elf_pinning_shot 41 true SightDraw
+CAST_INPUT elf_arrow_screen 1797570994.160634
+CAST_SERVER elf_arrow_screen true true 531
+CAST_CLIENT elf_arrow_screen 101 true HighDraw
+CAST_INPUT mage.common.mana_bolt 1797570998.359236
+CAST_SERVER mage.common.mana_bolt true true 3231
+CAST_CLIENT mage.common.mana_bolt 62 true -
+CAST_INPUT mage.common.water_ball 1797570999.792902
+CAST_SERVER mage.common.water_ball true true 2747
+CAST_CLIENT mage.common.water_ball 50 true -
+CAST_INPUT mage.common.gravity 1797571001.026982
+CAST_SERVER mage.common.gravity true true 2262
+CAST_CLIENT mage.common.gravity 56 true -
+CAST_INPUT mage.pyro.ember_lance 1797571002.358582
+CAST_SERVER mage.pyro.ember_lance true true 5170
+CAST_CLIENT mage.pyro.ember_lance 47 true EmberCurl
+CAST_INPUT mage.pyro.steam_burst 1797571003.558274
+CAST_SERVER mage.pyro.steam_burst true true 4847
+CAST_CLIENT mage.pyro.steam_burst 68 true WaterCurl
+CAST_INPUT mage.pyro.cinder_ring 1797571005.10845
+CAST_SERVER mage.pyro.cinder_ring true true 6108
+CAST_CLIENT mage.pyro.cinder_ring 106 true EmberCurl
+CAST_INPUT mage.pyro.flame_dart 1797571007.309825
+CAST_SERVER mage.pyro.flame_dart true true 6511
+CAST_CLIENT mage.pyro.flame_dart 39 true EmberCurl
+CAST_INPUT mage.pyro.earth_rise 1797571008.358151
+CAST_SERVER mage.pyro.earth_rise true true 5331
+CAST_CLIENT mage.pyro.earth_rise 69 true RisingGrit
+CAST_INPUT mage.pyro.ember_step 1797571009.908391
+CAST_SERVER mage.pyro.ember_step true true 4201
+CAST_CLIENT mage.pyro.ember_step 47 true EmberCurl
+CAST_INPUT mage.pyro.stone_lance 1797571011.107815
+CAST_SERVER mage.pyro.stone_lance true true 5816
+CAST_CLIENT mage.pyro.stone_lance 47 true RisingGrit
+CAST_INPUT mage.pyro.searing_ward 1797571012.307882
+CAST_SERVER mage.pyro.searing_ward true true 4831
+CAST_CLIENT mage.pyro.searing_ward 47 true EmberCurl
+CAST_INPUT mage.pyro.lava_eruption 1797571013.507895
+CAST_SERVER mage.pyro.lava_eruption true true 8078
+CAST_CLIENT mage.pyro.lava_eruption 83 true RisingGrit
+CAST_INPUT mage.pyro.magma_spear 1797571015.307803
+CAST_SERVER mage.pyro.magma_spear true true 6462
+CAST_CLIENT mage.pyro.magma_spear 48 true EmberCurl
+CAST_INPUT mage.pyro.molten_line 1797571016.492007
+CAST_SERVER mage.pyro.molten_line true true 8724
+CAST_CLIENT mage.pyro.molten_line 100 true EmberCurl
+CAST_INPUT mage.pyro.ashfall 1797571018.573886
+CAST_SERVER mage.pyro.ashfall true true 10988
+CAST_CLIENT mage.pyro.ashfall 158 true WardPetals
+CAST_INPUT mage.pyro.caldera_s_judgment 1797571021.624187
+CAST_SERVER mage.pyro.caldera_s_judgment true true 7269
+CAST_CLIENT mage.pyro.caldera_s_judgment 119 true RisingGrit
+CAST_INPUT mage.cryo.frost_lance 1797571024.023047
+CAST_SERVER mage.cryo.frost_lance true true 5170
+CAST_CLIENT mage.cryo.frost_lance 47 true CrystalTips
+CAST_INPUT mage.cryo.ice_shard 1797571025.206361
+CAST_SERVER mage.cryo.ice_shard true true 5574
+CAST_CLIENT mage.cryo.ice_shard 47 true CrystalTips
+CAST_INPUT mage.cryo.frost_ring 1797571026.407462
+CAST_SERVER mage.cryo.frost_ring true true 4201
+CAST_CLIENT mage.cryo.frost_ring 48 true CrystalTips
+CAST_INPUT mage.cryo.shatter_dart 1797571027.606276
+CAST_SERVER mage.cryo.shatter_dart true true 7141
+CAST_CLIENT mage.cryo.shatter_dart 47 true CrystalTips
+CAST_INPUT mage.cryo.chain_lightning 1797571028.806581
+CAST_SERVER mage.cryo.chain_lightning true true 3877
+CAST_CLIENT mage.cryo.chain_lightning 47 true GatheringFork
+CAST_INPUT mage.cryo.frost_step 1797571030.007163
+CAST_SERVER mage.cryo.frost_step true true 4201
+CAST_CLIENT mage.cryo.frost_step 47 true CrystalTips
+CAST_INPUT mage.cryo.thunder_spear 1797571031.20699
+CAST_SERVER mage.cryo.thunder_spear true true 6462
+CAST_CLIENT mage.cryo.thunder_spear 47 true GatheringFork
+CAST_INPUT mage.cryo.ice_ward 1797571032.407038
+CAST_SERVER mage.cryo.ice_ward true true 4201
+CAST_CLIENT mage.cryo.ice_ward 47 true CrystalTips
+CAST_INPUT mage.cryo.froststorm 1797571033.590156
+CAST_SERVER mage.cryo.froststorm true true 7432
+CAST_CLIENT mage.cryo.froststorm 68 true CrystalTips
+CAST_INPUT mage.cryo.glacial_spike 1797571035.12326
+CAST_SERVER mage.cryo.glacial_spike true true 6462
+CAST_CLIENT mage.cryo.glacial_spike 47 true CrystalTips
+CAST_INPUT mage.cryo.lightning_line 1797571036.306314
+CAST_SERVER mage.cryo.lightning_line true true 5816
+CAST_CLIENT mage.cryo.lightning_line 47 true GatheringFork
+CAST_INPUT mage.cryo.hailfall 1797571037.5059
+CAST_SERVER mage.cryo.hailfall true true 10988
+CAST_CLIENT mage.cryo.hailfall 158 true WardPetals
+CAST_INPUT mage.cryo.eternal_tempest 1797571040.556557
+CAST_SERVER mage.cryo.eternal_tempest true true 7269
+CAST_CLIENT mage.cryo.eternal_tempest 119 true CrystalTips
+CAST_INPUT mage_wind_lance 1797571042.940078
+CAST_SERVER mage_wind_lance true true 3231
+CAST_CLIENT mage_wind_lance 41 true -
+CAST_INPUT mage_tidal_ring 1797571044.022389
+CAST_SERVER mage_tidal_ring true true 2747
+CAST_CLIENT mage_tidal_ring 41 true WaterCurl
+CAST_INPUT mage_arcane_ward 1797571045.122281
+CAST_SERVER mage_arcane_ward true true 0
+CAST_CLIENT mage_arcane_ward 41 true WardPetals
+CAST_INPUT knight.common.bash 1797571696.87232
+CAST_SERVER knight.common.bash true true 315
+CAST_CLIENT knight.common.bash 42 true ShieldBrace
+CAST_INPUT knight.common.whirlwind 1797571697.987612
+CAST_SERVER knight.common.whirlwind true true 394
+CAST_CLIENT knight.common.whirlwind 50 true TurningEdge
+CAST_INPUT knight.common.provoke 1797571699.238279
+CAST_SERVER knight.common.provoke true true 0
+CAST_CLIENT knight.common.provoke 39 true Challenge
+CAST_INPUT knight.steel_knight.counter_slash 1797571700.321236
+CAST_SERVER knight.steel_knight.counter_slash true true 585
+CAST_CLIENT knight.steel_knight.counter_slash 47 true CrossGuard
+CAST_INPUT knight.steel_knight.steel_sweep 1797571701.521127
+CAST_SERVER knight.steel_knight.steel_sweep true true 477
+CAST_CLIENT knight.steel_knight.steel_sweep 47 true DrawnEdge
+CAST_INPUT knight.steel_knight.challenging_strike 1797571702.722117
+CAST_SERVER knight.steel_knight.challenging_strike true true 542
+CAST_CLIENT knight.steel_knight.challenging_strike 47 true Challenge
+CAST_INPUT knight.steel_knight.twin_cyclone 1797571703.921725
+CAST_SERVER knight.steel_knight.twin_cyclone true true 694
+CAST_CLIENT knight.steel_knight.twin_cyclone 68 true TurningEdge
+CAST_INPUT knight.steel_knight.shield_breaker 1797571705.471581
+CAST_SERVER knight.steel_knight.shield_breaker true true 723
+CAST_CLIENT knight.steel_knight.shield_breaker 47 true ShieldBrace
+CAST_INPUT knight.steel_knight.guardian_counter 1797571706.670943
+CAST_SERVER knight.steel_knight.guardian_counter true true 433
+CAST_CLIENT knight.steel_knight.guardian_counter 47 true Shelter
+CAST_INPUT knight.steel_knight.rallying_slash 1797571707.85439
+CAST_SERVER knight.steel_knight.rallying_slash true true 532
+CAST_CLIENT knight.steel_knight.rallying_slash 47 true Challenge
+CAST_INPUT knight.steel_knight.breaker_charge 1797571709.054374
+CAST_SERVER knight.steel_knight.breaker_charge true true 866
+CAST_CLIENT knight.steel_knight.breaker_charge 65 true Ram
+CAST_INPUT knight.steel_knight.vanguard_strike 1797571710.553765
+CAST_SERVER knight.steel_knight.vanguard_strike true true 715
+CAST_CLIENT knight.steel_knight.vanguard_strike 47 true SwordPoint
+CAST_INPUT knight.steel_knight.blade_storm 1797571711.75385
+CAST_SERVER knight.steel_knight.blade_storm true true 1128
+CAST_CLIENT knight.steel_knight.blade_storm 101 true TurningEdge
+CAST_INPUT knight.steel_knight.sweeping_break 1797571713.85407
+CAST_SERVER knight.steel_knight.sweeping_break true true 552
+CAST_CLIENT knight.steel_knight.sweeping_break 47 true DrawnEdge
+CAST_INPUT knight.steel_knight.warcry_assault 1797571715.054902
+CAST_SERVER knight.steel_knight.warcry_assault true true 1045
+CAST_CLIENT knight.steel_knight.warcry_assault 83 true Challenge
+CAST_INPUT knight.steel_knight.unyielding_front 1797571716.855459
+CAST_SERVER knight.steel_knight.unyielding_front true true 1560
+CAST_CLIENT knight.steel_knight.unyielding_front 100 true Shelter
+CAST_INPUT knight.paladin.oathblade 1797571719.52005
+CAST_SERVER knight.paladin.oathblade true true 1064
+CAST_CLIENT knight.paladin.oathblade 65 true CrossGuard
+CAST_INPUT knight.paladin.radiant_sweep 1797571721.020535
+CAST_SERVER knight.paladin.radiant_sweep true true 493
+CAST_CLIENT knight.paladin.radiant_sweep 47 true DrawnEdge
+CAST_INPUT knight.paladin.oath_challenge 1797571722.220169
+CAST_SERVER knight.paladin.oath_challenge true true 691
+CAST_CLIENT knight.paladin.oath_challenge 47 true Challenge
+CAST_INPUT knight.paladin.dawn_burst 1797571723.420024
+CAST_SERVER knight.paladin.dawn_burst true true 607
+CAST_CLIENT knight.paladin.dawn_burst 47 true DawnCrown
+CAST_INPUT knight.paladin.oathbreaker_strike 1797571724.620118
+CAST_SERVER knight.paladin.oathbreaker_strike true true 607
+CAST_CLIENT knight.paladin.oathbreaker_strike 47 true Downstroke
+CAST_INPUT knight.paladin.shield_verdict 1797571725.819675
+CAST_SERVER knight.paladin.shield_verdict true true 749
+CAST_CLIENT knight.paladin.shield_verdict 47 true ShieldBrace
+CAST_INPUT knight.paladin.guardian_slash 1797571727.019702
+CAST_SERVER knight.paladin.guardian_slash true true 552
+CAST_CLIENT knight.paladin.guardian_slash 47 true Challenge
+CAST_INPUT knight.paladin.radiant_charge 1797571728.219698
+CAST_SERVER knight.paladin.radiant_charge true true 866
+CAST_CLIENT knight.paladin.radiant_charge 65 true Ram
+CAST_INPUT knight.paladin.valiant_advance 1797571729.721137
+CAST_SERVER knight.paladin.valiant_advance true true 650
+CAST_CLIENT knight.paladin.valiant_advance 47 true Shelter
+CAST_INPUT knight.paladin.dawn_spiral 1797571730.919651
+CAST_SERVER knight.paladin.dawn_spiral true true 930
+CAST_CLIENT knight.paladin.dawn_spiral 83 true TurningEdge
+CAST_INPUT knight.paladin.sunward_cross 1797571732.719964
+CAST_SERVER knight.paladin.sunward_cross true true 710
+CAST_CLIENT knight.paladin.sunward_cross 65 true CrossGuard
+CAST_INPUT knight.paladin.oathbound_assault 1797571734.219568
+CAST_SERVER knight.paladin.oathbound_assault true true 990
+CAST_CLIENT knight.paladin.oathbound_assault 83 true Challenge
+CAST_INPUT knight.paladin.oath_of_dawn 1797571736.020294
+CAST_SERVER knight.paladin.oath_of_dawn true true 1560
+CAST_CLIENT knight.paladin.oath_of_dawn 101 true DawnCrown
+CAST_INPUT knight_driving_thrust 1797571738.119902
+CAST_SERVER knight_driving_thrust true true 453
+CAST_CLIENT knight_driving_thrust 41 true SwordPoint
+CAST_INPUT knight_crescent_cut 1797571739.220109
+CAST_SERVER knight_crescent_cut true true 414
+CAST_CLIENT knight_crescent_cut 41 true DrawnEdge
+CAST_INPUT knight_guarded_strike 1797571740.32086
+CAST_SERVER knight_guarded_strike true true 374
+CAST_CLIENT knight_guarded_strike 41 true ShieldBrace
+CAST_INPUT dwarf.common.overhead 1797571742.78626
+CAST_SERVER dwarf.common.overhead true true 552
+CAST_CLIENT dwarf.common.overhead 68 true Downstroke
+CAST_INPUT dwarf.common.throw 1797571744.335756
+CAST_SERVER dwarf.common.throw true true 433
+CAST_CLIENT dwarf.common.throw 43 true AxeCoil
+CAST_INPUT dwarf.common.ground 1797571745.468942
+CAST_SERVER dwarf.common.ground true true 473
+CAST_CLIENT dwarf.common.ground 56 true RisingGrit
+CAST_INPUT dwarf.iron_axe.armor_splitter 1797571746.803022
+CAST_SERVER dwarf.iron_axe.armor_splitter true true 591
+CAST_CLIENT dwarf.iron_axe.armor_splitter 47 true Downstroke
+CAST_INPUT dwarf.iron_axe.returning_echo 1797571748.003425
+CAST_SERVER dwarf.iron_axe.returning_echo true true 710
+CAST_CLIENT dwarf.iron_axe.returning_echo 65 true ReturnCoil
+CAST_INPUT dwarf.iron_axe.mountain_sweep 1797571749.502399
+CAST_SERVER dwarf.iron_axe.mountain_sweep true true 512
+CAST_CLIENT dwarf.iron_axe.mountain_sweep 47 true LowEdge
+CAST_INPUT dwarf.iron_axe.crag_cleave 1797571750.701977
+CAST_SERVER dwarf.iron_axe.crag_cleave true true 591
+CAST_CLIENT dwarf.iron_axe.crag_cleave 47 true Downstroke
+CAST_INPUT dwarf.iron_axe.breaker_throw 1797571751.885329
+CAST_SERVER dwarf.iron_axe.breaker_throw true true 670
+CAST_CLIENT dwarf.iron_axe.breaker_throw 47 true AxeCoil
+CAST_INPUT dwarf.iron_axe.stonebound_leap 1797571753.085304
+CAST_SERVER dwarf.iron_axe.stonebound_leap true true 630
+CAST_CLIENT dwarf.iron_axe.stonebound_leap 47 true RisingGrit
+CAST_INPUT dwarf.iron_axe.iron_shoulder 1797571754.286561
+CAST_SERVER dwarf.iron_axe.iron_shoulder true true 532
+CAST_CLIENT dwarf.iron_axe.iron_shoulder 47 true Ram
+CAST_INPUT dwarf.iron_axe.crosscut_axe 1797571755.485574
+CAST_SERVER dwarf.iron_axe.crosscut_axe true true 394
+CAST_CLIENT dwarf.iron_axe.crosscut_axe 65 true ReturnCoil
+CAST_INPUT dwarf.iron_axe.mountain_strike 1797571756.985162
+CAST_SERVER dwarf.iron_axe.mountain_strike true true 827
+CAST_CLIENT dwarf.iron_axe.mountain_strike 47 true RisingGrit
+CAST_INPUT dwarf.iron_axe.shatter_blow 1797571758.168853
+CAST_SERVER dwarf.iron_axe.shatter_blow true true 670
+CAST_CLIENT dwarf.iron_axe.shatter_blow 68 true RisingGrit
+CAST_INPUT dwarf.iron_axe.twin_axe_path 1797571759.718496
+CAST_SERVER dwarf.iron_axe.twin_axe_path true true 986
+CAST_CLIENT dwarf.iron_axe.twin_axe_path 59 true AxeCoil
+CAST_INPUT dwarf.iron_axe.tremor_guard 1797571761.118358
+CAST_SERVER dwarf.iron_axe.tremor_guard true true 591
+CAST_CLIENT dwarf.iron_axe.tremor_guard 47 true RisingGrit
+CAST_INPUT dwarf.iron_axe.mountain_collapse 1797571762.319901
+CAST_SERVER dwarf.iron_axe.mountain_collapse true true 1576
+CAST_CLIENT dwarf.iron_axe.mountain_collapse 101 true RisingGrit
+CAST_INPUT dwarf.gunner.gunner_shot 1797571764.836931
+CAST_SERVER dwarf.gunner.gunner_shot true true 630
+CAST_CLIENT dwarf.gunner.gunner_shot 47 true BoreBrackets
+CAST_INPUT dwarf.gunner.bomb_toss 1797571766.035805
+CAST_SERVER dwarf.gunner.bomb_toss true true 709
+CAST_CLIENT dwarf.gunner.bomb_toss 68 true FuseCurl
+CAST_INPUT dwarf.gunner.shell_burst 1797571767.584935
+CAST_SERVER dwarf.gunner.shell_burst true true 552
+CAST_CLIENT dwarf.gunner.shell_burst 50 true MortarBrace
+CAST_INPUT dwarf.gunner.quickfire 1797571768.834855
+CAST_SERVER dwarf.gunner.quickfire true true 768
+CAST_CLIENT dwarf.gunner.quickfire 65 true BoreBrackets
+CAST_INPUT dwarf.gunner.shrapnel_toss 1797571770.33471
+CAST_SERVER dwarf.gunner.shrapnel_toss true true 630
+CAST_CLIENT dwarf.gunner.shrapnel_toss 104 true FuseCurl
+CAST_INPUT dwarf.gunner.blast_step 1797571772.48392
+CAST_SERVER dwarf.gunner.blast_step true true 552
+CAST_CLIENT dwarf.gunner.blast_step 47 true FanDraw
+CAST_INPUT dwarf.gunner.scatter_shot 1797571773.683552
+CAST_SERVER dwarf.gunner.scatter_shot true true 690
+CAST_CLIENT dwarf.gunner.scatter_shot 47 true FanDraw
+CAST_INPUT dwarf.gunner.skipping_charge 1797571774.884126
+CAST_SERVER dwarf.gunner.skipping_charge true true 866
+CAST_CLIENT dwarf.gunner.skipping_charge 86 true FuseCurl
+CAST_INPUT dwarf.gunner.field_mortar 1797571776.734047
+CAST_SERVER dwarf.gunner.field_mortar true true 1576
+CAST_CLIENT dwarf.gunner.field_mortar 197 true MortarBrace
+CAST_INPUT dwarf.gunner.piercing_round 1797571780.43391
+CAST_SERVER dwarf.gunner.piercing_round true true 749
+CAST_CLIENT dwarf.gunner.piercing_round 47 true BoreBrackets
+CAST_INPUT dwarf.gunner.rolling_charge 1797571781.633344
+CAST_SERVER dwarf.gunner.rolling_charge true true 709
+CAST_CLIENT dwarf.gunner.rolling_charge 47 true RollFuse
+CAST_INPUT dwarf.gunner.siege_pattern 1797571782.833296
+CAST_SERVER dwarf.gunner.siege_pattern true true 1064
+CAST_CLIENT dwarf.gunner.siege_pattern 104 true MortarBrace
+CAST_INPUT dwarf.gunner.siege_barrage 1797571784.982958
+CAST_SERVER dwarf.gunner.siege_barrage true true 2048
+CAST_CLIENT dwarf.gunner.siege_barrage 173 true MortarBrace
+CAST_INPUT dwarf_hooking_chop 1797571788.283071
+CAST_SERVER dwarf_hooking_chop true true 414
+CAST_CLIENT dwarf_hooking_chop 38 true Downstroke
+CAST_INPUT dwarf_low_sweep 1797571789.333561
+CAST_SERVER dwarf_low_sweep true true 430
+CAST_CLIENT dwarf_low_sweep 41 true LowEdge
+CAST_INPUT dwarf_braced_throw 1797571790.432764
+CAST_SERVER dwarf_braced_throw true true 532
+CAST_CLIENT dwarf_braced_throw 59 true AxeCoil
+CAST_INPUT elf.common.aimed 1797571793.216503
+CAST_SERVER elf.common.aimed true true 552
+CAST_CLIENT elf.common.aimed 52 true SightDraw
+CAST_INPUT elf.common.rapid 1797571794.500425
+CAST_SERVER elf.common.rapid true true 651
+CAST_CLIENT elf.common.rapid 62 true QuickDraw
+CAST_INPUT elf.common.multi 1797571795.94947
+CAST_SERVER elf.common.multi true true 296
+CAST_CLIENT elf.common.multi 46 true FanDraw
+CAST_INPUT elf.marksman.weakpoint_shot 1797571797.132725
+CAST_SERVER elf.marksman.weakpoint_shot true true 650
+CAST_CLIENT elf.marksman.weakpoint_shot 47 true SightDraw
+CAST_INPUT elf.marksman.moving_volley 1797571798.316928
+CAST_SERVER elf.marksman.moving_volley true true 846
+CAST_CLIENT elf.marksman.moving_volley 83 true QuickDraw
+CAST_INPUT elf.marksman.piercing_line 1797571800.116315
+CAST_SERVER elf.marksman.piercing_line true true 630
+CAST_CLIENT elf.marksman.piercing_line 47 true PiercingDraw
+CAST_INPUT elf.marksman.heavy_draw 1797571801.316641
+CAST_SERVER elf.marksman.heavy_draw true true 906
+CAST_CLIENT elf.marksman.heavy_draw 77 true SightDraw
+CAST_INPUT elf.marksman.precision_volley 1797571803.015849
+CAST_SERVER elf.marksman.precision_volley true true 976
+CAST_CLIENT elf.marksman.precision_volley 83 true QuickDraw
+CAST_INPUT elf.marksman.fan_break 1797571804.81615
+CAST_SERVER elf.marksman.fan_break true true 552
+CAST_CLIENT elf.marksman.fan_break 47 true FanDraw
+CAST_INPUT elf.marksman.hunter_s_focus 1797571806.016184
+CAST_SERVER elf.marksman.hunter_s_focus true true 657
+CAST_CLIENT elf.marksman.hunter_s_focus 47 true Shelter
+CAST_INPUT elf.marksman.retreating_fire 1797571807.215582
+CAST_SERVER elf.marksman.retreating_fire true true 630
+CAST_CLIENT elf.marksman.retreating_fire 47 true SightDraw
+CAST_INPUT elf.marksman.piercing_volley 1797571808.416301
+CAST_SERVER elf.marksman.piercing_volley true true 749
+CAST_CLIENT elf.marksman.piercing_volley 47 true FanDraw
+CAST_INPUT elf.marksman.mark_breaker 1797571809.617354
+CAST_SERVER elf.marksman.mark_breaker true true 788
+CAST_CLIENT elf.marksman.mark_breaker 47 true SightDraw
+CAST_INPUT elf.marksman.crossfire 1797571810.816825
+CAST_SERVER elf.marksman.crossfire true true 433
+CAST_CLIENT elf.marksman.crossfire 65 true CrossGuard
+CAST_INPUT elf.marksman.arrow_rain 1797571812.315367
+CAST_SERVER elf.marksman.arrow_rain true true 1354
+CAST_CLIENT elf.marksman.arrow_rain 140 true HighDraw
+CAST_INPUT elf.marksman.grand_volley 1797571815.065174
+CAST_SERVER elf.marksman.grand_volley true true 1773
+CAST_CLIENT elf.marksman.grand_volley 119 true FanDraw
+CAST_INPUT elf.magic_archer.elemental_arrow 1797571818.10002
+CAST_SERVER elf.magic_archer.elemental_arrow true true 1731
+CAST_CLIENT elf.magic_archer.elemental_arrow 47 true LeafDraw
+CAST_INPUT elf.magic_archer.spark_volley 1797571819.299183
+CAST_SERVER elf.magic_archer.spark_volley true true 2424
+CAST_CLIENT elf.magic_archer.spark_volley 82 true QuickDraw
+CAST_INPUT elf.magic_archer.vine_trap 1797571821.098141
+CAST_SERVER elf.magic_archer.vine_trap true true 2076
+CAST_CLIENT elf.magic_archer.vine_trap 139 true RootDraw
+CAST_INPUT elf.magic_archer.bloom_shot 1797571823.832022
+CAST_SERVER elf.magic_archer.bloom_shot true true 2804
+CAST_CLIENT elf.magic_archer.bloom_shot 47 true LeafDraw
+CAST_INPUT elf.magic_archer.storm_arrow 1797571825.031911
+CAST_SERVER elf.magic_archer.storm_arrow true true 2077
+CAST_CLIENT elf.magic_archer.storm_arrow 67 true GatheringFork
+CAST_INPUT elf.magic_archer.rooting_fan 1797571826.565338
+CAST_SERVER elf.magic_archer.rooting_fan true true 1673
+CAST_CLIENT elf.magic_archer.rooting_fan 47 true FanDraw
+CAST_INPUT elf.magic_archer.warden_arrow 1797571827.765589
+CAST_SERVER elf.magic_archer.warden_arrow true true 1731
+CAST_CLIENT elf.magic_archer.warden_arrow 46 true Shelter
+CAST_INPUT elf.magic_archer.gliding_shot 1797571828.965148
+CAST_SERVER elf.magic_archer.gliding_shot true true 1904
+CAST_CLIENT elf.magic_archer.gliding_shot 47 true LeafDraw
+CAST_INPUT elf.magic_archer.spirit_rain 1797571830.149898
+CAST_SERVER elf.magic_archer.spirit_rain true true 3692
+CAST_CLIENT elf.magic_archer.spirit_rain 140 true HighDraw
+CAST_INPUT elf.magic_archer.elemental_pierce 1797571832.898982
+CAST_SERVER elf.magic_archer.elemental_pierce true true 2077
+CAST_CLIENT elf.magic_archer.elemental_pierce 47 true PiercingDraw
+CAST_INPUT elf.magic_archer.echo_arrows 1797571834.099385
+CAST_SERVER elf.magic_archer.echo_arrows true true 3462
+CAST_CLIENT elf.magic_archer.echo_arrows 101 true QuickDraw
+CAST_INPUT elf.magic_archer.vine_burst 1797571836.199632
+CAST_SERVER elf.magic_archer.vine_burst true true 2308
+CAST_CLIENT elf.magic_archer.vine_burst 68 true RootDraw
+CAST_INPUT elf.magic_archer.spirit_arrowfall 1797571837.748867
+CAST_SERVER elf.magic_archer.spirit_arrowfall true true 4848
+CAST_CLIENT elf.magic_archer.spirit_arrowfall 118 true HighDraw
+CAST_INPUT elf_retreating_shot 1797571840.132847
+CAST_SERVER elf_retreating_shot true true 355
+CAST_CLIENT elf_retreating_shot 41 true SightDraw
+CAST_INPUT elf_pinning_shot 1797571841.231049
+CAST_SERVER elf_pinning_shot true true 335
+CAST_CLIENT elf_pinning_shot 41 true SightDraw
+CAST_INPUT elf_arrow_screen 1797571842.331006
+CAST_SERVER elf_arrow_screen true true 531
+CAST_CLIENT elf_arrow_screen 101 true HighDraw
+CAST_INPUT mage.common.mana_bolt 1797571845.780448
+CAST_SERVER mage.common.mana_bolt true true 3231
+CAST_CLIENT mage.common.mana_bolt 61 true ArcaneSpindle
+CAST_INPUT mage.common.water_ball 1797571847.229928
+CAST_SERVER mage.common.water_ball true true 2747
+CAST_CLIENT mage.common.water_ball 51 true WaterCurl
+CAST_INPUT mage.common.gravity 1797571848.463188
+CAST_SERVER mage.common.gravity true true 2262
+CAST_CLIENT mage.common.gravity 57 true GravityWell
+CAST_INPUT mage.pyro.ember_lance 1797571849.813543
+CAST_SERVER mage.pyro.ember_lance true true 5170
+CAST_CLIENT mage.pyro.ember_lance 48 true EmberCurl
+CAST_INPUT mage.pyro.steam_burst 1797571850.996835
+CAST_SERVER mage.pyro.steam_burst true true 4847
+CAST_CLIENT mage.pyro.steam_burst 69 true WaterCurl
+CAST_INPUT mage.pyro.cinder_ring 1797571852.547118
+CAST_SERVER mage.pyro.cinder_ring true true 6108
+CAST_CLIENT mage.pyro.cinder_ring 108 true EmberCurl
+CAST_INPUT mage.pyro.flame_dart 1797571854.745872
+CAST_SERVER mage.pyro.flame_dart true true 6511
+CAST_CLIENT mage.pyro.flame_dart 39 true EmberCurl
+CAST_INPUT mage.pyro.earth_rise 1797571855.796686
+CAST_SERVER mage.pyro.earth_rise true true 5331
+CAST_CLIENT mage.pyro.earth_rise 67 true RisingGrit
+CAST_INPUT mage.pyro.ember_step 1797571857.347807
+CAST_SERVER mage.pyro.ember_step true true 4201
+CAST_CLIENT mage.pyro.ember_step 47 true EmberCurl
+CAST_INPUT mage.pyro.stone_lance 1797571858.547776
+CAST_SERVER mage.pyro.stone_lance true true 5816
+CAST_CLIENT mage.pyro.stone_lance 47 true RisingGrit
+CAST_INPUT mage.pyro.searing_ward 1797571859.730179
+CAST_SERVER mage.pyro.searing_ward true true 4831
+CAST_CLIENT mage.pyro.searing_ward 47 true WardPetals
+CAST_INPUT mage.pyro.lava_eruption 1797571860.914344
+CAST_SERVER mage.pyro.lava_eruption true true 8078
+CAST_CLIENT mage.pyro.lava_eruption 82 true RisingGrit
+CAST_INPUT mage.pyro.magma_spear 1797571862.712181
+CAST_SERVER mage.pyro.magma_spear true true 6462
+CAST_CLIENT mage.pyro.magma_spear 48 true EmberCurl
+CAST_INPUT mage.pyro.molten_line 1797571863.895748
+CAST_SERVER mage.pyro.molten_line true true 8724
+CAST_CLIENT mage.pyro.molten_line 101 true EmberCurl
+CAST_INPUT mage.pyro.ashfall 1797571865.995559
+CAST_SERVER mage.pyro.ashfall true true 11810
+CAST_CLIENT mage.pyro.ashfall 159 true FallingShards
+CAST_INPUT mage.pyro.caldera_s_judgment 1797571869.029797
+CAST_SERVER mage.pyro.caldera_s_judgment true true 7269
+CAST_CLIENT mage.pyro.caldera_s_judgment 119 true RisingGrit
+CAST_INPUT mage.cryo.frost_lance 1797571970.790529
+CAST_SERVER mage.cryo.frost_lance true true 5170
+CAST_CLIENT mage.cryo.frost_lance 47 true CrystalTips
+CAST_INPUT mage.cryo.ice_shard 1797571971.973869
+CAST_SERVER mage.cryo.ice_shard true true 4847
+CAST_CLIENT mage.cryo.ice_shard 47 true CrystalTips
+CAST_INPUT mage.cryo.frost_ring 1797571973.173736
+CAST_SERVER mage.cryo.frost_ring true true 4201
+CAST_CLIENT mage.cryo.frost_ring 47 true CrystalTips
+CAST_INPUT mage.cryo.shatter_dart 1797571974.358105
+CAST_SERVER mage.cryo.shatter_dart true true 7141
+CAST_CLIENT mage.cryo.shatter_dart 48 true CrystalTips
+CAST_INPUT mage.cryo.chain_lightning 1797571975.557949
+CAST_SERVER mage.cryo.chain_lightning true true 4459
+CAST_CLIENT mage.cryo.chain_lightning 47 true GatheringFork
+CAST_INPUT mage.cryo.frost_step 1797571976.742082
+CAST_SERVER mage.cryo.frost_step true true 4201
+CAST_CLIENT mage.cryo.frost_step 47 true CrystalTips
+CAST_INPUT mage.cryo.thunder_spear 1797571977.941911
+CAST_SERVER mage.cryo.thunder_spear true true 6462
+CAST_CLIENT mage.cryo.thunder_spear 47 true GatheringFork
+CAST_INPUT mage.cryo.ice_ward 1797571979.125238
+CAST_SERVER mage.cryo.ice_ward true true 4201
+CAST_CLIENT mage.cryo.ice_ward 48 true WardPetals
+CAST_INPUT mage.cryo.froststorm 1797571980.323897
+CAST_SERVER mage.cryo.froststorm true true 7432
+CAST_CLIENT mage.cryo.froststorm 68 true CrystalTips
+CAST_INPUT mage.cryo.glacial_spike 1797571981.873218
+CAST_SERVER mage.cryo.glacial_spike true true 6462
+CAST_CLIENT mage.cryo.glacial_spike 47 true CrystalTips
+CAST_INPUT mage.cryo.lightning_line 1797571983.073678
+CAST_SERVER mage.cryo.lightning_line true true 5816
+CAST_CLIENT mage.cryo.lightning_line 47 true GatheringFork
+CAST_INPUT mage.cryo.hailfall 1797571984.257469
+CAST_SERVER mage.cryo.hailfall true true 10988
+CAST_CLIENT mage.cryo.hailfall 157 true FallingShards
+CAST_INPUT mage.cryo.eternal_tempest 1797571987.307283
+CAST_SERVER mage.cryo.eternal_tempest true true 7269
+CAST_CLIENT mage.cryo.eternal_tempest 120 true CrystalTips
+CAST_INPUT mage_wind_lance 1797571989.706787
+CAST_SERVER mage_wind_lance true true 3231
+CAST_CLIENT mage_wind_lance 41 true Wind
+CAST_INPUT mage_tidal_ring 1797571990.789815
+CAST_SERVER mage_tidal_ring true true 2747
+CAST_CLIENT mage_tidal_ring 41 true WaterCurl
+CAST_INPUT mage_arcane_ward 1797571991.891309
+CAST_SERVER mage_arcane_ward true true 0
+CAST_CLIENT mage_arcane_ward 41 true WardPetals

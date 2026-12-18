@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영웅 스킬 128종 · The Last Throne</title>
+<style>
+*{box-sizing:border-box}body{background:#0f171f;color:#f5f1df;font:16px/1.55 system-ui,sans-serif;margin:0}
+main{max-width:1440px;margin:auto;padding:clamp(12px,3vw,42px)}p{color:#b8c9ce;margin:.3em 0 1.5em}h1{font-size:clamp(20px,3vw,32px);margin:0}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+a{color:#ebcb86}section{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,27%);gap:22px}
+video{display:block;width:100%;background:#05070b;border-radius:6px;aspect-ratio:1152/666}
+button,input,select{border:1px solid #40535c;background:#18252e;color:inherit;font:inherit;padding:7px 13px;border-radius:5px}button,select{cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:#d7b663;color:#ffe3a2}button[aria-pressed=true]{background:#403522}
+nav{margin:0 0 16px}footer{margin:14px 0}label{display:flex;align-items:center;gap:6px}input[type=search]{margin-left:auto;min-width:230px}
+aside{max-height:min(64vh,685px);overflow:auto;scrollbar-color:#596872 #111a20}
+aside button{display:flex;gap:10px;text-align:left;width:100%;border-radius:0;border:0;border-bottom:1px solid #2d414c;padding:10px;font-size:15px}
+time{font-variant-numeric:tabular-nums;color:#9fc1cf}output{display:block;font-size:20px;margin-top:12px;color:#efce84}
+@media(max-width:860px){section{grid-template-columns:1fr;gap:0}input[type=search]{width:100%}aside{max-height:40vh}button,select{font-size:14px}p{font-size:14px}}
+</style>
+<main>
+<header><h1>영웅 스킬 128종</h1><a href="comparison.mp4">수정 전후 14종 비교 ↗</a></header>
+<p>The Last Throne 0.117.36 · Studio 1인 전투 시험 · 원하는 기술을 누르면 해당 시점부터 재생합니다.</p>
+<nav aria-label="영웅 선택"><input type="search" placeholder="영문 스킬 이름 검색" aria-label="영문 스킬 이름 검색"></nav>
+<section>
+<div>
+<video src="all-skills.mp4" playsinline controls preload="auto"></video>
+<output></output>
+<footer>
+<button id="back">이전</button><button id="again">다시 보기</button><button id="next">다음</button>
+<select aria-label="재생 속도"><option value=".25">0.25배</option><option value=".5">0.5배</option><option value="1" selected>1배</option></select>
+<label><input id="repeat" type="checkbox">한 기술 반복</label>
+</footer>
+</div>
+<aside aria-label="스킬 목록"></aside>
+</section>
+</main>
+<script>
+const skills=[["knight", 1, "SHIELD BASH", 0.07, "knight.common.bash"],
+ ["knight", 2, "WHIRLWIND", 1.185, "knight.common.whirlwind"],
+ ["knight", 3, "PROVOKE", 2.436, "knight.common.provoke"],
+ ["knight", 4, "COUNTER SLASH", 3.519, "knight.steel_knight.counter_slash"],
+ ["knight", 5, "STEEL SWEEP", 4.719, "knight.steel_knight.steel_sweep"],
+ ["knight", 6, "CHALLENGING STRIKE", 5.92, "knight.steel_knight.challenging_strike"],
+ ["knight", 7, "TWIN CYCLONE", 7.119, "knight.steel_knight.twin_cyclone"],
+ ["knight", 8, "SHIELD BREAKER", 8.669, "knight.steel_knight.shield_breaker"],
+ ["knight", 9, "GUARDIAN COUNTER", 9.869, "knight.steel_knight.guardian_counter"],
+ ["knight", 10, "RALLYING SLASH", 11.052, "knight.steel_knight.rallying_slash"],
+ ["knight", 11, "BREAKER CHARGE", 12.252, "knight.steel_knight.breaker_charge"],
+ ["knight", 12, "VANGUARD STRIKE", 13.751, "knight.steel_knight.vanguard_strike"],
+ ["knight", 13, "BLADE STORM", 14.952, "knight.steel_knight.blade_storm"],
+ ["knight", 14, "SWEEPING BREAK", 17.052, "knight.steel_knight.sweeping_break"],
+ ["knight", 15, "WARCRY ASSAULT", 18.253, "knight.steel_knight.warcry_assault"],
+ ["knight", 16, "UNYIELDING FRONT", 20.053, "knight.steel_knight.unyielding_front"],
+ ["knight", 17, "OATHBLADE", 22.337, "knight.paladin.oathblade"],
+ ["knight", 18, "RADIANT SWEEP", 23.837, "knight.paladin.radiant_sweep"],
+ ["knight", 19, "OATH CHALLENGE", 25.037, "knight.paladin.oath_challenge"],
+ ["knight", 20, "DAWN BURST", 26.237, "knight.paladin.dawn_burst"],
+ ["knight", 21, "OATHBREAKER STRIKE", 27.437, "knight.paladin.oathbreaker_strike"],
+ ["knight", 22, "SHIELD VERDICT", 28.636, "knight.paladin.shield_verdict"],
+ ["knight", 23, "GUARDIAN SLASH", 29.836, "knight.paladin.guardian_slash"],
+ ["knight", 24, "RADIANT CHARGE", 31.036, "knight.paladin.radiant_charge"],
+ ["knight", 25, "VALIANT ADVANCE", 32.538, "knight.paladin.valiant_advance"],
+ ["knight", 26, "DAWN SPIRAL", 33.736, "knight.paladin.dawn_spiral"],
+ ["knight", 27, "SUNWARD CROSS", 35.537, "knight.paladin.sunward_cross"],
+ ["knight", 28, "OATHBOUND ASSAULT", 37.036, "knight.paladin.oathbound_assault"],
+ ["knight", 29, "OATH OF DAWN", 38.837, "knight.paladin.oath_of_dawn"],
+ ["knight", 30, "DRIVING THRUST", 40.937, "knight_driving_thrust"],
+ ["knight", 31, "CRESCENT CUT", 42.037, "knight_crescent_cut"],
+ ["knight", 32, "GUARDED STRIKE", 43.137, "knight_guarded_strike"],
+ ["dwarf", 1, "OVERHEAD SMASH", 44.37, "dwarf.common.overhead"],
+ ["dwarf", 2, "AXE THROW", 45.919, "dwarf.common.throw"],
+ ["dwarf", 3, "GROUND SLAM", 47.053, "dwarf.common.ground"],
+ ["dwarf", 4, "ARMOR SPLITTER", 48.387, "dwarf.iron_axe.armor_splitter"],
+ ["dwarf", 5, "RETURNING ECHO", 49.587, "dwarf.iron_axe.returning_echo"],
+ ["dwarf", 6, "MOUNTAIN SWEEP", 51.086, "dwarf.iron_axe.mountain_sweep"],
+ ["dwarf", 7, "CRAG CLEAVE", 52.286, "dwarf.iron_axe.crag_cleave"],
+ ["dwarf", 8, "BREAKER THROW", 53.469, "dwarf.iron_axe.breaker_throw"],
+ ["dwarf", 9, "STONEBOUND LEAP", 54.669, "dwarf.iron_axe.stonebound_leap"],
+ ["dwarf", 10, "IRON SHOULDER", 55.87, "dwarf.iron_axe.iron_shoulder"],
+ ["dwarf", 11, "CROSSCUT AXE", 57.069, "dwarf.iron_axe.crosscut_axe"],
+ ["dwarf", 12, "MOUNTAIN STRIKE", 58.569, "dwarf.iron_axe.mountain_strike"],
+ ["dwarf", 13, "SHATTER BLOW", 59.753, "dwarf.iron_axe.shatter_blow"],
+ ["dwarf", 14, "TWIN AXE PATH", 61.302, "dwarf.iron_axe.twin_axe_path"],
+ ["dwarf", 15, "TREMOR GUARD", 62.702, "dwarf.iron_axe.tremor_guard"],
+ ["dwarf", 16, "MOUNTAIN COLLAPSE", 63.904, "dwarf.iron_axe.mountain_collapse"],
+ ["dwarf", 17, "GUNNER SHOT", 66.037, "dwarf.gunner.gunner_shot"],
+ ["dwarf", 18, "BOMB TOSS", 67.236, "dwarf.gunner.bomb_toss"],
+ ["dwarf", 19, "SHELL BURST", 68.785, "dwarf.gunner.shell_burst"],
+ ["dwarf", 20, "QUICKFIRE", 70.035, "dwarf.gunner.quickfire"],
+ ["dwarf", 21, "SHRAPNEL TOSS", 71.534, "dwarf.gunner.shrapnel_toss"],
+ ["dwarf", 22, "BLAST STEP", 73.684, "dwarf.gunner.blast_step"],
+ ["dwarf", 23, "SCATTER SHOT", 74.883, "dwarf.gunner.scatter_shot"],
+ ["dwarf", 24, "SKIPPING CHARGE", 76.084, "dwarf.gunner.skipping_charge"],
+ ["dwarf", 25, "FIELD MORTAR", 77.934, "dwarf.gunner.field_mortar"],
+ ["dwarf", 26, "PIERCING ROUND", 81.634, "dwarf.gunner.piercing_round"],
+ ["dwarf", 27, "ROLLING CHARGE", 82.833, "dwarf.gunner.rolling_charge"],
+ ["dwarf", 28, "SIEGE PATTERN", 84.033, "dwarf.gunner.siege_pattern"],
+ ["dwarf", 29, "SIEGE BARRAGE", 86.183, "dwarf.gunner.siege_barrage"],
+ ["dwarf", 30, "HOOKING CHOP", 89.483, "dwarf_hooking_chop"],
+ ["dwarf", 31, "LOW SWEEP", 90.533, "dwarf_low_sweep"],
+ ["dwarf", 32, "BRACED THROW", 91.632, "dwarf_braced_throw"],
+ ["elf", 1, "AIMED SHOT", 93.17, "elf.common.aimed"],
+ ["elf", 2, "RAPID FIRE", 94.454, "elf.common.rapid"],
+ ["elf", 3, "MULTI SHOT", 95.903, "elf.common.multi"],
+ ["elf", 4, "WEAKPOINT SHOT", 97.086, "elf.marksman.weakpoint_shot"],
+ ["elf", 5, "MOVING VOLLEY", 98.27, "elf.marksman.moving_volley"],
+ ["elf", 6, "PIERCING LINE", 100.07, "elf.marksman.piercing_line"],
+ ["elf", 7, "HEAVY DRAW", 101.27, "elf.marksman.heavy_draw"],
+ ["elf", 8, "PRECISION VOLLEY", 102.969, "elf.marksman.precision_volley"],
+ ["elf", 9, "FAN BREAK", 104.77, "elf.marksman.fan_break"],
+ ["elf", 10, "HUNTER'S FOCUS", 105.97, "elf.marksman.hunter_s_focus"],
+ ["elf", 11, "RETREATING FIRE", 107.169, "elf.marksman.retreating_fire"],
+ ["elf", 12, "PIERCING VOLLEY", 108.37, "elf.marksman.piercing_volley"],
+ ["elf", 13, "MARK BREAKER", 109.571, "elf.marksman.mark_breaker"],
+ ["elf", 14, "CROSSFIRE", 110.77, "elf.marksman.crossfire"],
+ ["elf", 15, "ARROW RAIN", 112.269, "elf.marksman.arrow_rain"],
+ ["elf", 16, "GRAND VOLLEY", 115.019, "elf.marksman.grand_volley"],
+ ["elf", 17, "ELEMENTAL ARROW", 117.637, "elf.magic_archer.elemental_arrow"],
+ ["elf", 18, "SPARK VOLLEY", 118.836, "elf.magic_archer.spark_volley"],
+ ["elf", 19, "VINE TRAP", 120.635, "elf.magic_archer.vine_trap"],
+ ["elf", 20, "BLOOM SHOT", 123.369, "elf.magic_archer.bloom_shot"],
+ ["elf", 21, "STORM ARROW", 124.569, "elf.magic_archer.storm_arrow"],
+ ["elf", 22, "ROOTING FAN", 126.102, "elf.magic_archer.rooting_fan"],
+ ["elf", 23, "WARDEN ARROW", 127.302, "elf.magic_archer.warden_arrow"],
+ ["elf", 24, "GLIDING SHOT", 128.502, "elf.magic_archer.gliding_shot"],
+ ["elf", 25, "SPIRIT RAIN", 129.687, "elf.magic_archer.spirit_rain"],
+ ["elf", 26, "ELEMENTAL PIERCE", 132.436, "elf.magic_archer.elemental_pierce"],
+ ["elf", 27, "ECHO ARROWS", 133.636, "elf.magic_archer.echo_arrows"],
+ ["elf", 28, "VINE BURST", 135.736, "elf.magic_archer.vine_burst"],
+ ["elf", 29, "SPIRIT ARROWFALL", 137.286, "elf.magic_archer.spirit_arrowfall"],
+ ["elf", 30, "RETREATING SHOT", 139.669, "elf_retreating_shot"],
+ ["elf", 31, "PINNING SHOT", 140.768, "elf_pinning_shot"],
+ ["elf", 32, "ARROW SCREEN", 141.868, "elf_arrow_screen"],
+ ["mage", 1, "MANA BOLT", 144.07, "mage.common.mana_bolt"],
+ ["mage", 2, "WATER BALL", 145.519, "mage.common.water_ball"],
+ ["mage", 3, "GRAVITY", 146.753, "mage.common.gravity"],
+ ["mage", 4, "EMBER LANCE", 148.103, "mage.pyro.ember_lance"],
+ ["mage", 5, "STEAM BURST", 149.286, "mage.pyro.steam_burst"],
+ ["mage", 6, "CINDER RING", 150.837, "mage.pyro.cinder_ring"],
+ ["mage", 7, "FLAME DART", 153.035, "mage.pyro.flame_dart"],
+ ["mage", 8, "EARTH RISE", 154.086, "mage.pyro.earth_rise"],
+ ["mage", 9, "EMBER STEP", 155.637, "mage.pyro.ember_step"],
+ ["mage", 10, "STONE LANCE", 156.837, "mage.pyro.stone_lance"],
+ ["mage", 11, "SEARING WARD", 158.02, "mage.pyro.searing_ward"],
+ ["mage", 12, "LAVA ERUPTION", 159.204, "mage.pyro.lava_eruption"],
+ ["mage", 13, "MAGMA SPEAR", 161.002, "mage.pyro.magma_spear"],
+ ["mage", 14, "MOLTEN LINE", 162.185, "mage.pyro.molten_line"],
+ ["mage", 15, "ASHFALL", 164.285, "mage.pyro.ashfall"],
+ ["mage", 16, "CALDERA'S JUDGMENT", 167.319, "mage.pyro.caldera_s_judgment"],
+ ["mage", 17, "FROST LANCE", 173.07, "mage.cryo.frost_lance"],
+ ["mage", 18, "ICE SHARD", 174.253, "mage.cryo.ice_shard"],
+ ["mage", 19, "FROST RING", 175.453, "mage.cryo.frost_ring"],
+ ["mage", 20, "SHATTER DART", 176.638, "mage.cryo.shatter_dart"],
+ ["mage", 21, "CHAIN LIGHTNING", 177.837, "mage.cryo.chain_lightning"],
+ ["mage", 22, "FROST STEP", 179.022, "mage.cryo.frost_step"],
+ ["mage", 23, "THUNDER SPEAR", 180.221, "mage.cryo.thunder_spear"],
+ ["mage", 24, "ICE WARD", 181.405, "mage.cryo.ice_ward"],
+ ["mage", 25, "FROSTSTORM", 182.603, "mage.cryo.froststorm"],
+ ["mage", 26, "GLACIAL SPIKE", 184.153, "mage.cryo.glacial_spike"],
+ ["mage", 27, "LIGHTNING LINE", 185.353, "mage.cryo.lightning_line"],
+ ["mage", 28, "HAILFALL", 186.537, "mage.cryo.hailfall"],
+ ["mage", 29, "ETERNAL TEMPEST", 189.587, "mage.cryo.eternal_tempest"],
+ ["mage", 30, "WIND LANCE", 191.986, "mage_wind_lance"],
+ ["mage", 31, "TIDAL RING", 193.069, "mage_tidal_ring"],
+ ["mage", 32, "ARCANE WARD", 194.171, "mage_arcane_ward"]]
+const heroes={all:'전체',knight:'기사',dwarf:'드워프',elf:'엘프',mage:'마법사'}
+const get=selector=>document.querySelector(selector)
+const video=get('video'), list=get('aside'), query=get('[type=search]'), repeat=get('#repeat')
+let filter='all', active=0
+function seek(i){
+ active=(i+skills.length)%skills.length
+ video.currentTime=skills[active][3]
+ video.play()
+ mark()
+}
+function mark(){
+ const [key,index,title]=skills[active]
+ get('output').textContent=heroes[key]+' · '+index+' / 32　'+title
+ for(const b of list.children)b.setAttribute('aria-pressed',Number(b.value)===active)
+ const current=list.querySelector('[aria-pressed=true]')
+ if(current&&!list.matches(':hover')&&!list.contains(document.activeElement)){
+  const y=current.getBoundingClientRect().top-list.getBoundingClientRect().top
+  if(y<0||y+current.offsetHeight>list.clientHeight)list.scrollTop+=y-list.clientHeight/2
+ }
+}
+function fill(){
+ list.replaceChildren()
+ for(const b of get('nav').querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===filter)
+ skills.forEach(([key,index,title,at,id],i)=>{
+  if((filter!=='all'&&key!==filter)||!(title+' '+id).toLowerCase().includes(query.value.trim().toLowerCase()))return
+  const button=document.createElement('button'),time=document.createElement('time')
+  time.textContent=Math.floor(at/60)+':'+String(Math.floor(at%60)).padStart(2,'0')
+  button.append(time,title)
+  button.value=i
+  button.onclick=()=>seek(i)
+  list.append(button)
+ })
+ if(!list.childElementCount)list.textContent="검색 결과가 없습니다."
+ mark()
+}
+for(const [id,name] of Object.entries(heroes)){
+ const b=document.createElement('button')
+ b.textContent=name
+ b.value=id
+ b.onclick=()=>{filter=id;query.value='';fill();list.scrollTop=0}
+ query.before(b)
+}
+function sync(){
+ const now=video.currentTime
+ if(repeat.checked&&!video.seeking&&now>=(skills[active+1]?.[3]??video.duration)){seek(active);return}
+ if(repeat.checked||video.seeking)return
+ const i=Math.max(0,skills.findLastIndex(s=>s[3]<=now+.001))
+ if(i!==active&&i>=0){active=i;mark()}
+}
+video.ontimeupdate=sync
+let frame
+function watch(){
+ if(!video.paused){sync();frame=requestAnimationFrame(watch)}
+}
+video.onplay=()=>{cancelAnimationFrame(frame);watch()}
+video.onended=()=>{if(repeat.checked)seek(active)}
+get('#again').onclick=()=>seek(active)
+get('#next').onclick=()=>seek(active+1)
+get('#back').onclick=()=>seek(active-1)
+get('select').onchange=e=>video.playbackRate=Number(e.target.value)
+query.oninput=fill
+fill()
+</script>
+</html>

@@ -122,7 +122,9 @@ require(client.AdvancedSkillVisual).start()
 require(client.K0HitEffects).start()
 local config=require(rs.Shared.K0Config)
 local camera=workspace.CurrentCamera
-local gui=Instance.new("ScreenGui",p.PlayerGui)
+local gui=Instance.new("ScreenGui")
+gui.ResetOnSpawn=false
+gui.Parent=p.PlayerGui
 local label=Instance.new("TextLabel")
 label.Size=UDim2.new(1,0,0,40)
 label.BackgroundTransparency=1

@@ -4,7 +4,7 @@
 
 | 확인 범위 | 상태 | 근거 |
 | --- | --- | --- |
-| 최신 고정 빌드 | 0.117.35에서 드워프 강타와 기사 회전, 엘프·마법사의 이동 중 시전 방향을 조정했다. | [직접 플레이 영상·회귀 검사](../evidence/skill-play-20261216/README.md) · [빌드 명세](../evidence/skill-play-20261216/build.json) |
+| 최신 고정 빌드 | 0.117.36에서 영웅 4명의 스킬 128종에 준비 자세와 무기별 효과를 맞추고 포격 반동과 잔상을 조정했다. | [플레이·비교 영상과 검사](../evidence/skill-preparation-20261218/README.md) · [빌드 명세](../evidence/skill-preparation-20261218/build.json) |
 | 최신 비공개 게시 | 0.117.26, 로비 127·배틀 52. 두 게시 버전의 스크립트를 고정 빌드와 대조했다. | [게시와 스크립트 검증](../evidence/release-0.117.26-20261130/README.md) |
 | Roblox Player의 로비 진입 검증 기록 | 0.115.33에서 Dawnspire 입장과 기존 영웅 표시를 확인했다. | [해당 Player 확인](../evidence/release-0.115.33-20261121/README.md) |
 
