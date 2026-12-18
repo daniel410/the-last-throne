@@ -15,6 +15,7 @@ kinds = {
     'MagmaImp': 'magma_imp', 'MagmaGolem': 'magma_golem',
     'InfernoOverlord': 'inferno_overlord', 'CalderaTitan': 'caldera_titan',
     'KingVolcanoShaman': 'king_volcano_shaman',
+    'DeathKnight': 'death_knight',
 }
 heights = {}
 for item in ET.parse(root / 'assets/shared/td-monsters/runtime.rbxmx').iter('Item'):
@@ -39,6 +40,7 @@ training = (root / 'src/server/World/TrainingField.luau').read_text()
 assert re.search(r'makeEnemy\(enemies, "Orc",[^\n]*1\.65, 1\.5\)', training)
 assert re.search(r'makeEnemy\(enemies, "Ogre",[^\n]*2\.475, 2\.475 / 1\.45\)', training)
 assert scales['Orc'] == (1.65, 1.5)
+assert scales['DeathKnight'] == (1, 1.5)
 assert abs(scales['Ogre'][0] - 2.475) < 1e-6
 assert abs(scales['Ogre'][1] - 2.475 / 1.45) < 1e-6
 assert visual['Ogre'] > visual['Orc'] and visual['KingOgre'] > visual['Ogre']
@@ -50,5 +52,7 @@ assert visual['IceTrollKing'] > visual['IceTroll']
 assert visual['KingIceGolem'] > visual['IceGolem']
 assert visual['MagmaGolem'] > visual['Golem']
 service = (root / 'src/server/Story/DeepwoodService.luau').read_text()
-assert 'Sizing.forStory(kind,boss)' in service and 'scale,visual)' in service
+assets = (root / 'src/server/Story/StoryEnemyAssets.luau').read_text()
+assert 'EnemyAssets.template(kind)' in service
+assert 'Sizing.forStory(kind,Balance.isBoss(kind))' in assets and 'scale,visual)' in assets
 print(f'Story monster sizing: {len(kinds)} TD templates compared; Training sizes and regional proportions passed')

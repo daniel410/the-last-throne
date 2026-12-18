@@ -21,6 +21,13 @@ local function check(value, message)
 end
 
 local visual = rig.TdMonsterVisual
+local base = field.makeEnemy(nil, "DeathKnight", 0, 0, 1, 1)
+check(root.Size == base.HumanoidRootPart.Size, "story size preserves the combat root")
+check(math.abs(rig:GetAttribute("TdMonsterTargetHeight") - 9.35625) < .001, "story height follows the larger skin")
+for _, name in { "Skin", "RuneGreatsword" } do
+	check((visual[name].Size - base.TdMonsterVisual[name].Size * 1.5).Magnitude < .001, name .. " is 50% larger in story")
+end
+base:Destroy()
 local state = assert(motion.bind(rig))
 local skin = assert(state.deathKnight)
 local bones = skin.bones
