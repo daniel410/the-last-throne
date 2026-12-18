@@ -13,13 +13,13 @@
 | 시작 시간(초) | 장면 | 확인 근거 |
 | ---: | --- | --- |
 | 0.00 | 화염 보스 등장 | EC-07 · InfernoOverlord |
-| 1.40 | 나이트의 포털 접근 | HG-07 · 비전투 구간 |
+| 1.40 | 자막 없이 나이트가 포털로 달려가는 장면 | HG-07 · 비전투 구간 |
 | 3.33 | 네 영웅 소개 | 드워프, 엘프, 나이트, 마법사 개별 달리기 |
 | 5.30 | 드워프 도끼 공격과 도약 | DW-06 · Ogre |
 | 7.90 | 엘프 사격과 얼음 여왕 | FV-07 · QueenIceElf |
 | 10.53 | 나이트의 검과 방패 전투 | HG-04 · wall · SkeletonKnight |
 | 13.13 | 마법사의 주문과 보스전 | EC-07 · InfernoOverlord |
-| 17.03 | 타이틀 | [가로 원화](../../../assets/marketing/the-last-throne-main-thumbnail-v1.png) · [세로 원화](../../../assets/marketing/the-last-throne-game-icon-v1.png) |
+| 17.03 | 게임 타이틀과 장르 표기 `ACTION RPG` | [가로 원화](../../../assets/marketing/the-last-throne-main-thumbnail-v1.png) · [세로 원화](../../../assets/marketing/the-last-throne-game-icon-v1.png) |
 
 ## 음향과 검수
 

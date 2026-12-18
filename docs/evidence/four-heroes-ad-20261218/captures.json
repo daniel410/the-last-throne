@@ -103,7 +103,7 @@
       "frames": 600,
       "fps": 30,
       "durationSeconds": 20.0,
-      "sha256": "6369b4d0fb884278b6cb48fa04b94cfafc92fed4f9a64e82d830cb93b1c09a2a"
+      "sha256": "8eb6a030e424f40f8d5a4fdc5d016ed6a3100bf7584478e885cbad04fd4dde90"
     },
     {
       "file": "assets/marketing/trailer-20s-v1/The-Last-Throne-9x16.mp4",
@@ -112,7 +112,7 @@
       "frames": 600,
       "fps": 30,
       "durationSeconds": 20.0,
-      "sha256": "02b148e977f169430048f5c94ddb0e6150c467ce039f6b03f1313bb021650cd2"
+      "sha256": "56146634ceabfce1a35ec2708fad6d09c827dd13414619babebac50f79a53fb9"
     }
   ]
 }
