@@ -10,7 +10,9 @@ local Weapon={}
 local Style=require(script.Parent.CombatVFXStyle)
 local function point(part,v)return part.Size*Vector3.new(v[1],v[2],v[3])end
 function Weapon.bind(model,caster,blade)
- local kind=model:GetAttribute('EnemyKind');local spec=blade or Sockets[kind] or FrozenRigs[kind] and FrozenRigs[kind].socket
+ local kind=model:GetAttribute('EnemyKind')
+ if kind=='Veyr' then kind='LichSovereign' end
+ local spec=blade or Sockets[kind] or FrozenRigs[kind] and FrozenRigs[kind].socket
  local visual=model:FindFirstChild('TdMonsterVisual');local part=visual and visual:FindFirstChild(model:GetAttribute('TdWeaponPart') or model:GetAttribute('TdWeaponArm') or 'ArmR')
  if not spec or not part then return nil end
  for _,name in ipairs({'K0WeaponPresentation','K0BladeTip','K0BladeBase'})do local old=part:FindFirstChild(name);if old then old:Destroy()end end
@@ -43,7 +45,7 @@ function Weapon.bind(model,caster,blade)
   root=root,rootJoint=root and root:FindFirstChild('RootJoint'),shoulder=not caster and shoulder or nil,caster=caster,
   socketInArm=shoulder and shoulder.Part1.CFrame:ToObjectSpace(part.CFrame)*a.CFrame}
 end
-function Weapon.step(s,phase,active,heavy,clock,current,distance,discontinuity,swordEdge)
+function Weapon.step(s,phase,active,heavy,clock,current,distance,discontinuity)
  if not s or not s.folder.Parent then return end
  if s.caster then
   local c=s.caster;local cf=c.bones.Staff.TransformedWorldCFrame
@@ -74,7 +76,6 @@ function Weapon.step(s,phase,active,heavy,clock,current,distance,discontinuity,s
  end
  s.trail.Lifetime=d and d.motionStyle=='thrust'and .055 or heavy and .12 or .09
  local showEdge=contact and (not d or d.motion~='cast')
- if swordEdge~=nil then showEdge=swordEdge end
  s.trail.Enabled=active and showEdge and not jumped and distance<110
  if not active then s.trail:Clear()end
  local charge=active and distance<110 and phase>.18 and phase<.64 and math.sin(math.clamp((phase-.18)/.46,0,1)*math.pi) or 0

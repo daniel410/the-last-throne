@@ -34,7 +34,7 @@ for kind,source in pairs(Patterns.profiles)do
   end
  end
 end
-check(count==50 and bosses==23,'all shipped species and bosses')
+check(count==51 and bosses==24,'all shipped species and bosses')
 local roleCount,weaponCount=0,0
 for _ in pairs(roles)do roleCount=roleCount+1 end
 for _ in pairs(weapons)do weaponCount=weaponCount+1 end
@@ -82,4 +82,4 @@ check(Profiles.get('Goblin').strafe>Profiles.get('Ogre').strafe,'skirmisher flan
 check(Profiles.mode('Unknown').tier==1 and Profiles.get('Unknown')==nil,'unknown mode fails to safe teaching defaults')
 local unknown={id='Unknown.1',range=3}
 check(Profiles.resolve('Unknown',unknown,'Hard',1).range==3,'unsupported species keeps original definition')
-print('enemy-combat-profiles: '..checks..' checks PASS; 50 species/23 bosses, weapon spacing, four modes, finite elemental pulses')
+print('enemy-combat-profiles: '..checks..' checks PASS; 51 kinds/24 bosses, weapon spacing, four modes, finite elemental pulses')

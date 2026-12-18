@@ -42,6 +42,6 @@ for kind,profile in pairs(Patterns.profiles)do
   end
  end end
 end
-check(casts==1320,'all 50 species and 23 three-phase bosses exercised')
+check(casts==1368,'all 51 kinds and 24 three-phase bosses exercised')
 folder:Destroy()
 print('ENEMY_ENCOUNTER_RUNTIME_NATIVE '..game.HttpService:JSONEncode({checks=checks,casts=casts,frameRate=30}))

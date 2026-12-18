@@ -29,7 +29,7 @@ for kind,profile in pairs(P.profiles)do
   end end
  end
 end
-check(kinds==23,'all authored bosses have three-phase geometry coverage')
+check(kinds==24,'all authored bosses have three-phase geometry coverage')
 local world=Instance.new('Folder');world.Name='DeepwoodCampaign';world.Parent=workspace
 local floor=Instance.new('Part');floor.Name='ForestGround';floor.Anchored=true;floor.Size=Vector3.new(160,1,160);floor.Parent=world
 local model=Instance.new('Model');model.Name='PulseBoundaryQA';model.Parent=world

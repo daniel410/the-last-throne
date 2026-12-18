@@ -11,8 +11,7 @@ local commander = {
 	},
 }
 
-return {
-	Veyr = commander,
+local rigs = {
 	DreadCommander = commander,
 	DeathKnight = {
 		template = "death_knight", folder = "BladeMonsterModels",
@@ -32,3 +31,5 @@ return {
 		},
 	},
 }
+rigs.DeathKnightBoss = rigs.DeathKnight
+return rigs

@@ -2,6 +2,7 @@
 local Balance={maxWaveSize=9}
 local Easy=game and require(script.Parent.EasyCampaignTuning)or dofile('src/shared/EasyCampaignTuning.luau')
 local bosses={Warlord=true,GoblinKing=true,KingOgre=true,EnragedWarlord=true,KingShaman=true,IceTrollKing=true,KingIceBear=true,KingIceGolem=true,QueenIceElf=true,AncientGlacierKing=true,MagmaImp=true,MagmaGolem=true,InfernoOverlord=true,CalderaTitan=true,KingVolcanoShaman=true,AncientHollowbark=true,HollowbarkSovereign=true,VenomcoilKing=true,WidowQueen=true,DreadCommander=true,Lich=true,LichSovereign=true,Veyr=true}
+bosses.DeathKnightBoss=true
 function Balance.isBoss(kind) return bosses[kind]==true end
 -- Double the previous three-copy population, split into finite story-paced packs.
 local packSizes={
@@ -52,7 +53,7 @@ local bossEscorts={Warlord='Orc',GoblinKing='Goblin',KingOgre='Ogre',EnragedWarl
  IceTrollKing='IceTroll',KingIceBear='IceBear',KingIceGolem='IceGolem',QueenIceElf='IceElf',AncientGlacierKing='IceGolem',
  MagmaImp='Imp',MagmaGolem='Golem',InfernoOverlord='VolcanoShaman',CalderaTitan='Golem',KingVolcanoShaman='VolcanoShaman',
  AncientHollowbark='Barkstalker',HollowbarkSovereign='Barkstalker',VenomcoilKing='VenomcoilCentipede',WidowQueen='Silkweaver',
- DreadCommander='SkeletonKnight',Lich='Skeleton',LichSovereign='Mummy',Veyr='DeathKnight'}
+ DreadCommander='SkeletonKnight',Lich='Skeleton',LichSovereign='Mummy',DeathKnightBoss='Mummy',Veyr='DeathKnight'}
 function Balance.encounterWaves(chapter,goal,partySize,mode,version)
  local specs={};local boss,hasGuards
  for _,spec in ipairs(goal.enemies) do table.insert(specs,spec) end

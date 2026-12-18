@@ -25,7 +25,7 @@
 | HG-03 / Lumi Secret Passage | Lumi 등불 아치 → 조용한 납골 회랑 → 숨은 출구 | `lumi / crypt / mummy / passage` | Lumi를 따라 지상과 다른 실내 길을 탐험한다. 전투 방과 안전 조사 틈을 구별하고 귀환도 가능한 숨은 출구를 연다. | 동맹이 요새 측면으로 이동할 길을 얻는다. Lumi는 친근한 유령 톤을 유지한다. |
 | HG-04 / The Alliance Opens the Gate | 요새 측벽 → 윈치 작업장 → 성문 마당 | `wall / winch / commander / allies` | Brann 작업 구역을 확보하고 성문을 움직인 뒤 Dread Commander를 격파한다. 정찰대 신호로 문이 열린 결과를 보여 준다. | 동맹의 준비가 성문 개방이라는 실제 변화로 이어진다. |
 | HG-05 / The Black Throne Devices | 왕좌 접근로 → 서쪽 연결실 → 장치 수호실 → 동쪽 회랑 | `hellhounds / west / lich / east` | 서쪽 장치를 끊을 때 보이는 보호막 연결을 하나 제거한다. Lich 전투 후 동쪽을 끊어 왕릉 입구가 드러난다. | 어떤 방어를 해제했는지 보이며 네 클래스 모두 같은 장치를 쓴다. |
-| HG-06 / The Royal Tomb | 왕릉 전실 → 왕실 기록 회랑 → 봉인 수호실 → 최종 안전실 | `knights / sovereign / seal` | 기록 회랑에서 왕좌와 심장의 관계를 짧게 확인한다. 기존 Lich Sovereign을 격파하고 봉인을 풀어 Veyr와 침공 문을 미리 본다. | 마지막 정비/저장 지점과 명확한 결전 목적을 얻는다. |
+| HG-06 / The Royal Tomb | 왕릉 전실 → 왕실 기록 회랑 → 봉인 수호실 → 최종 안전실 | `knights / sovereign / seal` | 기록 회랑에서 왕좌와 심장의 관계를 확인한다. Royal Death Knight를 격파한 뒤 봉인을 열고 Veyr와 침공 문을 미리 본다. | 마지막 정비/저장 지점과 명확한 결전 목적을 얻는다. |
 | HG-07 / Together We Bring Back the Light | 최종 접근로 → 검은 왕좌 → 심장 회수대 → 포탈 출구 → 귀환 재회 | `guard / veyr / crownheart / portal` | 기존 Veyr 전투와 유한 호위를 유지한다. 회수와 폐쇄를 확실히 구분해 완료한 뒤 안전하게 귀환한다. Dawnspire 왕좌 복원과 재회를 별도 후일담 단계로 설계한다. | 다섯 지역을 구한 결과와 집으로 돌아왔다는 완결을 본다. |
 
 ## 탐험 가지와 거점 연결

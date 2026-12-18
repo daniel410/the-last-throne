@@ -4,7 +4,7 @@ local BladeRigs = require(game.ReplicatedStorage.Shared.BladeMonsterRigs)
 local Details={version=2}
 local colors={arcane=Color3.fromRGB(178,105,255),frost=Color3.fromRGB(115,227,253),fire=Color3.fromRGB(255,136,56),venom=Color3.fromRGB(158,208,74),web=Color3.fromRGB(206,174,234),soul=Color3.fromRGB(96,218,170),shadow=Color3.fromRGB(181,110,235),physical=Color3.fromRGB(185,144,77)}
 local casters={Shaman=true,KingShaman=true,IceElf=true,QueenIceElf=true,VolcanoShaman=true,KingVolcanoShaman=true,Lich=true,LichSovereign=true}
-local armored={Warlord=true,EnragedWarlord=true,KingOgre=true,IceTrollKing=true,KingIceBear=true,KingIceGolem=true,AncientGlacierKing=true,MagmaGolem=true,InfernoOverlord=true,CalderaTitan=true,DeathKnight=true,DreadCommander=true,Veyr=true,SkeletonKnight=true}
+local armored={Warlord=true,EnragedWarlord=true,KingOgre=true,IceTrollKing=true,KingIceBear=true,KingIceGolem=true,AncientGlacierKing=true,MagmaGolem=true,InfernoOverlord=true,CalderaTitan=true,DeathKnight=true,DreadCommander=true,SkeletonKnight=true}
 function Details.attach(rig,kind,visual,footOffset,height)
  local profile=Profiles.get(kind);if not profile or not visual then return end
  local root=rig:FindFirstChild('HumanoidRootPart');local torso=rig:FindFirstChild('Torso');if not root or not torso then return end
@@ -21,7 +21,7 @@ function Details.attach(rig,kind,visual,footOffset,height)
    shoulder.Color=Color3.fromRGB(76,81,87)
    piece('ArmorRidge','WedgePart',Vector3.new(.10,.045,.15)*height,feet*CFrame.new(side*height*.25,height*.74,0)*CFrame.Angles(0,side*math.pi/2,0),Enum.Material.SmoothPlastic)
   end
-  if kind=='Veyr' or kind=='DreadCommander'then
+  if kind=='DreadCommander'then
    piece('ThroneCrest','WedgePart',Vector3.new(.11,.18,.045)*height,feet*CFrame.new(0,height*.63,-height*.17))
   end
  end

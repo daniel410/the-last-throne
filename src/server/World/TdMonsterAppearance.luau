@@ -26,6 +26,7 @@ for kind,spec in pairs(require(game.ReplicatedStorage.Shared.EmberCalderaRigs))d
 for kind,spec in pairs(require(game.ReplicatedStorage.Shared.HauntedGraveyardRigs))do SPECS[kind]=spec end
 local BladeRigs = require(game.ReplicatedStorage.Shared.BladeMonsterRigs)
 for kind, spec in pairs(BladeRigs) do SPECS[kind] = spec end
+SPECS.Veyr = SPECS.LichSovereign
 local Gloamwood=require(script.Parent.GloamwoodAppearance)
 local function templateFor(kind)
 	local spec = SPECS[kind]
@@ -59,7 +60,7 @@ local function templateFor(kind)
 end
 
 function Appearance.describe(kind)
-	if kind == "DeathKnight" then
+	if kind == "DeathKnight" or kind == "DeathKnightBoss" then
 		local description = DeathKnight.describe()
 		if description then return description end
 	end
@@ -91,7 +92,7 @@ function Appearance.attach(rig, kind, footOffset, visualMultiplier)
 	local offset = footOffset or root.Size.Y * 1.5
 	assert(type(offset) == "number" and offset >= 0 and offset == offset and offset < math.huge,
 		"Invalid TD monster foot offset")
-	if kind == "DeathKnight" then
+	if kind == "DeathKnight" or kind == "DeathKnightBoss" then
 		local visual = DeathKnight.attach(rig, root, offset, multiplier)
 		if visual then
 			Details.attach(rig, kind, visual, offset, rig:GetAttribute("TdMonsterTargetHeight"))

@@ -78,7 +78,7 @@ for kind,profile in pairs(Patterns.profiles)do
   end
  end
 end
-check(bossCount==23 and ordinaryCount==27,'current shipped roster is fully authored')
+check(bossCount==24 and ordinaryCount==27,'current shipped roster is fully authored')
 -- Crossed lanes leave a center corridor; their damage reaches either side.
 local cross=Profiles.resolve('Warlord',Patterns.get('Warlord').attacks[4],'Hard',.6)
 check(cross.pulseShapes~=nil and cross.pulses==2,'crossed execution has two independently announced lanes')
@@ -162,4 +162,4 @@ for _,kind in ipairs({'Goblin','Orc','Ogre','IceWolf','IceBear'})do
   end
  end
 end
-print('enemy-encounter-mechanics: '..count..' checks PASS; 23 authored three-phase bosses, 27 signatures, solo gaps, real punish windows')
+print('enemy-encounter-mechanics: '..count..' checks PASS; 24 authored three-phase bosses, 27 signatures, solo gaps, real punish windows')

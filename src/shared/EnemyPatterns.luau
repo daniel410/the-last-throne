@@ -51,6 +51,23 @@ local P={version=2,minimumRulesVersion=9,profiles={
  ["DreadCommander"]={["boss"]=true,["element"]="shadow",["attacks"]={{["id"]="DreadCommander.1",["name"]="Arcane Pulse",["shape"]="projectile",["element"]="shadow",["motion"]="cast",["windup"]=1.15,["recovery"]=0.85,["range"]=32,["radius"]=8,["width"]=3,["angle"]=105,["blockable"]=true,["heavy"]=false,["pulses"]=1,["interval"]=0.55,["minRange"]=0,["maxRange"]=28,["cooldown"]=3.5,["speed"]=19,["fan"]=1,["spread"]=40,["innerRadius"]=3,["dashDistance"]=12,["active"]=1.6842105263157894},{["id"]="DreadCommander.2",["name"]="Command Blade",["shape"]="cone",["element"]="shadow",["motion"]="sweep",["windup"]=1.15,["recovery"]=0.85,["range"]=9,["radius"]=8,["width"]=3,["angle"]=105,["blockable"]=true,["heavy"]=false,["pulses"]=3,["interval"]=0.55,["minRange"]=0,["maxRange"]=8.1,["cooldown"]=3.5,["speed"]=19,["fan"]=1,["spread"]=40,["innerRadius"]=3,["dashDistance"]=12,["active"]=1.32},{["id"]="DreadCommander.3",["name"]="Dread March",["shape"]="line",["element"]="shadow",["motion"]="sweep",["windup"]=1.15,["recovery"]=0.85,["range"]=24,["radius"]=8,["width"]=3,["angle"]=105,["blockable"]=true,["heavy"]=false,["pulses"]=1,["interval"]=0.55,["minRange"]=0,["maxRange"]=21.6,["cooldown"]=3.5,["speed"]=19,["fan"]=1,["spread"]=40,["innerRadius"]=3,["dashDistance"]=12,["active"]=0.22},{["id"]="DreadCommander.4",["name"]="Banner Break",["shape"]="cone",["element"]="shadow",["motion"]="sweep",["windup"]=1.55,["recovery"]=1.25,["range"]=9,["radius"]=8,["width"]=3,["angle"]=105,["blockable"]=false,["heavy"]=true,["pulses"]=3,["interval"]=0.55,["minRange"]=0,["maxRange"]=8.1,["cooldown"]=7,["speed"]=19,["fan"]=1,["spread"]=40,["innerRadius"]=3,["dashDistance"]=12,["active"]=1.32}}},
  ["Veyr"]={["boss"]=true,["element"]="shadow",["attacks"]={{["id"]="Veyr.1",["name"]="Arcane Pulse",["shape"]="projectile",["element"]="shadow",["motion"]="cast",["windup"]=1.15,["recovery"]=0.85,["range"]=32,["radius"]=8,["width"]=3,["angle"]=105,["blockable"]=true,["heavy"]=false,["pulses"]=1,["interval"]=0.55,["minRange"]=0,["maxRange"]=28,["cooldown"]=3.5,["speed"]=19,["fan"]=1,["spread"]=40,["innerRadius"]=3,["dashDistance"]=12,["active"]=1.6842105263157894},{["id"]="Veyr.2",["name"]="Throne Cleave",["shape"]="line",["element"]="shadow",["motion"]="sweep",["windup"]=1.15,["recovery"]=0.85,["range"]=24,["radius"]=8,["width"]=3,["angle"]=105,["blockable"]=true,["heavy"]=false,["pulses"]=1,["interval"]=0.55,["minRange"]=0,["maxRange"]=21.6,["cooldown"]=3.5,["speed"]=19,["fan"]=1,["spread"]=40,["innerRadius"]=3,["dashDistance"]=12,["active"]=0.22},{["id"]="Veyr.3",["name"]="Heart Pulse",["shape"]="ring",["element"]="shadow",["motion"]="slam",["windup"]=1.15,["recovery"]=0.85,["range"]=9,["radius"]=8,["width"]=3,["angle"]=105,["blockable"]=true,["heavy"]=false,["pulses"]=1,["interval"]=0.55,["minRange"]=0,["maxRange"]=10,["cooldown"]=3.5,["speed"]=19,["fan"]=1,["spread"]=40,["innerRadius"]=3,["dashDistance"]=12,["active"]=0.22},{["id"]="Veyr.4",["name"]="Final Gate",["shape"]="projectile",["element"]="shadow",["motion"]="cast",["windup"]=1.55,["recovery"]=1.25,["range"]=32,["radius"]=8,["width"]=3,["angle"]=105,["blockable"]=false,["heavy"]=true,["pulses"]=3,["interval"]=0.55,["minRange"]=0,["maxRange"]=28,["cooldown"]=7,["speed"]=19,["fan"]=3,["spread"]=40,["innerRadius"]=3,["dashDistance"]=12,["active"]=2.7842105263157895}}},
 }}
+local tombAttacks={}
+local knightAttacks=P.profiles.DeathKnight.attacks
+for index,attack in ipairs({knightAttacks[1],knightAttacks[2],knightAttacks[1],knightAttacks[2]})do
+ local copy={}
+ for key,value in pairs(attack)do copy[key]=value end
+ copy.id='DeathKnightBoss.'..index
+ tombAttacks[index]=copy
+end
+tombAttacks[3].name='Royal Dread Cut'
+tombAttacks[4].name='Last Watch Cleave'
+tombAttacks[4].heavy=true
+tombAttacks[4].blockable=false
+P.profiles.DeathKnightBoss={boss=true,element='shadow',attacks=tombAttacks}
+for _,attack in ipairs(P.profiles.Veyr.attacks)do
+ attack.motion='cast'
+ if attack.id=='Veyr.2' then attack.name='Throne Sigils' end
+end
 function P.enabled(version)return type(version)=='number' and version>=P.minimumRulesVersion end
 function P.get(kind)return P.profiles[kind]end
 function P.choose(kind,distance,history,current)

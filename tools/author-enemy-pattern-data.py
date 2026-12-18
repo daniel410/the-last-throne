@@ -52,7 +52,7 @@ boss={
 'Lich':('soul','Soul Bolts','projectile','Grave Runes','trail','Soul Arc','line'),
 'LichSovereign':('soul','Orbiting Seals','projectile','Royal Runes','trail','Soul Collapse','ring'),
 'DreadCommander':('shadow','Command Blade','cone','Dread March','line','Banner Break','cone'),
-'Veyr':('shadow','Throne Cleave','line','Heart Pulse','ring','Final Gate','projectile'),
+'Veyr':('shadow','Throne Sigils','line','Heart Pulse','ring','Final Gate','projectile'),
 }
 def action(kind,name,form,element,boss=False,index=0,motion=None):
  shape='line' if form=='dash' else form
@@ -73,6 +73,13 @@ for kind,(el,motion,n1,f1,n2,f2) in normal.items():
 for kind,(el,n1,f1,n2,f2,n3,f3) in boss.items():
  basic=action(kind,'Royal Strike' if el=='physical' else 'Arcane Pulse','cone' if el=='physical' else 'projectile',el,True,0)
  profiles[kind]={'boss':True,'element':el,'attacks':[basic,action(kind,n1,f1,el,True,1),action(kind,n2,f2,el,True,2),action(kind,n3,f3,el,True,3)]}
+knight_attacks=profiles['DeathKnight']['attacks']
+tomb_attacks=[dict(attack,id=f'DeathKnightBoss.{index}') for index,attack in enumerate(knight_attacks*2,1)]
+tomb_attacks[2]['name']='Royal Dread Cut'
+tomb_attacks[3].update(name='Last Watch Cleave',heavy=True,blockable=False)
+profiles['DeathKnightBoss']={'boss':True,'element':'shadow','attacks':tomb_attacks}
+for attack in profiles['Veyr']['attacks']:
+ attack['motion']='cast'
 # Queen and final boss receive clean volley gaps. A fan is capped to one hit per pulse/target.
 for p in profiles.values():
  for a in p['attacks']:

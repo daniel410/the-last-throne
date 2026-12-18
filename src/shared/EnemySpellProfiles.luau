@@ -27,7 +27,7 @@ local families={icespear='frost',frostfang='frost',prism='frost',crystal='frost'
  soul='soul',seal='soul',rift='shadow',banner='shadow',scythe='shadow',wing='shadow',hex='arcane',totem='arcane',
  venom='venom',brood='venom',gel='venom',web='web',root='earth',rock='earth',sand='earth',dust='earth'}
 function P.get(d)
- local kind=d.id:match('^(.-)%.');local base=rows[kind];if not base then return nil end
+ local kind=d.id:match('^(.-)%.');local base=rows[kind=='DeathKnightBoss' and 'DeathKnight' or kind];if not base then return nil end
  local row=overrides[d.id]or base
  local rgb=palette[d.element]or palette.physical
  if row[1]=='web'then rgb=palette.web elseif row[1]=='sand'then rgb={225,192,123}end

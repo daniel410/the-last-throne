@@ -48,18 +48,19 @@ local rows={
  Ghoul={'pouncer','claw',4.2,0,.75,40},
  SkeletonKnight={'guardian','swordShield',5,0,.25,16},
  DeathKnight={'commander','greatsword',5.5,0,.35,22},
+ DeathKnightBoss={'commander','greatsword',5.5,0,.35,22},
  Mummy={'controller','curse',16,8,.18,12},
  Hellhound={'pouncer','fang',4.2,0,.75,38},
  Lich={'caster','soulStaff',20,11,.35,18},
  LichSovereign={'controller','soulStaff',21,12,.4,22},
  DreadCommander={'commander','greatsword',6,0,.35,22},
- Veyr={'commander','greatsword',8,0,.45,28},
+ Veyr={'controller','soulStaff',18,8,.45,28},
 }
 local bossKinds={Warlord=true,GoblinKing=true,KingOgre=true,EnragedWarlord=true,KingShaman=true,
  AncientHollowbark=true,HollowbarkSovereign=true,VenomcoilKing=true,WidowQueen=true,
  KingIceBear=true,IceTrollKing=true,KingIceGolem=true,QueenIceElf=true,AncientGlacierKing=true,
  MagmaImp=true,MagmaGolem=true,KingVolcanoShaman=true,InfernoOverlord=true,CalderaTitan=true,
- Lich=true,LichSovereign=true,DreadCommander=true,Veyr=true}
+ Lich=true,LichSovereign=true,DeathKnightBoss=true,DreadCommander=true,Veyr=true}
 local modes={
  Easy={tier=1,tactics=.25,spacing=1.08,cooldown=1.12},
  Hard={tier=2,tactics=.6,spacing=1,cooldown=1},
@@ -154,6 +155,7 @@ function P.resolve(kind,base,difficulty,healthRatio)
  d.windup=math.max(1,d.windup);d.recovery=math.max(.8,d.recovery)
  d.cooldown=math.max(2,d.cooldown*mode.cooldown)
  Mechanics.apply(kind,d,mode.tier,healthRatio)
+ if kind=='Veyr' then d.motion='cast';d.motionStyle='cast' end
  d.pulses=math.min(3,d.pulses);d.fan=math.min(3,d.fan)
  d.active=(d.pulses-1)*d.interval+(d.shape=='projectile'and d.range/d.speed or d.motion=='dash'and .45 or .22)
  return d

@@ -92,7 +92,11 @@ local bosses={
   stage('Dread Formation',{1,3,2,4},{[2]='doubleCleave'},4,1.9,'flank'),
   stage('Broken March',{3,2,4,1},{[3]='pinchLanes',[4]='backSweep'},4,2.2,'rear'),
   stage('Last Standard',{2,4,3,1},{[2]='tripleCleave',[3]='rootLadder',[4]='backSweep'},4,2.6,'flank')}},
- Veyr={id='throne-heart-inversion',counterplay='Cross the throne cuts, alternate inside and outside the heart waves, and punish the final gate recovery.',phases={
+ DeathKnightBoss={id='royal-tomb-guard',counterplay='Sidestep the dread lanes, wait for the last swing, then strike the knight from behind.',phases={
+  stage('Tomb Guard',{1,2,3,4},{[2]='backSweep',[3]='overheadLine',[4]='backSweep'},4,1.9,'rear'),
+  stage('Royal Challenge',{3,1,4,2},{[3]='crossCut',[4]='backSweep'},4,2.2,'flank'),
+  stage('Last Watch',{3,4,1,2},{[3]='threeLanes',[4]='backSweep'},4,2.6,'any')}},
+ Veyr={id='throne-heart-inversion',counterplay='Cross between the throne sigils, alternate inside and outside the heart waves, and punish the final gate recovery.',phases={
   stage('Throne Guard',{1,2,3,4},{[2]='crossCut'},4,2,'flank'),
   stage('Divided Heart',{2,3,4,1},{[3]='inwardWave',[4]='splitVolley'},3,2.3,'rear'),
   stage('Last Throne',{3,2,4,1},{[2]='threeLanes',[3]='heartCycle',[4]='weaveVolley'},4,2.8,'any')}},

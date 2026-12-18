@@ -10,6 +10,7 @@ local aliases={Webling='Slime',Silkweaver='Slime',Barkstalker='Ogre',Gloambat='S
 for kind,source in pairs(aliases)do Clips.models[kind]=Clips.models[source]end
 local HauntedClips=require(script.Parent.HauntedGraveyardClips)
 local function profileFor(kind)
+ kind=kind=='Veyr' and 'LichSovereign' or kind=='DeathKnightBoss' and 'DeathKnight' or kind
  local profile=Clips.models[kind] or HauntedClips.get(kind)
  if profile then Clips.models[kind]=profile end
  return profile
@@ -23,7 +24,6 @@ local DeathKnightMotion=require(script.Parent.TdDeathKnightMotion)
 local PatternPose=require(script.Parent.EnemyPatternPose)
 local BladeRigs=require(game.ReplicatedStorage.Shared.BladeMonsterRigs)
 local BladeSwing=require(script.Parent.EnemyBladeSwing)
-local VeyrSword=require(script.Parent.VeyrSwordMotion)
 local Motion={}
 local channels={'body','weapon','off','rightLeg','leftLeg'}
 local names={weapon='Left Shoulder',off='Right Shoulder',rightLeg='Right Hip',leftLeg='Left Hip'}
@@ -108,7 +108,6 @@ function Motion.bind(model)
  if model:GetAttribute('GloamwoodMeshyVersion') and not s.gloam then return nil end
  s.caster=CasterMotion.bind(model,visual,s.height)
  if model:GetAttribute('TdSkinnedCaster') and not s.caster then return nil end
- if kind=='Veyr' then s.swordPose=VeyrSword.guard end
  s.weaponFX=WeaponMotion.bind(model,s.caster)
  return s
 end
@@ -149,7 +148,6 @@ function Motion.step(s,dt,current)
  if clock~=s.clock then
   s.clock=clock;s.attack=nil
   s.entryPose=s.pose
-  s.swordEntry=s.swordPose
   if type(clock)=='string' then
    local v=string.split(clock,'|');local start,w,a,r=tonumber(v[2]),tonumber(v[3]),tonumber(v[4]),tonumber(v[5])
    if start and w and a and r and w>0 and a>0 and r>0 then
@@ -179,7 +177,7 @@ function Motion.step(s,dt,current)
  local p=s.pose;local b=p.body;local look=s.root.CFrame.LookVector
  local cross=s.look:Cross(look).Y;s.look=look;s.turn=s.turn+(clamp(cross/math.max(dt,.001),-2,2)-s.turn)*(1-math.exp(-dt*9))
  local bodyRotation=frame(b,4)
- if attackActive and (s.kind=='Veyr' or s.deathKnight) then
+ if attackActive and s.deathKnight then
   -- The visible shoulder supplies the cut. Keep only the torso's weight shift.
   bodyRotation=CFrame.identity:Lerp(bodyRotation,.28)
  end
@@ -203,7 +201,8 @@ function Motion.step(s,dt,current)
  if s.deathKnight then
   local staggered=stunned or state=='Exposed'
   local pattern=s.model:GetAttribute('K0PatternId')
-  local alternate=pattern=='DeathKnight.2' or (not pattern and s.attack and s.attack.clip:sub(-3)=='Alt')
+  local alternate=pattern=='DeathKnight.2' or pattern=='DeathKnightBoss.2' or pattern=='DeathKnightBoss.4'
+   or (not pattern and s.attack and s.attack.clip:sub(-3)=='Alt')
   local skin=s.deathKnight
   if attackActive or staggered then skin.bodyPose=rootFrame*reaction:Inverse() end
   DeathKnightMotion.step(skin,dt,current+s.seed,s.phase,s.move,attackActive and attackPhase or nil,alternate,staggered)
@@ -244,7 +243,6 @@ function Motion.step(s,dt,current)
   if scale then s.body.Size=s.bodySize*scale end
  end
  s.joint.Transform=rootFrame
- local swordEdge
  for ch,motor in pairs(s.joints)do
   local angles=p[ch]
   if moving and not attackActive and not s.profile.quadruped and (ch=='rightLeg'or ch=='leftLeg')then
@@ -254,20 +252,7 @@ function Motion.step(s,dt,current)
   end
   if ch=='weapon' and s.model:GetAttribute('TdWeaponSwingReversed') then angles={-angles[1],angles[2],-angles[3]} end
   local transform=frame(angles)
-  if s.kind=='Veyr' and ch=='weapon' then
-   if attackActive then
-    transform,swordEdge=VeyrSword.sample(s.model,s.attack,current)
-    local join=(current-s.attack.start)/math.min(.10,.18*s.attack.w)
-    if join<1 and s.swordEntry then
-     transform=s.swordEntry:Lerp(transform,clamp(join,0,1))
-    end
-   else
-    local ready=(stunned or state=='Exposed') and transform or VeyrSword.guard*transform
-    transform=s.swordPose:Lerp(ready,1-math.exp(-dt*18))
-    swordEdge=false
-   end
-   s.swordPose=transform
-  elseif attackActive and BladeRigs[s.kind] and (ch=='weapon' or ch=='off') then
+  if attackActive and BladeRigs[s.kind] and (ch=='weapon' or ch=='off') then
    transform=BladeSwing.joint(s.model,ch,attackPhase)
   elseif gesture and (ch=='weapon' or ch=='off') then
    transform=transform*PatternPose.joint(s.model,ch,attackPhase,gesture,load,drive)
@@ -291,7 +276,7 @@ function Motion.step(s,dt,current)
   end
   motor.Transform=transform
  end
- WeaponMotion.step(s.weaponFX,attackPhase,attackActive,s.attack and s.attack.heavy,clock,current,s.viewDistance or 0,distance>math.max(3,s.height*1.5),swordEdge)
+ WeaponMotion.step(s.weaponFX,attackPhase,attackActive,s.attack and s.attack.heavy,clock,current,s.viewDistance or 0,distance>math.max(3,s.height*1.5))
 end
 function Motion.unbind(s)
  if s.deathKnight then DeathKnightMotion.reset(s.deathKnight) end

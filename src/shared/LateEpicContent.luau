@@ -95,7 +95,7 @@ story('HG-05','The Black Throne Devices',33,{500,200,-17300},{855,980},'Break th
 })
 story('HG-06','The Royal Tomb',34,{-100,204,-17800},{975,1200},'Defeat the tomb guards and secure a path for the Crownheart rescue.','The tomb guards are defeated. Veyr stands before the portal with the Crownheart.',{
  fight('knights','Clear the royal tomb guard','DeathKnight',38,2),
- fight('sovereign','Defeat Lich Sovereign','LichSovereign',39),
+ fight('sovereign','Defeat the Royal Death Knight','DeathKnightBoss',39),
  act('seal','Open the royal tomb seal','Elowen: The final path is open. Take the Crownheart from the throne after Veyr falls.',nil,nil,'rune'),
 })
 local final=story('HG-07','Together We Bring Back the Light',35,{-700,208,-18300},{1252,1600},'Defeat Veyr, recover the Crownheart, and close the invasion portal.','The Crownheart is safe and the portal is closed! Return to Dawnspire. Your friends are waiting to celebrate the five regions you saved together.',{
