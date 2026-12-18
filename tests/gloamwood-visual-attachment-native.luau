@@ -7,6 +7,8 @@ for _,o in game:GetDescendants()do
 end
 local Appearance=require(game.ServerScriptService.Server.World.GloamwoodAppearance)
 local Motion=require(game.StarterPlayer.StarterPlayerScripts.Client.GloamwoodMotion)
+local Assets=require(game.ServerScriptService.Server.Story.StoryEnemyAssets)
+local Field=require(game.ServerScriptService.Server.World.TrainingField)
 local folder=Instance.new('Folder');folder.Name='GloamwoodAttachmentQA';folder.Parent=workspace
 local report={checks=0,models={}}
 local function check(value,message)report.checks+=1;assert(value,message)end
@@ -17,7 +19,8 @@ end
 local cases={}
 local kinds={'HollowbarkSovereign','AncientHollowbark','Webling','Silkweaver','Barkstalker','Gloambat','VenomcoilCentipede','VenomcoilKing','WidowQueen'}
 for index,kind in kinds do
- for _,multiplier in {.6,1,1.4}do
+ local multipliers=kind=='WidowQueen' and {.6,1,1.4,1.69} or {.6,1,1.4}
+ for _,multiplier in multipliers do
   if kind=='HollowbarkSovereign' and multiplier==1 then multiplier=12/14 end
   local rig=Instance.new('Model');rig.Name=kind;rig:SetAttribute('EnemyKind',kind)
   local root=Instance.new('Part');root.Name='HumanoidRootPart';root.Size=Vector3.new(2,2,1)
@@ -42,6 +45,15 @@ for index,kind in kinds do
   end
  end
 end
+local widow=Assets.template('WidowQueen'):Clone()
+local previous=Field.makeEnemy(nil,'WidowQueen',0,0,1,1.3)
+local body=widow.TdMonsterVisual.Body
+check((body.Size-previous.TdMonsterVisual.Body.Size*1.3).Magnitude<.001,'story Widow Queen is 30% larger on all axes')
+check(widow.HumanoidRootPart.Size==previous.HumanoidRootPart.Size,'story Widow Queen preserves the combat root')
+check(math.abs(widow:GetAttribute('TdMonsterTargetHeight')-previous:GetAttribute('TdMonsterTargetHeight')*1.3)<.0001,'story Widow Queen height follows the skin size')
+print('WIDOW_QUEEN_SCALE '..game.HttpService:JSONEncode({beforeHeight=previous:GetAttribute('TdMonsterTargetHeight'),afterHeight=widow:GetAttribute('TdMonsterTargetHeight'),beforeWidth=previous.TdMonsterVisual.Body.Size.X,afterWidth=body.Size.X}))
+widow:Destroy()
+previous:Destroy()
 local ok,err=xpcall(function()
  Run:Run();task.wait(.75)
  for _,case in cases do
