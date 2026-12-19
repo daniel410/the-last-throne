@@ -8,7 +8,7 @@ local Content=dofile('src/shared/CampaignContent.luau')
 local Growth=dofile('src/shared/HeroProgression.luau')
 local Store=dofile('src/server/Inventory/AccountStore.luau')
 local function shop(p,c,context,catalog)
- if c.action=='Enhance'then c.rulesVersion=c.rulesVersion or E.version;c.expectedLevel=c.expectedLevel or (p.items[c.instanceId].enhancementLevel or 0);context.enhancementRoll=0 end
+ if c.action=='Enhance'then c.rulesVersion=c.rulesVersion or E.version;c.expectedLevel=c.expectedLevel or (p.items[c.instanceId].enhancementLevel or 0) end
  return R.shop(p,c,context,catalog)
 end
 local n=0

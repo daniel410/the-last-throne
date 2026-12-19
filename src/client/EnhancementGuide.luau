@@ -1,4 +1,4 @@
--- Read-only in-game guide; all chances and costs come from the runtime rules.
+-- Read-only in-game guide; stage costs and stat bonuses come from the runtime rules.
 local RS=game:GetService('ReplicatedStorage')
 local T=require(script.Parent.TDInventoryTheme)
 local E=require(RS.Shared.Enhancement)
@@ -18,8 +18,8 @@ function G.create(panel)
  section('Introduction',Text.EnhancementHelpIntro,T.color.gold)
  section('AttemptRules',string.format(Text.EnhancementHelpRules,E.cost({},1).gold))
  for target=1,E.cap({})do
-  local cost=E.cost({},target);local chance=E.successPercent(target)
-  section('Stage'..target,string.format(Text.EnhancementGuideStage,target,chance,100-chance,cost.gold,cost.gems,cost.stones,target*3),T.color.gold)
+  local cost=E.cost({},target)
+  section('Stage'..target,string.format(Text.EnhancementGuideStage,target,math.round(target*E.rate*100),cost.gold,cost.gems,cost.stones),T.color.gold)
  end
  section('Recovery',Text.EnhancementHelpRecovery)
  local g,s=E.exchanges.gems,E.exchanges.stones

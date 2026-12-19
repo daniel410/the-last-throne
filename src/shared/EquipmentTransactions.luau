@@ -89,20 +89,16 @@ function F.apply(profile,c,context,C,R)
    if c.action=='Enhance'then
     if level>=E.cap(def)then return nil,'EnhancementMax'end
     if c.rulesVersion~=E.version or c.expectedLevel~=level then return nil,'EnhancementChanged'end
-    local roll=context.enhancementRoll
-    if type(roll)~='number'or roll%1~=0 or roll<0 or roll>=10000 then return nil,'InvalidRequest'end
     local cost=E.cost(def,level+1)
     if p.wallet.gold<cost.gold then return nil,'NotEnoughGold'end
     if not F.consume(p,c.heroId,'enhancement_gem',cost.gems)or not F.consume(p,c.heroId,'magic_stone',cost.stones)then return nil,'EnhancementMaterials'end
-    local success=E.succeeds(level+1,roll)
-    p.schemaVersion=2 -- Old deterministic writers must reject this account.
-    p.wallet.gold=p.wallet.gold-cost.gold;item.enhancementLevel=level
-    if success then
-     item.enhancementLevel=level+1
-     local paid=item.enhancementPaidV2 or {gems=0,stones=0};item.enhancementPaidV2={gems=paid.gems+cost.gems,stones=paid.stones+cost.stones}
-    end
-    outcome={success=success,level=item.enhancementLevel,targetLevel=level+1,rulesVersion=E.version,roll=roll,gold=cost.gold,gems=cost.gems,stones=cost.stones,instanceId=c.instanceId}
-    item.lastEnhancement={requestId=c.requestId,success=success,level=item.enhancementLevel,rulesVersion=E.version}
+    p.schemaVersion=2
+    p.wallet.gold=p.wallet.gold-cost.gold
+    item.enhancementLevel=level+1
+    local paid=item.enhancementPaidV2 or {gems=0,stones=0}
+    item.enhancementPaidV2={gems=paid.gems+cost.gems,stones=paid.stones+cost.stones}
+    outcome={success=true,level=item.enhancementLevel,targetLevel=level+1,rulesVersion=E.version,gold=cost.gold,gems=cost.gems,stones=cost.stones,instanceId=c.instanceId}
+    item.lastEnhancement={requestId=c.requestId,success=true,level=item.enhancementLevel,rulesVersion=E.version}
    else
     local paid=item.enhancementPaid or {ore=0,cores=0};local modern=item.enhancementPaidV2 or {gems=0,stones=0}
     local returns={iron_ore=math.floor(paid.ore*.8),forge_core=math.floor(paid.cores*.8),enhancement_gem=math.floor(modern.gems*.8),magic_stone=math.floor(modern.stones*.8)}

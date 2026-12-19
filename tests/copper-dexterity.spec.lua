@@ -29,7 +29,7 @@ for _,class in ipairs({'knight','elf','dwarf','mage'})do
  near(rows[7].delta,.015,'preview attack speed matches actual');near(rows[8].delta,.003,'preview movement matches actual')
  check(I.text(rows):find('Dexterity',1,true)and I.summary(rows):find('DEX +3',1,true),'ring changes are visible in bag/shop text')
  p.wallet.gold=100;assert(F.grant(p,R,C,'h','enhancement_gem',2,'gems'))
- local enhanced=assert(R.shop(p,{action='Enhance',store='blacksmith',requestId='dex-enhance',heroId='h',revision=p.revision,instanceId=ring.instanceId,itemVersion=ring.version,rulesVersion=E.version,expectedLevel=0},{atLobby=true,enhancementRoll=0},C))
+ local enhanced=assert(R.shop(p,{action='Enhance',store='blacksmith',requestId='dex-enhance',heroId='h',revision=p.revision,instanceId=ring.instanceId,itemVersion=ring.version,rulesVersion=E.version,expectedLevel=0},{atLobby=true},C))
  near(R.stats(enhanced,'h',C).dexterity,3.09,'authoritative DEX enhancement uses existing3 percent rate')
  near(enhanced.wallet.gold,50,'DEX enhancement retains50 Gold cost')
  check(R.validate(enhanced,C),'existing enhanced ring remains valid')

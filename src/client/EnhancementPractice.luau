@@ -49,7 +49,7 @@ function Practice.create(parent, onFinish)
 		progress.Text = string.format(Text.EnhancementPracticeProgress, step)
 		title.Text, action.Caption.Text = lesson.title, lesson.button
 		body.Text = if step == 2
-			then string.format(lesson.body, basePower, enhancedPower, Enhancement.successPercent(1), cost.gold, cost.gems)
+			then string.format(lesson.body, basePower, enhancedPower, cost.gold, cost.gems)
 			elseif step == 3 then string.format(lesson.body, cost.gold, cost.gems)
 			elseif step == 4 then string.format(lesson.body, enhancedPower)
 			else lesson.body
