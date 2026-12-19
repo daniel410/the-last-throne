@@ -65,7 +65,7 @@ for _,class in ipairs({'knight','elf','dwarf','mage'})do
  near(E.stats(C.items.amber_mana_charm,{enhancementLevel=9}).mana,38.1,'mana charm +9')
  worn.wallet.gold=100
  assert(T.grant(worn,R,C,'h','enhancement_gem',2,'gems'))
- local enhanced=assert(R.shop(worn,{action='Enhance',store='blacksmith',requestId='mp-enhance',heroId='h',revision=worn.revision,instanceId=charm.instanceId,itemVersion=worn.items[charm.instanceId].version,rulesVersion=E.version,expectedLevel=0},{atLobby=true,enhancementRoll=0},C))
+ local enhanced=assert(R.shop(worn,{action='Enhance',store='blacksmith',requestId='mp-enhance',heroId='h',revision=worn.revision,instanceId=charm.instanceId,itemVersion=worn.items[charm.instanceId].version,rulesVersion=E.version,expectedLevel=0},{atLobby=true},C))
  near(R.stats(enhanced,'h',C).mana,(class=='mage'and 30 or 0)+30.9,'authoritative enhancement aggregates MP')
  check(enhanced.wallet.gold==50 and enhanced.items[charm.instanceId].enhancementLevel==1,'MP enhancement costs50 Gold once')
  -- Actual 0.89.4 save shape: old starter fine, old Mage coat and worn Lv5 hood.

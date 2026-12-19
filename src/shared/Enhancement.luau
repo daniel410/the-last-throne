@@ -1,11 +1,7 @@
 -- Pure enhancement math shared by the authoritative reducer and UI.
-local E={version=6,rate=.03,keys={power=true,armor=true,health=true,mana=true,dexterity=true},exchangeVersion=1,gemPurchaseVersion=2,oreConversionGold=50,
+local E={version=7,rate=.03,keys={power=true,armor=true,health=true,mana=true,dexterity=true},exchangeVersion=1,gemPurchaseVersion=2,oreConversionGold=50,
  exchanges={gems={gold=50,amount=1},stones={gold=50,gems=5,amount=1}}}
 function E.cap(def)return 9 end
-function E.successPercent(target)return 110-10*target end
-function E.succeeds(target,roll)
- return type(roll)=='number'and roll%1==0 and roll>=0 and roll<10000 and roll<E.successPercent(target)*100
-end
 function E.supported(def)
  if not def or not def.slot then return false end
  for key in pairs(E.keys)do if (def.stats or {})[key] and def.stats[key]>0 then return true end end

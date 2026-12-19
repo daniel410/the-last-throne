@@ -1,5 +1,5 @@
 return {
- EnhancementChanged='Enhancement rules or item level changed. Reopen the forge and review the new attempt.',
+ EnhancementChanged='Enhancement rules or item level changed. Reopen the forge to review the upgrade.',
  ExchangeChanged='Exchange costs changed. Reopen the forge and review the new offer.',
  EnhancementSucceeded='Enhancement succeeded! Equipment is now +%d. Cost: %d Gold plus materials. Result saved.',
  EnhancementFailed='Enhancement failed. Equipment stays +%d. Cost: %d Gold plus materials. Result saved.',
@@ -8,16 +8,16 @@ return {
  EnhancementPracticeProgress='Weapon Enhancement Practice  ·  %d / 4',
  EnhancementPracticeSteps={
   {title='Choose the practice sword',body='At the Blacksmith, choose a weapon under Enhance. This practice uses a sample sword and spends none of your Gold or materials.',button='SELECT PRACTICE SWORD'},
-  {title='Check the preview',body='Practice Sword +0 → +1\nPower %.0f → %.0f · %d%% success\nCost: %d Gold and %d Gems. On a real attempt, check the cost and success chance before pressing Enhance.',button='ENHANCE PRACTICE SWORD'},
-  {title='Confirm one attempt',body='Practice cost: %d Gold and %d Gems. Confirm once. At higher levels, failure spends the listed Gold and materials and keeps the current equipment level.',button='CONFIRM PRACTICE ATTEMPT'},
+  {title='Check the preview',body='Practice Sword +0 → +1\nPower %.0f → %.0f\nCost: %d Gold and %d Gems. Every level is guaranteed. Check the cost before pressing Enhance.',button='ENHANCE PRACTICE SWORD'},
+  {title='Confirm the upgrade',body='Practice cost: %d Gold and %d Gems. Confirm once to raise the sword by one level.',button='CONFIRM PRACTICE UPGRADE'},
   {title='Read the result',body='Practice Sword +1 · Power %.0f\nRead the result before attempting another level. In Enhance, choose your own weapon when you are ready to spend materials.',button='BACK TO ENHANCE'},
  },
  EnhancementHelpIntro='Enhance supported equipment from +0 to +9. Each level adds 3% of its base Power, Defense, Max HP, Max MP or DEX, up to 27%. Special effects do not change.',
- EnhancementHelpRules='Each attempt costs %d Gold plus the listed Gems and Magic Stones, on success or failure. Diamonds are not charged. Gems are separate from Diamonds. Failure keeps your equipment and its level. Each attempt has the same chance for that target level; there is no pity bonus or guaranteed number of attempts.',
- EnhancementHelpRecovery='RECOVER MATERIALS resets equipment to +0 and returns 80% of materials spent on successful enhancements, rounded down by material type. Materials spent on failures are not returned. Old Ore and Cores are returned in their original types. Previously spent Gold is not refunded.',
+ EnhancementHelpRules='Every upgrade is guaranteed. Each level costs %d Gold plus the Gems and Magic Stones shown below. Gems and Diamonds are separate currencies.',
+ EnhancementHelpRecovery='RECOVER MATERIALS resets equipment to +0 and returns 80% of its invested materials, rounded down by type. Old Ore and Cores are returned in their original types. Gold is not refunded.',
  EnhancementHelpExchange='Earn Gems and Magic Stones in combat missions. Spend %d Gold to buy %d Gem, or exchange %d Gems + %d Gold for %d Magic Stone. Old Ore and Cores can be converted one at a time. Claim rewards into this hero\'s bag and unlock materials before use.',
- EnhancementHelpSaving='Press ENHANCE, review the chance and cost, then press CONFIRM. Wait for the saved success or failure result. A network retry retrieves the same attempt; it does not create another roll. No automatic repeat attempts.',
- EnhancementGuideStage='+%d   |   %d%% success / %d%% failure\n%d Gold + %d Gems + %d Magic Stones   |   +%d%% base stats',
+ EnhancementHelpSaving='Review the next level and cost, press ENHANCE, then confirm once. Wait for the saved result. Retrying the same upgrade only retrieves that result.',
+ EnhancementGuideStage='+%d   |   +%d%% base stats\n%d Gold + %d Gems + %d Magic Stones',
 
  MissionTitle='MISSION & DIFFICULTY · %s · %s',MissionList='SELECT MISSION · completed missions can be replayed',
  ChangeMission='CHANGE MISSION',HideMissions='HIDE MISSION LIST',Locked=' · LOCKED',StoryRequired='Complete the earlier story first.',
@@ -43,6 +43,6 @@ return {
  CacheChoice='Choose equipment from this cache\'s level tier for your hero.',
  EnhancementSaving='Saving your enhancement. Please wait.',
  Enhance='ENHANCE',Recover='RECOVER MATERIALS',Exchange='EXCHANGE: 5 GEMS + 50 GOLD → 1 MAGIC STONE',
- Success='Success: %d%% / Failure: %d%%\nFailure consumes materials. Item and level are kept.',
+ GuaranteedUpgrade='Guaranteed upgrade to +%d',
  Repeat='Replay completed missions for Gold, equipment and enhancement materials.',
 }

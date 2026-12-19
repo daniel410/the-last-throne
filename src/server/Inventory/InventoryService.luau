@@ -839,14 +839,10 @@ function Service.shop(player,command)
  if s.shopPending and s.shopPending.requestId~=command.requestId then return 'Busy' end
  if s.shopPending then for _,k in ipairs({'store','action','heroId','offerId','instanceId','itemVersion','revision','rulesVersion','expectedLevel','exchangeVersion'}) do if s.shopPending[k]~=command[k] then return 'RequestConflict' end end end
  s.busy=true
- if not s.shopPending then
-  s.shopPending=Rules.copy(command)
-  s.shopPending.enhancementRoll=Random.new():NextInteger(0,9999)
- end
- local enhancementRoll=s.shopPending.enhancementRoll
+ s.shopPending=s.shopPending or Rules.copy(command)
  local p,e=s.store:transact(player.UserId,function(current)
   local ctx=options.heroSession.getInventoryContext(player)
-  return Rules.shop(current,command,{enhancementRoll=enhancementRoll,atLobby=workspace:GetAttribute('TLTServerRole')~='Battle' and ctx and ctx.heroId==command.heroId and ctx.atHub and player:GetAttribute('K0SessionPhase')=='Lobby'},Catalog)
+  return Rules.shop(current,command,{atLobby=workspace:GetAttribute('TLTServerRole')~='Battle' and ctx and ctx.heroId==command.heroId and ctx.atHub and player:GetAttribute('K0SessionPhase')=='Lobby'},Catalog)
  end)
  if p then s.profile=p;s.valid=true;s.errorCode=nil;s.shopPending=nil;Service.refreshCharacter(player);options.heroSession.refresh(player)
  elseif e=='SaveUnknown' then s.valid=false;s.errorCode=e;s.renewPending=true
