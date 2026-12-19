@@ -1,0 +1,40 @@
+{
+  "gameVersion": "0.117.42",
+  "universeId": 10773575153,
+  "buildSHA256": "ac466838930d3ce68baa52fbf0b144d3aef3772d6719d615b2e9775eb6585b84",
+  "verificationUTC": "2026-12-19T02:35Z",
+  "targets": [
+    {
+      "role": "Lobby",
+      "placeId": 70829337938054,
+      "publishedVersion": 131,
+      "studioPlaceVersion": 131,
+      "publishSuccessfulUTC": "2026-12-19T02:34:25.102Z",
+      "editPlaceSessionLog": "0.751.0.7511593_20261219T023508Z_Studio_f471a_last.log"
+    },
+    {
+      "role": "Battle",
+      "placeId": 129388473517823,
+      "publishedVersion": 58,
+      "studioPlaceVersion": 58,
+      "publishSuccessfulUTC": "2026-12-19T02:33:27.869Z",
+      "editPlaceSessionLog": "0.751.0.7511593_20261219T023509Z_Studio_c8f7d_last.log"
+    }
+  ],
+  "publicationLog": "0.751.0.7511593_20261219T023248Z_Studio_cd819_last.log",
+  "publishedVersionSource": "Creator Dashboard의 Show published only에서 통합 담당자가 확인했다. 독립 검증은 공식 Studio CLI EditPlace로 게시 후 각각 새 세션을 열고 game.PlaceVersion과 비교했다.",
+  "scripts": {
+    "method": "고정 RBXLX를 XML로 파싱한 전체 스크립트 경로 집합과 두 원격 Edit DataModel에서 수집한 경로 집합을 각각 대조했다. 각 Source의 CRLF를 LF로 정규화하고 UTF-8 바이트 길이와 두 다항식 체크섬(승수 31 및 131, 모듈러 2147483647)을 비교했다.",
+    "sourceCount": 604,
+    "matchedPerPlace": 604,
+    "extraPerPlace": 0,
+    "missingPerPlace": 0,
+    "differentPerPlace": 0
+  },
+  "parts": {
+    "method": "로컬 빌드를 run-in-roblox에서 연 결과와 두 게시본의 BasePart 경로·클래스·CFrame·Size·Color·Material·MeshPart.MeshId 레코드를 정렬한 후 동일 길이/이중 체크섬으로 대조했다. Terrain은 집계에서 제외했다.",
+    "countPerPlace": 639,
+    "localAndBothPlacesFingerprint": "158767:824904260:753540104"
+  },
+  "scope": "게시본 Edit DataModel 검증. 전체 Place 직렬화 바이트, 모든 속성, 외부 자산의 콘텐츠, 게시 Player 거래·재접속 및 실기기는 이 검사 범위 밖이다."
+}

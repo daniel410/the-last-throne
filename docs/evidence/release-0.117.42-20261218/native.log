@@ -1,0 +1,8 @@
+Guaranteed enhancement: 92 checks passed
+Material exchange and flat fee: 183 checks passed
+Current equipment enhancement: 4233 checks passed (47 definitions; all 9 targets; guaranteed results)
+InventoryService.shop lost-reply recovery PASS
+Forge guide, upgrade, cap, and practice menu PASS at 1108x707
+Forge guide, upgrade, cap, and practice menu PASS at 844x390
+Forge guide, upgrade, cap, and practice menu PASS at 667x375
+TLT_GUARANTEED_ENHANCEMENT_NATIVE_PASS
