@@ -24,7 +24,7 @@ local function stroke(classId, combo, side, lift)
 end
 local cases = {
     stroke("knight", 1, -1, -1), stroke("knight", 2, 1, 1), stroke("knight", 3, -1, 0),
-    stroke("dwarf", 1, -1, -1), stroke("dwarf", 2, -.2, 1), stroke("dwarf", 3, 1, -.2),
+    stroke("dwarf", 1, -1, -1), stroke("dwarf", 2, .96, -.26), stroke("dwarf", 3, -.94, -.34),
     stroke("mage", 1, -1, -1), stroke("elf", 1, 0, 0),
 }
 local function strike(classId, combo, heading)

@@ -18,7 +18,7 @@ local function rotation(a,b)
 end
 local directions = {
     knight = {Vector2.new(-.75,-.66), Vector2.new(.62,.78), Vector2.new(-1,0)},
-    dwarf = {Vector2.new(-.57,-.82), Vector2.new(-.22,.98), Vector2.new(.98,-.2)},
+    dwarf = {Vector2.new(-.57,-.82), Vector2.new(.96,-.26), Vector2.new(-.94,-.34)},
     mage = {Vector2.new(-.7,-.71)},
 }
 

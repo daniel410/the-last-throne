@@ -82,8 +82,8 @@ local basicHits = {
 	},
 	dwarf = {
 		{ tangent = Vector2.new(-.57, -.82), scale = .96, response = {.034, .215, .125, -.09, 7, -6, -.055} },
-		{ tangent = Vector2.new(-.22, .98), scale = 1, response = {.036, .22, .13, .095, 8, -3, -.025} },
-		{ tangent = Vector2.new(.98, -.2), scale = 1.16, response = {.043, .26, .17, -.045, 9, 12, .115} },
+		{ tangent = Vector2.new(.96, -.26), scale = 1, response = {.036, .22, .13, -.04, 8, 8, .075} },
+		{ tangent = Vector2.new(-.94, -.34), scale = 1.16, response = {.043, .26, .17, -.06, 9, -12, -.115} },
 	},
 	elf = {{ tangent = Vector2.zero, scale = .82, response = {.018, .14, .09, 0, 5, 0, 0} }},
 	mage = {{ tangent = Vector2.new(-.7, -.71), scale = .89, response = {.029, .19, .12, -.045, 6, -5, -.045} }},

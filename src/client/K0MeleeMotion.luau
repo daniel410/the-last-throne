@@ -280,40 +280,44 @@ end
 -- attachments. The same cuts work with a hinged forearm and a rigid R6 arm.
 -- Each row goes from the loaded side, through drive/contact, into catch
 -- and carry. The free hand retreats before the axe crosses the chest.
-local function axeKey(chest, shoulder, bend, wrist, free, brace)
+local function axeKey(chest, shoulder, rigidArm, bend, wrist, free, brace)
  local key=table.clone(rest.dwarf)
  key.torso, key.neck=chest, chest*-.68
  key.right, key.elbow, key.wrist=shoulder, angles(bend), wrist
+ key.rigidArm=rigidArm
  key.left, key.leftElbow=free, angles(brace)
  return key
 end
+-- Pitch the handle out of carry once. Undo the held socket's inward yaw
+-- while pitching it, then restore it. Every basic cut shares this grip.
+local axeGrip=rotation(0,-20,0)*rotation(-88)*rotation(0,20,0)
 local axeCuts={
  {
-  grip=angles(-142,19,44), load=.55, drive=.090, follow=.062, catch=.135,
-  axeKey(angles(12,-30,2),angles(103,-14,12),39,angles(-6,-2,-3),angles(58,-15,-16),32),
-  axeKey(angles(5,-7,0),angles(90,0,8),24,angles(-7,-1,-1),angles(42,-8,-15),29),
-  axeKey(angles(-7,15,1),angles(67,6,-6),17,angles(-1,0,1),angles(14,4,-22),25),
-  axeKey(angles(-17,32,-7),angles(47,14,-15),18,angles(0,-3,2),angles(-9,8,-28),19),
-  axeKey(angles(-17,38,-5),angles(34,19,-23),20,angles(1,-1,1),angles(-17,9,-26),15),
-  axeKey(angles(-11,12,-3),angles(33,9,-8),24,angles(),angles(18,4,-9),29),
+  load=.55, drive=.090, follow=.062, catch=.135,
+  axeKey(angles(16,-34,0),angles(71,-18,-22),angles(106,-48,-12),35,angles(-2,-18,-5),angles(55,-15,-16),32),
+  axeKey(angles(7,-5.1,0.8),angles(74.7,-17.3,-11.2),angles(82.6,-35.3,-10.6),18.3,angles(-16,-17.1,-3.4),angles(42,-8,-15),29),
+  axeKey(angles(-8.8,17.3,-0.6),angles(54.5,-17.3,-14),angles(57.3,-32.2,-15.4),13.9,angles(-5.1,-12,-2.2),angles(14,4,-22),25),
+  axeKey(angles(-17.6,34.9,-8.2),angles(37.5,-18.8,-18.4),angles(40.9,-34.1,-17.3),18,angles(-4.7,-12.3,-2.2),angles(-9,8,-28),19),
+  axeKey(angles(-22,43,-9),angles(20,-4,-29),angles(20,-26,-31),20,angles(-9,-19,-5),angles(-17,9,-26),15),
+  axeKey(angles(-17,35,-10),angles(11,0,-52),angles(16,-41,-53),32,angles(10,-25,-4),angles(-9,9,-26),17),
  },
  {
-  grip=angles(64,28,139), load=.54, drive=.082, follow=.075, catch=.14,
-  axeKey(angles(-8,-27,-6),angles(20,0,10),21,angles(3,0,-4),angles(46,-12,-7),39),
-  axeKey(angles(-17,1,-6),angles(33,5,4),14,angles(0,2,0),angles(34,-4,-13),31),
-  axeKey(angles(-7,11,3),angles(61,12,-4),11,angles(0,0,1),angles(10,6,-18),23),
-  axeKey(angles(1,23,4),angles(81,25,-4),24,angles(-4,0,2),angles(-5,10,-22),20),
-  axeKey(angles(7,31,6),angles(95,25,-10),34,angles(-7,2,2),angles(-12,12,-24),15),
-  axeKey(angles(4,35,4),angles(83,29,-19),35,angles(-5,1,2),angles(6,9,-13),19),
+  load=.54, drive=.082, follow=.075, catch=.14,
+  axeKey(angles(1,34,0),angles(57,42,27),angles(79,72,10),33,angles(-12,21,-2),angles(-12,14,-34),26),
+  axeKey(angles(4.3,13.9,6.1),angles(55.7,47.4,26.2),angles(44,61.1,32.7),19.3,angles(-12.7,18.1,0),angles(0,12,-28),25),
+  axeKey(angles(-6.9,20.5,17.2),angles(44.2,32.3,36.3),angles(26.2,31.8,43.9),6,angles(-18.5,8.3,4.7),angles(22,5,-24),26),
+  axeKey(angles(-19,7.5,11),angles(40.3,23,47.6),angles(25.3,24.4,54.1),14.9,angles(-20.9,15.7,9.1),angles(38,-8,-15),28),
+  axeKey(angles(-11,-29,11),angles(22,2,50),angles(8,11,52),19,angles(-18,19,5),angles(46,-14,-12),33),
+  axeKey(angles(0,-29,6),angles(31,-5,31),angles(33,20,35),26,angles(-2,23,1),angles(45,-10,-13),31),
  },
  {
-  grip=angles(-41,-51,91), load=.59, drive=.106, follow=.084, catch=.175,
-  axeKey(angles(1,49,7),angles(80,35,-48),45,angles(-2,-2,4),angles(-12,17,-34),26),
-  axeKey(angles(-4,39,5),angles(77,23,-30),21,angles(-3,-2,5),angles(0,12,-25),25),
-  axeKey(angles(-6,18,2),angles(67,13,-10),13,angles(-2,-1,3),angles(16,5,-16),23),
-  axeKey(angles(-9,-13,-4),angles(56,7,2),14,angles(0,1,-1),angles(38,-8,-12),28),
-  axeKey(angles(-10,-34,-4),angles(43,-5,17),18,angles(1,1,-1),angles(51,-16,-7),34),
-  axeKey(angles(-4,-16,-1),angles(41,-1,8),28,angles(),angles(34,-8,-8),36),
+  load=.59, drive=.106, follow=.084, catch=.175,
+  axeKey(angles(11,-42,4),angles(50,-32,-28),angles(87,-71,-9),34,angles(-3,-25,-6),angles(56,-13,-18),33),
+  axeKey(angles(1.4,-12.1,1.4),angles(59.7,-38.1,-26.8),angles(63,-63.7,-26.7),17.8,angles(-13.8,-24,-6.1),angles(38,-9,-15),31),
+  axeKey(angles(-9.7,20,-4.7),angles(53.5,-29.9,-30.5),angles(50.7,-53.3,-34.7),11.2,angles(0.7,-21.9,-4.8),angles(13,4,-20),24),
+  axeKey(angles(-15.3,43.7,-9),angles(41.7,-19.7,-35.9),angles(41.1,-41.4,-40.9),17.7,angles(0.7,-18.9,-7.5),angles(-9,9,-31),18),
+  axeKey(angles(-17,59,-8),angles(22,10,-46),angles(17,-17,-51),23,angles(-4,-24,-6),angles(-18,11,-29),16),
+  axeKey(angles(-8,22,-5),angles(14,8,-29),angles(33,-14,-32),30,angles(6,-9,-4),angles(14,4,-15),28),
  },
 }
 local function ease(x)
@@ -334,21 +338,20 @@ local function axeBasic(record,d,age,total)
    local pose=key
    if record.rigType==Enum.HumanoidRigType.R6 then
     pose=table.clone(key)
-    pose.right+=angles(.62*key.elbow.X)
+    pose.right=key.rigidArm
    end
    table.insert(keys,pose)
   end
   table.insert(keys,rest.dwarf)
   record.track={
    keys=keys, times={0,loaded,contact-cut.drive,contact,contact+cut.follow,contact+cut.catch,total,total+settleTime},
-   startGrip=gripFrame(record.entryTurn,record.entry.weapon), grip=gripFrame(1,cut.grip),
+   startGrip=gripFrame(record.entryTurn,record.entry.weapon), grip=axeGrip,
   }
  end
  local track=record.track
  local pose=frame(track.keys,track.times,age,record.entrySlope)
- -- Roll the edge into the next cut about the handle on the shortest arc.
- -- Interpolating socket yaw and three weapon angles separately can spin it
- -- through the body even when the two end poses are close together.
+ -- Roll the forearm into the return stroke, never the axe in the palm.
+ -- Interpolate the composed socket only on entry and on release to idle.
  local load=ease(age/loaded)
  local settle=ease((age-total)/settleTime)
  local turn=(record.entryTurn+(1-record.entryTurn)*load)*(1-settle)
