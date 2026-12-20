@@ -1,0 +1,464 @@
+{
+  "sourceCommit": "686019658b481a7b25b69f04cd28f689218bece7",
+  "version": "0.117.44",
+  "buildSha256": "58478fb1913c0cb609f068a72e42e633749337779794c6986c75e0651b66f44b",
+  "groups": [
+    [
+      {
+        "file": "tests/hero-skill-beats-native.luau",
+        "marker": "HERO_SKILL_BEATS_NATIVE",
+        "checks": 75,
+        "scatterCount": 3,
+        "rhythmCount": 4,
+        "pass": true,
+        "failures": []
+      }
+    ],
+    [
+      {
+        "file": "tests/hero-melee-feel-native.luau",
+        "marker": "HERO_MELEE_FEEL_NATIVE",
+        "worstHandoff": 5.804815131714226,
+        "contacts": [
+          {
+            "y": -0.6612801551818848,
+            "x": 0.24536055326461792,
+            "z": -4.525737285614014,
+            "id": "R6/knight/1@1",
+            "exit": 0.7500255703926086,
+            "approach": 2.936290979385376,
+            "agreement": 0.9184216260910034
+          },
+          {
+            "y": -0.04755514860153198,
+            "x": 0.29362034797668457,
+            "z": -4.570702075958252,
+            "id": "R6/knight/2@1",
+            "exit": 2.0671846866607666,
+            "approach": 1.2169326543807983,
+            "agreement": 0.978733479976654
+          },
+          {
+            "y": 0.7984277606010437,
+            "x": 0.4038277864456177,
+            "z": -4.4144697189331055,
+            "id": "R6/knight/3@1",
+            "exit": 2.206080436706543,
+            "approach": 1.5870587825775146,
+            "agreement": 0.9999951124191284
+          },
+          {
+            "y": -0.6612801551818848,
+            "x": 0.24536055326461792,
+            "z": -4.525737285614014,
+            "id": "R6/knight/1@2",
+            "exit": 0.7500255703926086,
+            "approach": 2.936290979385376,
+            "agreement": 0.9184216260910034
+          },
+          {
+            "y": -0.04755514860153198,
+            "x": 0.29362034797668457,
+            "z": -4.570702075958252,
+            "id": "R6/knight/2@2",
+            "exit": 2.0671846866607666,
+            "approach": 1.2169326543807983,
+            "agreement": 0.978733479976654
+          },
+          {
+            "y": 0.7984277606010437,
+            "x": 0.4038277864456177,
+            "z": -4.4144697189331055,
+            "id": "R6/knight/3@2",
+            "exit": 2.206080436706543,
+            "approach": 1.5870587825775146,
+            "agreement": 0.9999951124191284
+          },
+          {
+            "y": -0.1382676064968109,
+            "x": 0.23088103532791138,
+            "z": -4.065499305725098,
+            "id": "R6/dwarf/1@1",
+            "exit": 2.208833694458008,
+            "approach": 1.837649941444397,
+            "agreement": 0.9936956167221069
+          },
+          {
+            "y": 0.11871656775474548,
+            "x": 0.3633541464805603,
+            "z": -4.079478740692139,
+            "id": "R6/dwarf/2@1",
+            "exit": 1.4196498394012451,
+            "approach": 1.5597039461135864,
+            "agreement": 0.993098258972168
+          },
+          {
+            "y": 0.1133204996585846,
+            "x": 0.5446831583976746,
+            "z": -4.204838752746582,
+            "id": "R6/dwarf/3@1",
+            "exit": 1.2328300476074219,
+            "approach": 1.0411014556884766,
+            "agreement": 0.9561959505081177
+          },
+          {
+            "y": -0.1382676064968109,
+            "x": 0.23088103532791138,
+            "z": -4.065499305725098,
+            "id": "R6/dwarf/1@2",
+            "exit": 2.208833694458008,
+            "approach": 1.837649941444397,
+            "agreement": 0.9936956167221069
+          },
+          {
+            "y": 0.11871656775474548,
+            "x": 0.3633541464805603,
+            "z": -4.079478740692139,
+            "id": "R6/dwarf/2@2",
+            "exit": 1.4196498394012451,
+            "approach": 1.5597039461135864,
+            "agreement": 0.993098258972168
+          },
+          {
+            "y": 0.1133204996585846,
+            "x": 0.5446831583976746,
+            "z": -4.204838752746582,
+            "id": "R6/dwarf/3@2",
+            "exit": 1.2328300476074219,
+            "approach": 1.0411014556884766,
+            "agreement": 0.9561959505081177
+          },
+          {
+            "y": -0.28538626432418823,
+            "x": -0.4005650281906128,
+            "z": -4.302246570587158,
+            "id": "R6/mage/1@1",
+            "exit": 1.5003212690353394,
+            "approach": 2.2985732555389404,
+            "agreement": 0.9997227191925049
+          },
+          {
+            "y": -0.28538626432418823,
+            "x": -0.4005650281906128,
+            "z": -4.302246570587158,
+            "id": "R6/mage/1@2",
+            "exit": 1.5003212690353394,
+            "approach": 2.2985732555389404,
+            "agreement": 0.9997227191925049
+          },
+          {
+            "y": 0.3746850788593292,
+            "x": 0.14724969863891602,
+            "z": -5.083517074584961,
+            "id": "R15/knight/1@1",
+            "exit": 0.8126879334449768,
+            "approach": 3.6868667602539062,
+            "agreement": 0.9251904487609863
+          },
+          {
+            "y": 1.0218043327331543,
+            "x": -0.00631105899810791,
+            "z": -4.917749404907227,
+            "id": "R15/knight/2@1",
+            "exit": 2.694960832595825,
+            "approach": 1.223748803138733,
+            "agreement": 0.9842408895492554
+          },
+          {
+            "y": 0.7941028475761414,
+            "x": 0.4036790728569031,
+            "z": -4.398934364318848,
+            "id": "R15/knight/3@1",
+            "exit": 2.219109296798706,
+            "approach": 1.58739173412323,
+            "agreement": 0.9999868869781494
+          },
+          {
+            "y": 0.3746850788593292,
+            "x": 0.14724969863891602,
+            "z": -5.083517074584961,
+            "id": "R15/knight/1@2",
+            "exit": 0.8126879334449768,
+            "approach": 3.6868667602539062,
+            "agreement": 0.9251904487609863
+          },
+          {
+            "y": 1.0218043327331543,
+            "x": -0.00631105899810791,
+            "z": -4.917749404907227,
+            "id": "R15/knight/2@2",
+            "exit": 2.694960832595825,
+            "approach": 1.223748803138733,
+            "agreement": 0.9842408895492554
+          },
+          {
+            "y": 0.7941028475761414,
+            "x": 0.4036790728569031,
+            "z": -4.398934364318848,
+            "id": "R15/knight/3@2",
+            "exit": 2.219109296798706,
+            "approach": 1.58739173412323,
+            "agreement": 0.9999868869781494
+          },
+          {
+            "y": 0.28476738929748535,
+            "x": 0.043426692485809326,
+            "z": -4.4835004806518555,
+            "id": "R15/dwarf/1@1",
+            "exit": 2.279799461364746,
+            "approach": 1.935851812362671,
+            "agreement": 0.9936710596084595
+          },
+          {
+            "y": 0.44545307755470276,
+            "x": 0.14568674564361572,
+            "z": -4.457509517669678,
+            "id": "R15/dwarf/2@1",
+            "exit": 1.5272246599197388,
+            "approach": 1.6024408340454102,
+            "agreement": 0.9937816858291626
+          },
+          {
+            "y": 0.3770543336868286,
+            "x": 0.36704128980636597,
+            "z": -4.570508003234863,
+            "id": "R15/dwarf/3@1",
+            "exit": 1.1899441480636597,
+            "approach": 1.0754570960998535,
+            "agreement": 0.9534934759140015
+          },
+          {
+            "y": 0.28476738929748535,
+            "x": 0.043426692485809326,
+            "z": -4.4835004806518555,
+            "id": "R15/dwarf/1@2",
+            "exit": 2.279799461364746,
+            "approach": 1.935851812362671,
+            "agreement": 0.9936710596084595
+          },
+          {
+            "y": 0.44545307755470276,
+            "x": 0.14568674564361572,
+            "z": -4.457509517669678,
+            "id": "R15/dwarf/2@2",
+            "exit": 1.5272246599197388,
+            "approach": 1.6024408340454102,
+            "agreement": 0.9937816858291626
+          },
+          {
+            "y": 0.3770543336868286,
+            "x": 0.36704128980636597,
+            "z": -4.570508003234863,
+            "id": "R15/dwarf/3@2",
+            "exit": 1.1899441480636597,
+            "approach": 1.0754570960998535,
+            "agreement": 0.9534934759140015
+          },
+          {
+            "y": 0.3251081109046936,
+            "x": -0.3827430009841919,
+            "z": -4.920741081237793,
+            "id": "R15/mage/1@1",
+            "exit": 1.9175435304641724,
+            "approach": 2.372579336166382,
+            "agreement": 0.9838669896125793
+          },
+          {
+            "y": 0.3251081109046936,
+            "x": -0.3827430009841919,
+            "z": -4.920741081237793,
+            "id": "R15/mage/1@2",
+            "exit": 1.9175435304641724,
+            "approach": 2.372579336166382,
+            "agreement": 0.9838669896125793
+          }
+        ],
+        "pass": true,
+        "checks": 1798
+      },
+      {
+        "file": "tests/hero-ranged-feel-native.luau",
+        "marker": "HERO_RANGED_FEEL_NATIVE",
+        "pass": true,
+        "checks": 183,
+        "maxBowStep": 2.4849586486816406,
+        "spells": 32,
+        "maxStaffStep": 7.122352600097656,
+        "pulses": 46
+      },
+      {
+        "file": "tests/hero-impact-feel-native.luau",
+        "marker": "HERO_IMPACT_FEEL_NATIVE",
+        "failures": [],
+        "pass": true,
+        "checks": 224
+      },
+      {
+        "file": "tests/elf-late-shot-motion-native.luau",
+        "marker": "ELF_LATE_SHOT_NATIVE",
+        "timelineCount": 6,
+        "failures": [],
+        "pass": true,
+        "checks": 43
+      },
+      {
+        "file": "tests/skill-animation-native.luau",
+        "marker": "SKILL_ANIMATION_NATIVE",
+        "guards": 12,
+        "failures": [],
+        "checks": 445,
+        "spins": 3,
+        "skills": 128,
+        "pass": true,
+        "draws": 9
+      },
+      {
+        "file": "tests/ranged-action-poses-native.luau",
+        "marker": "RANGED_ACTION_POSES_NATIVE",
+        "checks": 158,
+        "pass": true,
+        "maxRedrawJumpDegrees": 0.007329745218157768,
+        "actions": 132,
+        "rigsCount": 2
+      },
+      {
+        "file": "tests/hero-guard-chain-native.luau",
+        "marker": "HERO_GUARD_CHAIN_NATIVE",
+        "budgetCount": 2,
+        "failures": [],
+        "pass": true,
+        "checks": 53
+      },
+      {
+        "file": "tests/hero-force-feedback-native.luau",
+        "marker": "HERO_FORCE_FEEDBACK_NATIVE",
+        "failures": [],
+        "pass": true,
+        "checks": 81
+      },
+      {
+        "file": "tests/hero-contact-materials-native.luau",
+        "marker": "HERO_CONTACT_MATERIALS_NATIVE",
+        "failures": [],
+        "pass": true,
+        "checks": 51
+      },
+      {
+        "file": "tests/hero-contact-weight-native.luau",
+        "marker": "HERO_CONTACT_WEIGHT_NATIVE",
+        "failures": [],
+        "pass": true,
+        "checks": 53
+      },
+      {
+        "file": "tests/arcade-impact-vfx-native.luau",
+        "marker": "ARCADE_IMPACT_VFX_NATIVE",
+        "coverage": "Native geometry and timing; no GPU, multiplayer or user art acceptance",
+        "failures": [],
+        "pass": true,
+        "checks": 297
+      },
+      {
+        "file": "tests/hero-hit-feedback-native.luau",
+        "marker": "HERO_HIT_FEEDBACK_NATIVE",
+        "kind": "HERO_HIT_FEEDBACK_NATIVE",
+        "pass": true,
+        "checks": 1668
+      },
+      {
+        "file": "tests/hero-posture-break-native.luau",
+        "marker": "HERO_POSTURE_BREAK_NATIVE",
+        "failures": [],
+        "checks": 187
+      },
+      {
+        "file": "tests/k0-melee-curves-native.luau",
+        "marker": "K0_MELEE_CURVES_NATIVE",
+        "checks": 71742,
+        "samplesCount": 12,
+        "failures": [],
+        "pass": true,
+        "kind": "K0_MELEE_CURVES_NATIVE"
+      },
+      {
+        "file": "tests/dwarf-natural-grip-native.luau",
+        "marker": "DWARF_NATURAL_GRIP_NATIVE",
+        "failures": [],
+        "kind": "DWARF_NATURAL_GRIP_NATIVE",
+        "pass": true,
+        "checks": 682
+      },
+      {
+        "file": "tests/dwarf-recovery-native.luau",
+        "marker": "DWARF_RECOVERY_NATIVE",
+        "pass": true,
+        "maxEndStuds": 6.678428920992019e-10,
+        "checks": 6608,
+        "maxEndDegrees": 0,
+        "kind": "DWARF_RECOVERY_NATIVE",
+        "actions": 280,
+        "failures": []
+      },
+      {
+        "file": "tests/melee-action-beats-native.luau",
+        "marker": "MELEE_ACTION_BEATS_NATIVE",
+        "rigActions": 140,
+        "contacts": 204,
+        "pass": true,
+        "checks": 2147
+      },
+      {
+        "file": "tests/hero-release-alignment-native.luau",
+        "marker": "HERO_RELEASE_ALIGNMENT_NATIVE",
+        "posesCount": 4,
+        "failures": [],
+        "pass": true,
+        "checks": 26
+      }
+    ],
+    [
+      {
+        "file": "tests/k0-timing-native.luau",
+        "marker": "K0_TIMING_NATIVE",
+        "coverage": "Production service and verbatim callbacks with synthetic clock; no real RemoteEvent transport, input, historical rewind, latency or performance acceptance",
+        "sourceTailOnly": true,
+        "checks": 129,
+        "remoteCallbackBytes": 2392,
+        "heartbeatCallbackBytes": 649,
+        "casesCount": 40,
+        "pass": true,
+        "context": "isolated Run: zero real Player coverage; strict player identity mocks with native Model/Humanoid/physics APIs",
+        "failures": [],
+        "limits": "Missed unsampled windows and eligible buffered commands have a 0.25-second experimental processing cap; current position/facing/defense is used",
+        "identityMockCases": 40,
+        "players": 0,
+        "kind": "K0_TIMING_NATIVE",
+        "realCharacterCases": 0,
+        "originalSourceBytes": 121306
+      }
+    ],
+    [
+      {
+        "file": "tests/dwarf-basic-tempo-native.luau",
+        "marker": "MELEE_BASIC_TEMPO_NATIVE",
+        "maxRoundedDPSDifference": 0.003529411764706114,
+        "checks": 16914,
+        "pass": true,
+        "kind": "MELEE_BASIC_TEMPO_NATIVE",
+        "casesCount": 324,
+        "failures": []
+      }
+    ],
+    [
+      {
+        "file": "tests/hero-movement-native.luau",
+        "marker": "HERO_MOVEMENT_NATIVE",
+        "classes": 6,
+        "pass": true,
+        "checks": 45
+      }
+    ]
+  ],
+  "suites": 22,
+  "checks": 103609
+}
