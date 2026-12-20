@@ -72,6 +72,35 @@ local function finite(value)
 	return type(value) == "number" and value == value and math.abs(value) < 10000000
 end
 
+-- Blade travel in the attacker's right/up plane, relative contact size and
+-- the enemy's render-only response. A bow shot travels straight through.
+local basicHits = {
+	knight = {
+		{ tangent = Vector2.new(-.75, -.66), scale = .88, response = {.025, .18, .11, -.055, 5, -6, -.055} },
+		{ tangent = Vector2.new(.62, .78), scale = .96, response = {.028, .19, .12, .07, 6, 7, .055} },
+		{ tangent = Vector2.new(-1, 0), scale = 1.12, response = {.033, .23, .15, 0, 7, -12, -.11} },
+	},
+	dwarf = {
+		{ tangent = Vector2.new(-.57, -.82), scale = .96, response = {.034, .215, .125, -.09, 7, -6, -.055} },
+		{ tangent = Vector2.new(-.22, .98), scale = 1, response = {.036, .22, .13, .095, 8, -3, -.025} },
+		{ tangent = Vector2.new(.98, -.2), scale = 1.16, response = {.043, .26, .17, -.045, 9, 12, .115} },
+	},
+	elf = {{ tangent = Vector2.zero, scale = .82, response = {.018, .14, .09, 0, 5, 0, 0} }},
+	mage = {{ tangent = Vector2.new(-.7, -.71), scale = .89, response = {.029, .19, .12, -.045, 6, -5, -.045} }},
+}
+
+-- The hit event has no combo index. Never borrow one from a newer action
+-- when the event and the replicated attributes arrive out of order.
+local function basicHit(classId, attacker, impact)
+	if typeof(attacker) ~= "Instance" or not attacker:IsA("Model") or not attacker.Parent
+		or impact.classId ~= classId or impact.skillId or not finite(impact.seq)
+		or type(impact.startedAt) ~= "number" or attacker:GetAttribute("K0ClassId") ~= classId
+		or attacker:GetAttribute("K0State") ~= "Attack" or attacker:GetAttribute("K0AttackKind") ~= "Basic"
+		or attacker:GetAttribute("K0AttackSeq") ~= impact.seq
+		or attacker:GetAttribute("K0AttackStartedAt") ~= impact.startedAt then return nil end
+	return basicHits[classId][attacker:GetAttribute("K0Combo")]
+end
+
 local function part(parent, name, position, size, color)
 	local p = Instance.new("Part")
 	p.Name, p.Size, p.Position, p.Color = name, size, position, color
@@ -130,11 +159,18 @@ function HitEffects.show(model, position, damage, classId, enemyKind, direction,
 	local impactScale = skill and skill.shape == "chop" and 1.5 or 1
 	local attacker = type(impact) == "table" and impact.attacker or nil
 	local compact = HeroVFX.isOtherHero(attacker)
-	HitReaction.record(model, flat, nil, row, descending, final, postureBroken)
+	local basic = not skillId and not postureBroken and basicHit(classId, attacker, impact)
+	local swing
+	if basic then
+		local right = Vector3.new(-flat.Z, 0, flat.X)
+		swing = classId == "elf" and flat or (right * basic.tangent.X + Vector3.yAxis * basic.tangent.Y).Unit
+		scale *= basic.scale
+	end
+	HitReaction.record(model, flat, nil, row, descending, final, postureBroken, basic and basic.response)
 	local consumedMark = type(impact) == "table" and impact.consumedMark or nil
 	local appliedMark = type(impact) == "table" and impact.appliedMark or nil
 	local contact, distinctContact = HeroVFX.contact((postureBroken or windupInterrupted) and contactPosition or position,
-		classId, skillId, flat, scale * (final and 1.2 or 1), compact, consumedMark, appliedMark, postureBroken, windupInterrupted)
+		classId, skillId, flat, scale * (final and 1.2 or 1), compact, consumedMark, appliedMark, postureBroken, windupInterrupted, swing)
 	if damage == 0 then return true end
 	for i = #active, 1, -1 do if not active[i].Parent then table.remove(active, i) end end
 	if #active >= MAX_ACTIVE then table.remove(active, 1):Destroy() end
@@ -145,10 +181,10 @@ function HitEffects.show(model, position, damage, classId, enemyKind, direction,
 	Debris:AddItem(holder, 1.2)
 	local sharpContact = contact and contact:GetAttribute("ContactStyle") ~= nil
 	local cleanContact = distinctContact or descending and sharpContact
-	if not compact and not descending and not cleanContact and (not sharpContact or enemyKind == "Slime") then
+	if not compact and not basic and not descending and not cleanContact and (not sharpContact or enemyKind == "Slime") then
 		PixelFX.hit(position, classId, skillId, scale, flat)
 	end
-	if not compact and not distinctContact then
+	if not compact and not distinctContact and not (basic and sharpContact) then
 		local flash = part(holder, "K0ImpactFlash", position, Vector3.one * 0.20 * scale * impactScale, profile.secondary)
 		TweenService:Create(flash, TweenInfo.new(0.09, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 			{ Size = Vector3.one * .8 * scale * impactScale, Transparency = 1 }):Play()
@@ -161,7 +197,7 @@ function HitEffects.show(model, position, damage, classId, enemyKind, direction,
 		highlight.DepthMode, highlight.Parent = Enum.HighlightDepthMode.Occluded, holder
 		TweenService:Create(highlight, TweenInfo.new(0.12), { FillTransparency = 1, OutlineTransparency = 1 }):Play()
 	end
-	for index = 1, (compact or sharpContact) and 0 or 2 do
+	for index = 1, (compact or sharpContact or basic) and 0 or 2 do
 		local ray = part(holder, "K0ContactRay", position, Vector3.new(.08, 1.5, .08) * scale, profile.secondary)
 		ray.Size=Vector3.new(.045,skill and skill.shape=='chop'and 1.2 or .8,.045)*scale;ray.Transparency=.35
 		ray.Shape = Enum.PartType.Block
@@ -209,7 +245,7 @@ function HitEffects.show(model, position, damage, classId, enemyKind, direction,
 	end
 	local slime = enemyKind == "Slime"
 	local particleColor = slime and Color3.fromRGB(130, 224, 155) or profile.color
-	if not compact and not sharpContact and not slime and (classId == "knight" or classId == "elf") then
+	if not compact and not basic and not sharpContact and not slime and (classId == "knight" or classId == "elf") then
 		local flat = typeof(direction) == "Vector3" and finite(direction.X) and finite(direction.Z)
 			and Vector3.new(direction.X, 0, direction.Z) or Vector3.new(0, 0, -1)
 		if flat.Magnitude < 0.001 then flat = Vector3.new(0, 0, -1) end
@@ -227,7 +263,22 @@ function HitEffects.show(model, position, damage, classId, enemyKind, direction,
 			particle.Shape = Enum.PartType.Block
 			if classId == "elf" then particle.Size = Vector3.new(0.06, 0.22, 0.06) * scale end
 		end
-		if sharpContact and not slime then
+		local life = .26
+		if swing and not slime then
+			-- The first frame is the hot edge. Shorter, cooler fragments
+			-- separate from it along the same cut as the weapon clears.
+			local arrow = classId == "elf"
+			local across = arrow and Vector3.new(-flat.Z, 0, flat.X) or flat:Cross(swing)
+			local spread = (index - 2) * (arrow and .21 or .46)
+			offset = (swing * (index == 2 and 1.8 or 1.12) + across * spread
+				+ (arrow and Vector3.yAxis * (index == 2 and 0 or .23) or flat * .34)) * scale
+			local width = classId == "dwarf" and .075 or arrow and .035 or .052
+			particle.Shape = Enum.PartType.Block
+			particle.Size = Vector3.new(width, width, index == 2 and .57 or .32) * scale
+			particle.CFrame = CFrame.lookAt(position, position + offset)
+			particle.Color = particleColor:Lerp(profile.secondary, index == 2 and .6 or .18)
+			life = (arrow and .11 or classId == "dwarf" and .17 or .14) + .016 * index
+		elseif sharpContact and not slime then
 			-- Carry the confirmed attack direction past the contact, with a
 			-- small fan instead of an unrelated omnidirectional sparkle cloud.
 			local right = Vector3.new(-flat.Z, 0, flat.X)
@@ -236,7 +287,7 @@ function HitEffects.show(model, position, damage, classId, enemyKind, direction,
 			particle.Size = Vector3.new(.055, .055, .45) * scale
 			particle.CFrame = CFrame.lookAt(position, position + offset)
 		end
-		TweenService:Create(particle, TweenInfo.new(0.26, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		TweenService:Create(particle, TweenInfo.new(life, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
 			{ Position = position + offset, Size = particle.Size * 0.5, Transparency = 1 }):Play()
 	end
 	local billboard = Instance.new("BillboardGui")

@@ -4,6 +4,7 @@ local Presentation = require(game.ReplicatedStorage.Shared.SkillPresentation)
 local Reaction = {}
 local hits = setmetatable({}, {__mode = "k"})
 -- Rise, duration, horizontal yield, vertical yield, pitch and turn (degrees).
+-- Confirmed basic hits also supply signed travel across the swing as field 7.
 local idleHit = {.025, .18, .12, 0, 6, 0}
 local profiles = {
     cut = {.028, .19, .12, 0, 5, 9},
@@ -50,16 +51,16 @@ local function profile(row, descending)
     return (row.classId == "knight" or row.classId == "dwarf") and profiles.cut or idleHit
 end
 
-function Reaction.record(model, direction, current, row, descending, final, postureBroken)
+function Reaction.record(model, direction, current, row, descending, final, postureBroken, basicResponse)
     if not model or not model:IsA("Model") or not model:IsDescendantOf(Workspace) then return end
     local root = model:FindFirstChild("HumanoidRootPart")
     if not root then return end
     local flat = typeof(direction) == "Vector3" and Vector3.new(direction.X, 0, direction.Z) or root.CFrame.LookVector
     if flat.Magnitude < .001 then flat = root.CFrame.LookVector end
     local at = current or Workspace:GetServerTimeNow()
-    local response = postureBroken and profiles.postureBreak or profile(row, descending)
+    local response = postureBroken and profiles.postureBreak or basicResponse or profile(row, descending)
     local strength = final and not postureBroken and 1.25 or 1
-    local impulse = (math.abs(response[3]) + math.abs(response[4])) * strength
+    local impulse = (math.abs(response[3]) + math.abs(response[4]) + math.abs(response[7] or 0)) * strength
     local previous = hits[model]
     -- Similar party hits must not keep restarting the same rise. A heavier
     -- hit can take over early; ordinary follow-ups blend after the rise.
@@ -75,15 +76,26 @@ function Reaction.sample(model, current)
     local hit = hits[model]
     if not hit then return CFrame.identity end
     local age = current - hit.at
-    local rise, duration, push, dip, pitch, turn = unpack(hit.profile)
+    local rise, duration, push, dip, pitch, turn, across = unpack(hit.profile)
     if age < 0 then return CFrame.identity end
     if age >= duration then hits[model] = nil; return CFrame.identity end
-    local weight = hit.strength * (1 - math.max(0, age - rise) / (duration - rise)) ^ 2
+    local recovery = math.max(0, age - rise) / (duration - rise)
+    local weight = hit.strength * (1 - recovery) ^ 2
+    if across then
+        -- Zero velocity on either side of the peak, then a small counter-lean
+        -- before settling. Keep authored skill and stagger responses intact.
+        weight *= (1 + 2 * recovery) * math.cos(recovery * 2.6)
+    end
     local state = model:GetAttribute("K0EnemyState")
     if state == "Windup" or state == "Active" then weight *= .4 end
     if model:GetAttribute("StoryBoss") then weight *= .5 end
     local d = hit.direction
-    local pose = CFrame.new(d.X * push * weight, dip * weight, d.Z * push * weight)
+    local x, z = d.X * push, d.Z * push
+    if across then
+        x, z = x - d.Z * across, z + d.X * across
+        pitch = -pitch
+    end
+    local pose = CFrame.new(x * weight, dip * weight, z * weight)
         * CFrame.Angles(math.rad(-d.Z * pitch * weight), math.rad(turn * weight), math.rad(d.X * pitch * .67 * weight))
     if age >= rise then return pose end
     local phase = age / rise

@@ -6,6 +6,10 @@ local ReloadClip=require(script.Parent.K0ElfMixamoReload)
 local Motion={}
 local records=setmetatable({},{__mode="k"})
 local pending=setmetatable({},{__mode="k"})
+local function smooth(u)
+ u=math.clamp(u,0,1)
+ return u*u*(3-2*u)
+end
 local function axis(keys,t)
  local i=1
  for n=1,#keys-1 do if t>=keys[n][1] then i=n end end
@@ -13,8 +17,8 @@ local function axis(keys,t)
  local u=math.clamp((t-a[1])/h,0,1);local u2,u3=u*u,u*u*u
  return (2*u3-3*u2+1)*a[2]+(u3-2*u2+u)*h*a[3]+(-2*u3+3*u2)*b[2]+(u3-u2)*h*b[3]
 end
-local function sample(clip,t)
- local pose={angles={},draw=axis(clip.curves.draw,t)}
+local function sample(clip,t,stringTime)
+ local pose={angles={},draw=axis(clip.curves.draw,stringTime or t)}
  for channel,curves in pairs(clip.curves) do
   if channel~="draw" then
    local a={axis(curves[1],t),axis(curves[2],t),axis(curves[3],t)}
@@ -27,6 +31,43 @@ end
 function Motion.sample(t) return sample(Clip,t) end
 function Motion.sampleBasic(t,rigType)
  return sample(rigType==Enum.HumanoidRigType.R6 and Clip or ReloadClip,t)
+end
+local function setAngle(pose,channel,angle)
+ pose.angles[channel]=angle
+ pose[channel]=CFrame.Angles(math.rad(angle.X),math.rad(angle.Y),math.rad(angle.Z))
+end
+
+-- The left arm starts raising the bow as soon as the right hand clears the
+-- quiver. Carrying the arrow and taking the string keep their own timing.
+local liftStart,liftEnd=.28,.68
+local raisedFrom=sample(ReloadClip,liftStart).angles
+local raisedTo=sample(ReloadClip,liftEnd).angles
+local function raiseBow(pose,t)
+ if t<=liftStart or t>=liftEnd then return end
+ local u=smooth((t-liftStart)/(liftEnd-liftStart))
+ for _,channel in {"left","leftElbow"} do
+  setAngle(pose,channel,raisedFrom[channel]:Lerp(raisedTo[channel],u))
+ end
+end
+
+-- The string travels in 40 ms. The empty hand follows past the cheek and
+-- the bow stays raised through the recoil. Preserve the faster re-nock on
+-- volleys and the deadline of late confirmations.
+local redrawStart=.845
+local anchor=Motion.sample(.8)
+local redrawPose=Motion.sample(redrawStart)
+-- RangedActionPoses already pulls the elbow back for each shot. Bridge
+-- across the clip's second recoil and meet the outgoing shoulder velocity.
+local shoulder={
+ {.8,anchor.angles.right,Vector3.zero},
+ {.94,Motion.sample(.94).angles.right,(Motion.sample(.941).angles.right-Motion.sample(.939).angles.right)/.002},
+}
+local redrawShoulder=axis(shoulder,redrawStart)
+local function followTime(t,since,remaining,moreShots)
+ if not since or t<.8 then return t end
+ if moreShots then return since<.04 and .8+(redrawStart-.8)*since/.04 or t end
+ local u=math.clamp(since/math.max(.01,since+remaining),0,1)
+ return .8+.2*(u+.7*u*(1-u)^2)
 end
 local function definition(character)
  local skillId=character:GetAttribute("K0SkillId")
@@ -211,7 +252,10 @@ function Motion.forCharacter(character,now)
  end
  if not repeated and not awaitingShot and age>=release then sinceRelease=sinceRelease or age-release end
  local reload=d==Config.BasicAttackProfiles.elf.attacks[1] and rigType~=Enum.HumanoidRigType.R6
- local pose=reload and Motion.sampleBasic(t,rigType) or Motion.sample(t)
+ local remaining=trap and sinceRelease and .34-sinceRelease or poseDuration-gestureAge
+ local bodyTime=followTime(t,sinceRelease,remaining,moreShots)
+ local pose=sample(reload and ReloadClip or Clip,bodyTime,t)
+ if bodyTime>=.8 and bodyTime<.94 then setAngle(pose,"right",axis(shoulder,bodyTime)) end
  pose.time=t;pose.nocked=t<.8;pose.aimDirection=lockedAim(character)
  if d.crosscut and pose.aimDirection and count and count>0 then
   local yaw=1
@@ -226,16 +270,17 @@ function Motion.forCharacter(character,now)
  pose.ikWeight=t<.8 and math.clamp(t/.18,0,1) or math.clamp(1-(t-.8)/.035,0,1)
  if reload then
   pose.nocked=t>=ReloadClip.nockAt and t<.8
-  pose.ikWeight=t<.8 and math.clamp((t-ReloadClip.ikStart)/(ReloadClip.ikFull-ReloadClip.ikStart),0,1)or pose.ikWeight
+  -- ElfQuiverVisual starts transferring the carried mesh at .42. Let the
+  -- hand meet the nock with it instead of waiting until it has arrived.
+  if t<.8 then pose.ikWeight=smooth((t-.42)/(ReloadClip.nockAt-.42)) end
   pose.reloading=t<ReloadClip.nockAt
-  local function smooth(u)u=math.clamp(u,0,1);return u*u*(3-2*u)end
+  raiseBow(pose,t)
   pose.quiverReachWeight=smooth((t-.08)/.06)*(1-smooth((t-.24)/.08))
   pose.quiverArrow=t>=.22 and t<ReloadClip.nockAt
   pose.quiverTaken=t>=.22
  end
  if repeated and age>=d.windup then
   if moreShots then
-   local anchor=Motion.sample(.8)
    for _,channel in ipairs({"left","leftElbow","torso","neck","weapon"}) do pose[channel]=anchor[channel];pose.angles[channel]=anchor.angles[channel] end
    if sinceRelease and sinceRelease>=.04 then
     pose.ikWeight=math.clamp((sinceRelease-.04)/.035,0,1)
@@ -244,12 +289,10 @@ function Motion.forCharacter(character,now)
     -- behind the cheek. Bridge the hand from the follow-through to the new draw.
     local bridge=math.clamp((sinceRelease-.04)/.055,0,1)
     if bridge<1 then
-     local releasePose=Motion.sample(.9)
-     local weight=bridge*bridge*(3-2*bridge)
+     local weight=smooth(bridge)
      for _,channel in {"right","elbow","wrist"} do
-      local delta=releasePose.angles[channel]:Lerp(pose.angles[channel],weight)
-      pose.angles[channel]=delta
-      pose[channel]=CFrame.Angles(math.rad(delta.X),math.rad(delta.Y),math.rad(delta.Z))
+      local from=channel=="right" and redrawShoulder or redrawPose.angles[channel]
+      setAngle(pose,channel,from:Lerp(pose.angles[channel],weight))
      end
     end
    elseif count==0 then

@@ -81,7 +81,73 @@ local function clearEffect(model)
 	local previous = effects[model]
 	if previous then
 		previous.trail:Destroy()
+		if previous.rim then
+			previous.rim:Destroy()
+			previous.edge:Destroy()
+			previous.inside:Destroy()
+		end
 		effects[model] = nil
+	end
+end
+
+-- A translucent blade plane carries the arc. A much shorter bright filament
+-- tracks the actual cutting edge without covering the target or the hilt.
+local bladeFade = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, .44), NumberSequenceKeypoint.new(.22, .58),
+	NumberSequenceKeypoint.new(.58, .85), NumberSequenceKeypoint.new(1, 1),
+})
+local bladeWidth = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(.28, .92),
+	NumberSequenceKeypoint.new(.75, .54), NumberSequenceKeypoint.new(1, 0),
+})
+local edgeFade = NumberSequence.new({
+	NumberSequenceKeypoint.new(0, .06), NumberSequenceKeypoint.new(.3, .22),
+	NumberSequenceKeypoint.new(1, 1),
+})
+local function addEdge(effect, classId)
+	local blade, trail = effect.blade, effect.trail
+	local contact = classId == "dwarf" and blade:FindFirstChild("AxeCuttingEdge")
+	local tip = contact and contact:IsA("Attachment") and contact.Position or trail.Attachment1.Position
+	local edge = Instance.new("Attachment")
+	edge.Name, edge.Position, edge.Parent = "K0Edge", tip, blade
+	local inside = Instance.new("Attachment")
+	inside.Name = "K0EdgeInside"
+	inside.Position = tip:Lerp(trail.Attachment0.Position, classId == "dwarf" and .085 or .045)
+	inside.Parent = blade
+	local rim = Instance.new("Trail")
+	rim.Name, rim.Enabled = "K0EdgeTrail", false
+	rim.Attachment0, rim.Attachment1 = inside, edge
+	rim.Color = ColorSequence.new(Color3.fromRGB(255, 251, 234), trail.Color.Keypoints[1].Value)
+	rim.Transparency, rim.WidthScale = edgeFade, trail.WidthScale
+	rim.LightEmission, rim.LightInfluence, rim.FaceCamera = .83, 0, true
+	rim.MinLength, rim.Parent = .035, blade
+	effect.rim, effect.edge, effect.inside = rim, edge, inside
+end
+
+local function strikeTrail(effect, character, classId, combo, basic, cutting)
+	local trail = effect.trail
+	local rate = basic and math.clamp(character:GetAttribute("K0BasicAttackRate") or 1, 1, 2) or 1
+	local finish = basic and combo == 3
+	if effect.basic ~= basic or effect.rate ~= rate or effect.finish ~= finish then
+		effect.basic, effect.rate, effect.finish = basic, rate, finish
+		trail:Clear()
+		if effect.rim then effect.rim:Clear() end
+		trail.FaceCamera = not basic
+		trail.Transparency = basic and bladeFade or effect.baseFade
+		trail.WidthScale = basic and bladeWidth or effect.baseWidth
+		if basic then
+			trail.Lifetime = math.max(.068, (finish and .155 or classId == "dwarf" and .13 or .105) / rate)
+		end
+	end
+	trail.Enabled = cutting
+	local edgeOn = basic and cutting and not HeroVFX.isOtherHero(character)
+	if edgeOn and not effect.rim then addEdge(effect, classId) end
+	if effect.rim then
+		if edgeOn and not effect.rim.Enabled then
+			effect.rim:Clear()
+			effect.rim.Lifetime = math.max(.05, trail.Lifetime * .64)
+		end
+		effect.rim.Enabled = edgeOn
 	end
 end
 
@@ -123,7 +189,7 @@ local function meleeEffect(model, joint, classId)
 	VFXStyle.trail(trail,'weapon')
 	trail.Enabled = false
 	trail.Parent = blade
-	local effect = { joint = joint, blade = blade, trail = trail, baseColor = trail.Color, baseLife = trail.Lifetime }
+	local effect = { joint = joint, blade = blade, trail = trail, baseColor = trail.Color, baseLife = trail.Lifetime, baseFade = trail.Transparency, baseWidth = trail.WidthScale }
 	effects[model] = effect
 	return effect
 end
@@ -465,6 +531,7 @@ function Visual.renderArms(character, dt, now)
 	motion=motion or bowPose or magePose
  if classId=="elf" or classId=="mage" then easeCastTurn(character,mode,skillId,motion,now) end
  if classId == "elf" then phase = Visual.bowPhase(character, phase, now or Workspace:GetServerTimeNow()) end
+	local plant, locomotion
 	local right, left, rightElbow, torso, rightHipPose, rightKneePose, leftHipPose, leftKneePose
 	local elapsed = type(dt) == "number" and dt == dt and dt > 0 and dt < math.huge and math.min(dt, 0.1) or 1 / 60
 	local usesIK = updateElfIK(character, mode, phase, elapsed,bowPose)
@@ -604,9 +671,17 @@ function Visual.renderArms(character, dt, now)
 		end
 		-- Walking attacks keep the Animator's footfalls. The planted weight
 		-- shift is only appropriate while standing on the ground.
-		if not humanoid or (humanoid.MoveDirection.Magnitude < 0.1 and humanoid.FloorMaterial ~= Enum.Material.Air) then
+		locomotion = humanoid and (humanoid.MoveDirection.Magnitude >= .1 or humanoid.FloorMaterial == Enum.Material.Air)
+		if not locomotion then
 			rightHipPose, leftHipPose = motion.rightHip, motion.leftHip
 			rightKneePose, leftKneePose = motion.rightKnee, motion.leftKnee
+			if mode == "Attack" and kind == "Basic" and not skillId and type(began) == "number" and not motion.root then
+				local rate = character:GetAttribute("K0BasicAttackRate") or 1
+				plant = WeightShift.plant(classId, character:GetAttribute("K0Combo"), (now-began)*rate)
+				if plant and character:FindFirstChild("LowerTorso") then
+					motion.root = CFrame.new(0, -plant.drop, -plant.advance)
+				end
+			end
 		end
 	end
  local hurtPose = HitFeedback.bodyPose(character, now or Workspace:GetServerTimeNow())
@@ -670,14 +745,45 @@ function Visual.renderArms(character, dt, now)
 			if not rolling then apply(rootJoint, rootPose) end
 		end
 	end
+	local function releaseLeg(joint)
+		local previous = armPoses[joint]
+		if not previous then return end
+		-- The Animator may already have written a stride this frame. Remove
+		-- only an untouched procedural pose when locomotion takes over.
+		if joint.Transform == previous.pose then joint.Transform = CFrame.identity end
+		armPoses[joint] = nil
+	end
 	local function applyLeg(side, pose, kneePose)
 		local hip, knee = armJoint(character, side, "Hip"), armJoint(character, side, "Knee")
+		local ankle = knee and armJoint(character, side, "Ankle")
+		if locomotion and not pose then
+			releaseLeg(hip)
+			releaseLeg(knee)
+			releaseLeg(ankle)
+			return
+		end
+		local anklePose
+		if plant and hip then
+			local left = side == "Left"
+			if knee and ankle then
+				local upper = (knee.C0.Position - hip.C1.Position).Magnitude
+				local lower = (ankle.C0.Position - knee.C1.Position).Magnitude
+				if upper > .01 and lower > .01 then
+					pose, kneePose, anklePose = WeightShift.leg(plant, left, upper, lower)
+				end
+			elseif not lowerTorso and torso then
+				-- R6 has no waist. Keep the legs upright under a twisting chest.
+				local step = left and plant.reach or -.16*plant.stance
+				pose = CFrame.identity:Lerp(torso.Rotation:Inverse(), plant.stance) * CFrame.Angles(step*.5, 0, (left and -.1 or .1)*plant.stance)
+			end
+		end
 		if hip and pose then
 			local basis = hip.C0.Rotation
 			pose = basis:Inverse() * pose * basis
 		end
 		apply(hip, pose)
 		apply(knee, kneePose)
+		apply(ankle, anklePose)
 	end
 	applyLeg("Right", rightHipPose, rightKneePose)
 	applyLeg("Left", leftHipPose, leftKneePose)
@@ -712,7 +818,7 @@ function Visual.renderArms(character, dt, now)
   if solved then blockState.solution=solved;blockState.target=solved.target end
  end
  applyBlockArms(blockState,now)
- return bowPose or magePose
+ return bowPose or magePose or motion
 end
 
 local function finite(value)
@@ -1204,6 +1310,10 @@ function Visual.render(model, phase, combo, dt, attackKind, now, sampledPose)
   ElfQuiverVisual.render(model,bowPose)
 		clearEffect(model)
 	else
+		if character and character:GetAttribute("TLTEquippedWeapon") == "" then
+			clearEffect(model)
+			return true
+		end
 		local effect = meleeEffect(model, joint, classId)
 		if effect then
 			if effect.skillId ~= skillId then
@@ -1222,7 +1332,9 @@ function Visual.render(model, phase, combo, dt, attackKind, now, sampledPose)
 					trail.Color,trail.Lifetime = effect.baseColor,effect.baseLife
 				end
 			end
-			effect.trail.Enabled = motion and motion.cutting or not motion and attackKind ~= "Arcane" and (phase == "Active" or (classId == "dwarf" and skillId == "dwarf.common.overhead" and phase == "Windup"))
+			local cutting = motion and motion.cutting or not motion and attackKind ~= "Arcane"
+				and (phase == "Active" or (classId == "dwarf" and skillId == "dwarf.common.overhead" and phase == "Windup"))
+			strikeTrail(effect, character, classId, combo, not skillId and attackKind == "Basic", cutting == true)
 		end
 	end
 	return true
@@ -1297,7 +1409,6 @@ function Visual.renderCharacter(character, dt, now, sampledPose)
 					for _, part in ipairs(fallback:GetDescendants()) do if part:IsA("BasePart") then part.LocalTransparencyModifier = hidden and 1 or 0 end end
 				end
 			end
-			if character:GetAttribute("TLTEquippedWeapon") == "" then clearEffect(model) end
 		elseif model:IsA("Model") then
 			MageFocus.clear(model)
 			if effects[model] then clearEffect(model) end

@@ -79,6 +79,12 @@ function HitStop.new(owner)
         local contact = meta.startedAt + (d.windup + (d.hitDelay or 0)) / rate + (pulse - 1) * interval
         if now < contact or meta.confirmedAt < contact - .01 then return false end
         if (count > 1 or directRelease[meta.skillId]) and now - contact > .095 then return false end
+        -- A delayed confirmation still gets sparks and a victim reaction.
+        -- Do not freeze a basic attack once the weapon is already returning.
+        if not meta.skillId then
+            local late = (now-contact)*rate
+            hold *= 1-math.clamp((late-.035)/.055,0,1)
+        end
         -- Catch up before the next authored beat, or the end of the cast.
         local deadline = pulse < count and math.min(ending, contact + interval) or ending
         hold = math.min(hold, (deadline - now) / 3)

@@ -70,7 +70,7 @@ end
 local ok, err = xpcall(function()
     local service = require(serviceModule)
     local actor, root = rig(at - direction * 5)
-    local state = {character = actor, root = root, heroId = "test", attackSeq = 8, feedbackSeq = 0}
+    local state = {player = {GetAttribute = function() return nil end}, character = actor, root = root, heroId = "test", attackSeq = 8, feedbackSeq = 0}
     local time, packet = 100, nil
     service.attach(stage, {FireAllClients = function(_, ...) packet = table.pack(...) end})
     local function strike(target, d, class, previousAttack)

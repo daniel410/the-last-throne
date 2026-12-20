@@ -102,13 +102,29 @@ local function sampleAxis(keys, age)
  return (2*u3-3*u2+1)*a[2]+(u3-2*u2+u)*span*a[3]
   +(-2*u3+3*u2)*b[2]+(u3-u2)*span*b[3]
 end
+-- The two vertical cuts have a slow crossing between fast shoulders.
+-- Borrow time from the approach and exit, keeping both ends and the
+-- contact on the original clock. The sweep starts rotating earlier.
+local function swordTime(combo, age, opening, impact, active)
+ if age <= opening then return age end
+ local offset = age - impact
+ local span = offset < 0 and impact - opening or active * .8
+ local u = math.min(1, math.abs(offset) / span)
+ if combo == 3 then
+  return age + (offset < 0 and span * 2.25 * u^2 * (1-u)^2 or 0)
+ end
+ return age + offset * .82 * (1-u)^3
+end
+
 function Motion.sample(classId, combo, age, entry, entrySlope, skillId, rigType, entryTurn, entryAcceleration)
  local definition,clip=definitionFor(classId,combo,skillId)
  if not definition or type(age)~="number" or age~=age then return nil end
  local w,a,r=definition.windup,definition.active,definition.recovery
  local total,impact=w+a+r,w+(definition.hitDelay or 0)
  -- Retiming anchors preserve contact if combat timing is adjusted later.
+ local actionAge=age
  local opening=w*(clip.entryFraction or .45)
+ if classId=="knight" and not skillId then age=swordTime(combo,age,opening,impact,a) end
  local current={0,opening,impact,w+a+r*.15,total}
  local authored={0,clip.entryUntil,clip.windup+clip.hitDelay,clip.windup+clip.active+clip.recovery*.15,clip.duration}
  local section=1
@@ -152,7 +168,7 @@ function Motion.sample(classId, combo, age, entry, entrySlope, skillId, rigType,
   end
   result.angles[channel]=angles(unpack(v));result[channel]=rotation(unpack(v))
  end
- result.cutting=not definition.ranged and age>=impact-math.min(.085,w*.34) and age<=w+a and age<total
+ result.cutting=not definition.ranged and actionAge>=impact-math.min(.085,w*.34) and actionAge<=w+a and actionAge<total
  -- The forward-facing held axe turns into the previously authored strike
  -- orientation during anticipation, before the cutting interval begins.
  if classId=="dwarf" then
@@ -191,32 +207,21 @@ end
 -- Carry the follow-through into a compact ready pose. This is presentation
 -- only: there is no advance to the next stroke until its server start arrives.
 -- The sword stays low after the downcut, then opens out for the level sweep.
--- The axe takes longer to turn over and keeps its grip through both joins.
 local carries = {
  knight = {
   {right=angles(-11,56,54), torso=angles(-12,21,1), elbow=angles(21), weapon=angles(-103)},
   {right=angles(61,6,-19), torso=angles(3,-24,-2), elbow=angles(51), weapon=angles(-109,0,-14)},
   {right=angles(55,9,3), torso=angles(3,-7,-2), elbow=angles(32), weapon=angles(-93)},
  },
- dwarf = {
-  {right=angles(-22,38,35), torso=angles(-15,16,-3), elbow=angles(10), wrist=angles(5,-13,10), weapon=angles(-73,14,80)},
-  {right=angles(61,47,37), torso=angles(3,42,3), elbow=angles(38), weapon=angles(-13,15,61)},
-  {right=angles(20,-30,79), torso=angles(-8,16,-2), elbow=angles(40), weapon=angles(-111,14,18)},
- },
 }
 
 -- R6 has a single rigid arm. Its authored shoulder and grip basis differ
--- from the segmented R15 poses, particularly on the axe backhand.
+-- from the segmented R15 poses, especially on the rising cut.
 local rigidCarries = {
  knight = {
   {right=angles(35,29,10), torso=angles(-10,22,3), weapon=angles(-102)},
   {right=angles(85,-14,-18), torso=angles(5,-26,-4), weapon=angles(-101,0,-27)},
   {right=angles(71,1,-9), torso=angles(3,-10,-2), weapon=angles(-90)},
- },
- dwarf = {
-  {right=angles(83,16,-11), torso=angles(1,-5,-2), weapon=angles(-112)},
-  {right=angles(79,20,-10), torso=angles(-1,2,1), weapon=angles(-122)},
-  {right=angles(84,18,-10), torso=angles(-2,8,1), weapon=angles(-113)},
  },
 }
 
@@ -225,21 +230,14 @@ local settleTime, releaseTime = .34, .42
 local function recovery(record, d, total, age)
  local classId, combo = record.classId, record.combo
  local activeEnd = d.windup+d.active
- -- Brake the axe backhand before the source skill's shoulder winds around,
- -- and the sword sweep before its long baked hold at guard.
+ -- Brake the sword sweep before its long baked hold at guard.
  local brake = activeEnd + .08*d.recovery
- if classId=="dwarf" and combo==2 and record.rigType~=Enum.HumanoidRigType.R6 then
-  brake=activeEnd-.39*d.active
- end
  if classId=="knight" and combo==3 then brake=d.windup+.85*d.active end
  if age<brake then return nil end
  local span=math.min(.06,(total-brake)*.25)
  if age<brake+span then
   local t=age-brake
   local pose=Motion.sample(classId,combo,brake+t*(1-.5*t/span),nil,nil,nil,record.rigType)
-  -- The source clip can already be unwinding the grip here. Hold its yaw
-  -- through braking so the ready curve doesn't snap it back to full turn.
-  if classId=="dwarf" then pose.axeStrikeTurn=1 end
   pose.cutting=age<=activeEnd
   return pose
  end
@@ -254,10 +252,6 @@ local function recovery(record, d, total, age)
  end
  local pose=frame(record.recovery,{brake+span,total,total+settleTime},age)
  pose.cutting=age<=activeEnd
- if classId=="dwarf" then
-  local u=math.clamp((age-total)/settleTime,0,1)
-  pose.axeStrikeTurn=1-u*u*(3-2*u)
- end
  return pose
 end
 
@@ -278,12 +272,92 @@ local function join(record,d,clip,age)
   end
  end
  local pose=frame({record.entry,record.loaded},{0,opening},age,record.entrySlope,record.exitSlope)
- local u=math.clamp(age/opening,0,1)
- if record.classId=="dwarf" then
-  pose.axeStrikeTurn=record.entryTurn+(1-record.entryTurn)*u*u*(3-2*u)
-   +record.turnSlope*opening*u*(1-u)^2
- end
  pose.cutting=false
+ return pose
+end
+
+-- Keys fitted against the original TD AxeCuttingEdge and AxeCuttingDirection
+-- attachments. The same cuts work with a hinged forearm and a rigid R6 arm.
+-- Each row goes from the loaded side, through drive/contact, into catch
+-- and carry. The free hand retreats before the axe crosses the chest.
+local function axeKey(chest, shoulder, bend, wrist, free, brace)
+ local key=table.clone(rest.dwarf)
+ key.torso, key.neck=chest, chest*-.68
+ key.right, key.elbow, key.wrist=shoulder, angles(bend), wrist
+ key.left, key.leftElbow=free, angles(brace)
+ return key
+end
+local axeCuts={
+ {
+  grip=angles(-142,19,44), load=.55, drive=.090, follow=.062, catch=.135,
+  axeKey(angles(12,-30,2),angles(103,-14,12),39,angles(-6,-2,-3),angles(58,-15,-16),32),
+  axeKey(angles(5,-7,0),angles(90,0,8),24,angles(-7,-1,-1),angles(42,-8,-15),29),
+  axeKey(angles(-7,15,1),angles(67,6,-6),17,angles(-1,0,1),angles(14,4,-22),25),
+  axeKey(angles(-17,32,-7),angles(47,14,-15),18,angles(0,-3,2),angles(-9,8,-28),19),
+  axeKey(angles(-17,38,-5),angles(34,19,-23),20,angles(1,-1,1),angles(-17,9,-26),15),
+  axeKey(angles(-11,12,-3),angles(33,9,-8),24,angles(),angles(18,4,-9),29),
+ },
+ {
+  grip=angles(64,28,139), load=.54, drive=.082, follow=.075, catch=.14,
+  axeKey(angles(-8,-27,-6),angles(20,0,10),21,angles(3,0,-4),angles(46,-12,-7),39),
+  axeKey(angles(-17,1,-6),angles(33,5,4),14,angles(0,2,0),angles(34,-4,-13),31),
+  axeKey(angles(-7,11,3),angles(61,12,-4),11,angles(0,0,1),angles(10,6,-18),23),
+  axeKey(angles(1,23,4),angles(81,25,-4),24,angles(-4,0,2),angles(-5,10,-22),20),
+  axeKey(angles(7,31,6),angles(95,25,-10),34,angles(-7,2,2),angles(-12,12,-24),15),
+  axeKey(angles(4,35,4),angles(83,29,-19),35,angles(-5,1,2),angles(6,9,-13),19),
+ },
+ {
+  grip=angles(-41,-51,91), load=.59, drive=.106, follow=.084, catch=.175,
+  axeKey(angles(1,49,7),angles(80,35,-48),45,angles(-2,-2,4),angles(-12,17,-34),26),
+  axeKey(angles(-4,39,5),angles(77,23,-30),21,angles(-3,-2,5),angles(0,12,-25),25),
+  axeKey(angles(-6,18,2),angles(67,13,-10),13,angles(-2,-1,3),angles(16,5,-16),23),
+  axeKey(angles(-9,-13,-4),angles(56,7,2),14,angles(0,1,-1),angles(38,-8,-12),28),
+  axeKey(angles(-10,-34,-4),angles(43,-5,17),18,angles(1,1,-1),angles(51,-16,-7),34),
+  axeKey(angles(-4,-16,-1),angles(41,-1,8),28,angles(),angles(34,-8,-8),36),
+ },
+}
+local function ease(x)
+ x=math.clamp(x,0,1)
+ return x*x*(3-2*x)
+end
+local function gripFrame(turn, v)
+ return rotation(0,-110*turn,0)*rotation(v.X,v.Y,v.Z)
+end
+
+local function axeBasic(record,d,age,total)
+ local cut=axeCuts[record.combo] or axeCuts[1]
+ local contact=d.windup+(d.hitDelay or 0)
+ local loaded=contact*cut.load
+ if not record.track then
+  local keys={record.entry}
+  for _,key in ipairs(cut) do
+   local pose=key
+   if record.rigType==Enum.HumanoidRigType.R6 then
+    pose=table.clone(key)
+    pose.right+=angles(.62*key.elbow.X)
+   end
+   table.insert(keys,pose)
+  end
+  table.insert(keys,rest.dwarf)
+  record.track={
+   keys=keys, times={0,loaded,contact-cut.drive,contact,contact+cut.follow,contact+cut.catch,total,total+settleTime},
+   startGrip=gripFrame(record.entryTurn,record.entry.weapon), grip=gripFrame(1,cut.grip),
+  }
+ end
+ local track=record.track
+ local pose=frame(track.keys,track.times,age,record.entrySlope)
+ -- Roll the edge into the next cut about the handle on the shortest arc.
+ -- Interpolating socket yaw and three weapon angles separately can spin it
+ -- through the body even when the two end poses are close together.
+ local load=ease(age/loaded)
+ local settle=ease((age-total)/settleTime)
+ local turn=(record.entryTurn+(1-record.entryTurn)*load)*(1-settle)
+ local socket=track.startGrip:Lerp(track.grip,load):Lerp(CFrame.identity,settle)
+ pose.axeStrikeTurn=turn
+ pose.weapon=rotation(0,110*turn,0)*socket
+ local x,y,z=pose.weapon:ToEulerAnglesXYZ()
+ pose.angles.weapon=angles(math.deg(x),math.deg(y),math.deg(z))
+ pose.cutting=age>=contact-cut.drive and age<=contact+cut.follow
  return pose
 end
 
@@ -341,10 +415,11 @@ end
 -- Continue from the last accepted action's evaluated pose, including a new
 -- attack accepted during recovery. A late observer needs no frame history to
 -- reproduce an isolated strike, and playback never accumulates frame delta.
-local function presentation(record, now)
- local d,clip=definitionFor(record.classId,record.combo,record.skillId)
+local function actionPose(record, d, clip, age)
  local total=d.windup+d.active+d.recovery
- local age=(now-record.started)*(record.rate or 1)
+ if record.classId=="dwarf" and not record.skillId then
+  return axeBasic(record,d,age,total)
+ end
  if record.skillId=="dwarf.common.overhead" or record.skillId=="dwarf.common.ground" then
   return dwarfStrike(record,d,age)
  end
@@ -361,6 +436,30 @@ local function presentation(record, now)
   result.axeStrikeTurn=0
  end
  return result
+end
+
+local function presentation(record, now)
+ local d,clip=definitionFor(record.classId,record.combo,record.skillId)
+ local age=(now-record.started)*(record.rate or 1)
+ local pose=actionPose(record,d,clip,age)
+ if record.fromGrip then
+  -- Choose one shortest arc at the handoff. Recalculating against a moving
+  -- target every frame could flip direction halfway through the turn.
+  local duration=math.min(.22,d.windup*.55)
+  if age<duration then
+   if not record.toGrip then
+    local target=actionPose(record,d,clip,duration)
+    record.toGrip=rotation(0,-110*target.axeStrikeTurn,0)*target.weapon
+   end
+   local u=age/duration
+   local grip=record.fromGrip:Lerp(record.toGrip,ease(u))
+   local current=rotation(0,-110*pose.axeStrikeTurn,0)*pose.weapon
+   grip=grip:Lerp(current,ease((u-.72)/.28))
+   pose.weapon=rotation(0,110*pose.axeStrikeTurn,0)*grip
+   pose.blendingGrip=true
+  end
+ end
+ return pose
 end
 
 function Motion.forCharacter(character, now)
@@ -384,7 +483,7 @@ function Motion.forCharacter(character, now)
  if not previous or previous.started~=started or previous.classId~=classId or previous.combo~=combo or previous.skillId~=skillId then
   local rate=not skillId and (character:GetAttribute("K0BasicAttackRate") or 1) or 1
   local entry,entrySlope,entryTurn,entryAcceleration=rest[classId],nil,0,nil
-  local chained,turnSlope=false,0
+  local chained,fromGrip=false,nil
   if previous and previous.classId==classId and started>=previous.started then
    local prior=definitionFor(classId,previous.combo,previous.skillId)
    chained=not skillId and not previous.skillId and (started-previous.started)*previous.rate
@@ -392,17 +491,26 @@ function Motion.forCharacter(character, now)
    local previousPose=presentation(previous,started)
    entry,entryTurn=previousPose.angles,previousPose.axeStrikeTurn or 0
    local before,after=presentation(previous,started-.0001),presentation(previous,started+.0001)
-   if chained and entryTurn>0 and entryTurn<1 then
-    turnSlope=(after.axeStrikeTurn-before.axeStrikeTurn)/(.0002*rate)
-   end
    entrySlope,entryAcceleration={},classId=="dwarf" and not chained and {} or nil
    for _,channel in ipairs(channels) do
+    if classId=="dwarf" and (not previous.skillId or previousPose.blendingGrip) and channel=="weapon" then
+     -- Euler angles wrap during the second cut's return. Never differentiate
+     -- those angles across ±180 degrees. A second skill can interrupt the
+     -- first blend, in which case only the composed socket is authoritative.
+     entrySlope.weapon=Vector3.zero
+     if entryAcceleration then entryAcceleration.weapon=Vector3.zero end
+     if skillId then
+      fromGrip=rotation(0,-110*entryTurn,0)*previousPose.weapon
+      entry.weapon,entryTurn=Vector3.zero,0
+     end
+     continue
+    end
     entrySlope[channel]=(after.angles[channel]-before.angles[channel])/(.0002*rate)
     if entryAcceleration then entryAcceleration[channel]=(after.angles[channel]-2*entry[channel]+before.angles[channel])/(.0001*rate)^2 end
    end
   end
   local humanoid=character:FindFirstChildOfClass("Humanoid")
-  previous={chained=chained,turnSlope=turnSlope,classId=classId,combo=combo,skillId=skillId,started=started,entry=entry,entrySlope=entrySlope,entryAcceleration=entryAcceleration,entryTurn=entryTurn,rigType=humanoid and humanoid.RigType,rate=rate}
+  previous={chained=chained,fromGrip=fromGrip,classId=classId,combo=combo,skillId=skillId,started=started,entry=entry,entrySlope=entrySlope,entryAcceleration=entryAcceleration,entryTurn=entryTurn,rigType=humanoid and humanoid.RigType,rate=rate}
   actions[character]=previous
  end
  return presentation(previous,now)

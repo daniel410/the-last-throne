@@ -71,6 +71,7 @@ local ok, err = xpcall(function()
     check(not clock.record(other,meta,at), "nonowner rejected")
     check(not clock.record(owner,meta,at+.181), "late confirmation rejected")
     check(not clock.record(owner,meta,at-.06), "future confirmation rejected")
+    check(not clock.record(owner,meta,at+.10), "late impact cannot freeze a returning blade")
     check(clock.record(owner,meta,at), "fresh confirmation accepted")
     owner:SetAttribute("K0State","Dodge")
     near(clock.sample(owner,at+.01),at+.01,"dodge cancels immediately")
@@ -199,7 +200,7 @@ return {damage=damageEnemy,setFolder=function(v)enemyFolder=v end,
     local received
     api.setSink({FireAllClients=function(_,...)received=table.pack(...)end})
     reset();local m,t=attack("dwarf")
-    local state={character=owner,root=root,baseClassId="dwarf",heroId="qa",attackSeq=m.seq,feedbackSeq=0}
+    local state={player={GetAttribute=function() return nil end},character=owner,root=root,baseClassId="dwarf",heroId="qa",attackSeq=m.seq,feedbackSeq=0}
     local a={hits={},hitCount=0,definition={damage=1,posture=0},attackPower=10,
         direction=Vector3.xAxis,resolvedSampleAt=99.9}
     enemy.posture=100;enemy.postureImmuneUntil=0;enemy.mode="Idle"

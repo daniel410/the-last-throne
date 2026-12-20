@@ -2110,9 +2110,10 @@ end
 local cutRays={{.32,1.38,.19},{1.49,.61,.14},{3.44,1.06,.16},{5.11,.74,.13}}
 local chopRays={{.6,.81,.19},{1.54,1.38,.22},{2.53,.91,.24},{4.64,1.08,.18}}
 local pierceRays={{.08,1.53,.15},{2.54,.77,.11},{3.27,.99,.13},{3.84,.74,.10}}
+local staffRays={{0,1.08,.25},{2.31,.8,.21},{3.89,.76,.21}}
 
 -- The rays and the flash are world-depth geometry and share the normal face budget.
-local function impactStar(r,at,dir,size,classId,pierce)
+local function impactStar(r,at,dir,size,classId,pierce,swing)
  local camera=workspace.CurrentCamera
  local normal=camera and camera.CFrame.Position-at or -dir
  if normal.Magnitude<.01 then normal=-dir end
@@ -2121,19 +2122,23 @@ local function impactStar(r,at,dir,size,classId,pierce)
  local up=normal:Cross(right)
  if up.Magnitude<.01 then up=normal:Cross(math.abs(normal.Y)<.95 and Vector3.yAxis or Vector3.zAxis)end
  up=up.Unit;right=up:Cross(normal).Unit
- local projected=dir-normal*dir:Dot(normal)
+ local axis=swing or dir
+ local projected=axis-normal*axis:Dot(normal)
  if projected.Magnitude>.15 then right=projected.Unit;up=normal:Cross(right).Unit end
  local start=#r.faces
- local rays=pierce and pierceRays or classId=='dwarf' and chopRays or cutRays
+ local rays=pierce and pierceRays or classId=='dwarf' and chopRays or classId=='mage' and staffRays or cutRays
+ -- Align the longest ray to the projected weapon path, including backhands.
+ local turn=swing and rays[rays==chopRays and 2 or 1][1] or 0
  for i,ray in ipairs(rays) do
   local angle,length,width=unpack(ray)
+  angle-=turn
   local radial=right*math.cos(angle)+up*math.sin(angle)
   local side=normal:Cross(radial)*width*size
   local base=at+radial*.22*size
   local color=i%2==1 and r.color:Lerp(r.hot,.28) or r.color
   Surfaces.triangle(r,'ArcadeImpactStar',base-side,at+radial*length*size,base+side,color,.08)
  end
- Surfaces.animate(r,start,at,normal,pierce and 0 or .16,true,.13)
+ Surfaces.animate(r,start,at,normal,(pierce or swing) and 0 or .16,true,.13)
  local center=at+normal*.025
  local span=right*size*(pierce and .57 or .31)
  local height=up*size*(pierce and .17 or .42)
@@ -2142,7 +2147,7 @@ local function impactStar(r,at,dir,size,classId,pierce)
  Surfaces.triangle(r,'ArcadeImpactCore',center+height,center-height,center+span,r.hot,.04)
  for i=core+1,#r.faces do r.faces[i].fadeDuration=.065 end
  if #r.faces==start then return false end
- r.model:SetAttribute('ContactStyle',pierce and 'ArcadePierce'or classId=='dwarf'and'ArcadeChop'or'ArcadeCut')
+ r.model:SetAttribute('ContactStyle',pierce and 'ArcadePierce'or classId=='dwarf'and'ArcadeChop'or classId=='mage'and'StaffImpact'or'ArcadeCut')
  return true
 end
 local function descendingContact(r,at,cf,size,shape)
@@ -2468,9 +2473,10 @@ local function postureContact(r,at,cf,size,classId)
  r.model:SetAttribute("PostureBroken",true)
  r.model:SetAttribute("ContactStyle","PostureBreak")
 end
-function FX.contact(at,classId,id,direction,scale,compact,consumedMark,appliedMark,postureBroken,windupInterrupted)
+function FX.contact(at,classId,id,direction,scale,compact,consumedMark,appliedMark,postureBroken,windupInterrupted,swing)
  local row=Catalog.get(classId,id);if not row or not vector(at)then return end
  local d=row.definition
+ if d or not vector(swing) or swing.Magnitude<.001 then swing=nil end
  local mark=d and consumedMark and consumedMark==d.consume and markContacts[consumedMark]
  local grant=d and appliedMark and appliedMark==d.mark and markGrants[appliedMark]
  local seal=mark or grant
@@ -2511,7 +2517,7 @@ function FX.contact(at,classId,id,direction,scale,compact,consumedMark,appliedMa
  end
  local profile=Profiles.get(id)
  if profile then size*=math.clamp(profile.width/.18,.65,1.6)end
- local physical=row.key=='steel'or row.key=='axe'or row.key=='arrow'or row.key=='gun'or row.key=='shield'
+ local physical=row.key=='steel'or row.key=='axe'or row.key=='arrow'or row.key=='gun'or row.key=='shield'or swing~=nil
  local piercing=row.key=='arrow' or row.key=='gun' or d and Presentation.get(d).motion=='thrust'
  local descending=d and FX.groundLead(d)
  local authored=contactStyles[id]
@@ -2533,6 +2539,18 @@ function FX.contact(at,classId,id,direction,scale,compact,consumedMark,appliedMa
     return center+outward*(.15+u*.5),center+outward*(.78+u*.95)
    end,.14,r.hot)
   end
+ elseif swing then
+  -- A single tapered edge runs out of the impact. Allies get only the edge.
+  if not compact then weaponStar=impactStar(r,at,dir,size,classId,piercing,swing) end
+  local span=swing*size*(compact and .64 or 1)
+  local duration=classId=="dwarf" and .15 or piercing and .095 or .12
+  local width=classId=="dwarf" and .19 or piercing and .075 or .13
+  local edge=line(r,compact and "AllyWeaponContact" or "BasicImpactEdge",function(u)
+   local t=math.min(1,u*r.life/duration)
+   local reach=1-(1-t)^2
+   return at+span*(-.85+reach*2.15),at+span*(.65+reach*1.1)
+  end,width,r.hot,.018,true)
+  if edge then edge.fadeDuration=duration end
  elseif physical and compact then
   local axis=piercing and dir or classId=="dwarf" and cf.UpVector or cf.RightVector+cf.UpVector*.35
   for side=-1,1,2 do
@@ -2577,7 +2595,7 @@ function FX.contact(at,classId,id,direction,scale,compact,consumedMark,appliedMa
    debris(r,at,3,row.key=="earth"and"RockChip"or"Ember",size)
   end
  end
- if not weaponStar and (not force or not distinctContact) then
+ if not swing and not weaponStar and (not force or not distinctContact) then
   local flash=Surfaces.volume(r,"ContactVolume",at,Vector3.one*(distinctContact and .38 or .65)*size,r.hot,.25,"ball")
   if flash then r.faces[#r.faces].fadeDuration=.08 end
  end

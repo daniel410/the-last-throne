@@ -17,6 +17,14 @@ local actor = Instance.new("Model")
 actor.Name = "SkillBeatsFixture"
 actor.Parent = workspace
 local origin = Vector3.new(20000, 1000, 20000)
+-- Ground telegraphs require both visible range and supported floor samples.
+local camera = workspace.CurrentCamera
+local originalCamera, originalType = camera.CFrame, camera.CameraType
+camera.CameraType = Enum.CameraType.Scriptable
+camera.CFrame = CFrame.lookAt(origin + Vector3.new(0, 14, 7), origin - Vector3.zAxis * 20)
+local floor = Instance.new("Part")
+floor.Anchored, floor.Size = true, Vector3.new(80, 1, 80)
+floor.Position, floor.Parent = origin - Vector3.new(0, 3.5, 20), workspace
 local root = Instance.new("Part")
 root.Anchored, root.CanCollide = true, false
 root.Name, root.Position, root.Parent = "HumanoidRootPart", origin, actor
@@ -119,6 +127,8 @@ actor:SetAttribute("TLTDeathFalling", true)
 task.wait()
 check(#rings() == 0, "death clears the ground cue")
 actor:Destroy()
+floor:Destroy()
+camera.CFrame, camera.CameraType = originalCamera, originalType
 FX.clear()
 result.pass = #result.failures == 0
 print("HERO_SKILL_BEATS_NATIVE " .. game.HttpService:JSONEncode(result))

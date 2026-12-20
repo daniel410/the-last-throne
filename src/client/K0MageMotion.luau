@@ -37,38 +37,76 @@ function Motion.raw(profile,t)
  return pose
 end
 local rest=Motion.raw("staff_strike",0)
+-- The staff crown is almost three studs beyond the hand. Raising arm and
+-- crown together used to send it behind the spine, followed by a whip
+-- through the entire target in one frame. Start turning the grip as the
+-- chest loads, then let the arm pass it. The impact keys retain the original
+-- socket pose. Keys are clip seconds, XYZ degrees and degrees per second.
+local v,zero=Vector3.new,Vector3.zero
+local strike={
+ torso={
+  {0,zero,zero},{.16,v(6,-22,-4),zero},{.32,v(-6,15,3),v(-95,320,49)},
+  {.425,v(-11,37,6),zero},{.84,zero,zero},
+ },
+ right={
+  {0,rest.angles.right,zero},{.18,v(79,-21,26),v(0,60,0)},{.32,v(70,25,7),v(-200,330,-90)},
+  {.44,v(46,50,10),v(-100,0,40)},{.84,rest.angles.right,zero},
+ },
+ weapon={
+  {0,zero,zero},{.16,v(-88,-3,-9),v(-360,0,15)},{.32,v(-148,0,9),v(-300,0,28)},
+  {.405,v(-156,0,6),zero},{.84,zero,zero},
+ },
+}
+
+-- The original .72 key is the extended cast. Passing .82 on every pulse
+-- was retracting the entire staff in 45 ms only to raise it again.
+local function castRelease(d,age)
+ local pulse,since=Presentation.beat(d,age)
+ local channel=d.form=="ground" or d.form=="area"
+ local more=pulse<(d.pulses or 1)
+ local span=more and d.interval or d.active+d.recovery-(d.hitDelay or 0)-(pulse-1)*(d.interval or 0)
+ local push=math.min(channel and .08 or .065,span*.4)
+ if since<push then
+  local u=since/push
+  return .65+.07*u*(2-u)
+ end
+ local u=math.clamp((since-push)/(span-push),0,1)
+ if not more then return .72+.28*u^1.4 end
+ -- Between pulses keep the hand high, pull back and drive to .65 again.
+ local reset=channel and .60 or .56
+ local s=math.min(u,1-u)*2
+ local from=u<.5 and .72 or .65
+ return from+(reset-from)*s*s*(3-2*s)
+end
+
 function Motion.sample(d,profile,age,entry,entrySlope)
  if not d or not finite(age) then return nil end
  local w,a,r=d.windup,d.active,d.recovery
- local t=age<w and .65*math.clamp(age/w,0,1)
-  or age<w+a and .65+.17*math.clamp((age-w)/a,0,1)
-  or .82+.18*math.clamp((age-w-a)/r,0,1)
- -- Re-articulate every accepted pulse instead of stretching one release
- -- across an entire barrage. Area channels keep their raised guiding hand.
- if d.advanced and (d.pulses or 1)>1 and age<w+a then
-  local pulse,since=Presentation.beat(d,age)
-  local channel=d.form=="ground" or d.form=="area"
-  local impact=channel and .075 or .045
-  if pulse==0 then t=.65*math.clamp(age/(w+(d.hitDelay or 0)),0,1)
-  elseif since<impact then t=.65+.17*math.clamp(since/impact,0,1)
-  elseif pulse<d.pulses then
-   local reload=math.clamp((since-impact)/math.max(.01,d.interval-impact),0,1)
-   local u=math.min(reload*2,(1-reload)*2)
-   local ease=u*u*(3-2*u)
-   local anchor=channel and .60 or .47
-   local start=reload<.5 and .82 or .65
-   t=start+(anchor-start)*ease
-  else t=.82 end
- end
- -- Spread the fast final shoulder extension over more of a short cast.
- -- The time curve is monotone, anchored at 0 and at the exact release key.
- if d.id and profile~="staff_strike" and age<w then
-  local u=t/.65
-  local lead=(profile=="ground_area" or profile=="elemental_heavy") and .55 or .35
-  t=.65*(u+lead*u*u*(1-u))
+ local t
+ if profile=="staff_strike" then
+  t=age<w and .65*math.clamp(age/w,0,1)
+   or age<w+a and .65+.17*math.clamp((age-w)/a,0,1)
+   or .82+.18*math.clamp((age-w-a)/r,0,1)
+ else
+  local contact=w+(d.hitDelay or 0)
+  if age<contact then
+   local u=math.clamp(age/contact,0,1)
+   local lead=(profile=="ground_area" or profile=="elemental_heavy") and .55 or .35
+   t=.65*(u+lead*u*u*(1-u))
+  else
+   t=castRelease(d,age)
+  end
  end
  local pose=Motion.raw(profile,t);if not pose then return nil end
  Gestures.mage(pose,d,profile,age)
+ if profile=="staff_strike" then
+  local time=age<w and .32*age/w or .32+.52*(age-w)/(a+r)
+  for joint,keys in pairs(strike) do
+   local angle=axis(keys,time)
+   pose.angles[joint]=angle
+   pose[joint]=CFrame.Angles(math.rad(angle.X),math.rad(angle.Y),math.rad(angle.Z))
+  end
+ end
  local opening=w*.3
  if entry and age<opening then
   local u=math.clamp(age/opening,0,1);local u2,u3=u*u,u*u*u

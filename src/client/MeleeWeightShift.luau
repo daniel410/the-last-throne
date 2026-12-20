@@ -177,6 +177,46 @@ local function followThrough(pose, classId, d, style, phase, since, index)
     pose.leftKnee = pose.leftKnee*angles(bend,0,0)
 end
 
+-- Only a stationary basic attack owns the feet. Step before the edge arrives,
+-- hold the stance through contact and bring the lead foot back in recovery.
+function WeightShift.plant(classId, combo, age)
+    local profile = Config.BasicAttackProfiles[classId]
+    local d = profile and profile.attacks[combo]
+    if not d or classId == "elf" then return nil end
+    local hit = d.windup + (d.hitDelay or 0)
+    local lift = smooth((age/hit-.12)/.68)
+    local recover = smooth((age-hit-d.active*.45)/(d.active*.55+d.recovery-(d.hitDelay or 0)))
+    local plant = lift*(1-recover)
+    local drive = smooth((age/hit-.52)/.56)
+    local heavy = classId == "dwarf" or combo == 3
+    return {
+        stance = plant,
+        lift = .1*(math.sin(math.pi*lift)+math.sin(math.pi*recover)),
+        advance = (heavy and .18 or .14)*plant*drive,
+        drop = (heavy and .165 or .135)*plant*plant,
+        reach = (heavy and .59 or .5)*plant,
+    }
+end
+
+-- Solve in the sagittal plane using the avatar's own thigh/shin lengths.
+-- A negative knee pitch folds the shin back. Counter-rotate the ankle so
+-- that the sole stays level while the pelvis shifts over the front foot.
+function WeightShift.leg(plant, left, upper, lower)
+    local lateral = (left and -.18 or .16)*plant.stance
+    local forward = (left and plant.reach or -.12*plant.stance)-plant.advance
+    local depth = upper+lower-plant.drop-(left and plant.lift or 0)
+    local length = math.sqrt(depth*depth+lateral*lateral+forward*forward)
+    local function angle(cosine)
+        return math.acos(math.clamp(cosine,-1,1))
+    end
+    local bend = angle((length*length-upper*upper-lower*lower)/(2*upper*lower))
+    local pitch = math.atan2(forward,math.sqrt(depth*depth+lateral*lateral))
+        + math.atan2(lower*math.sin(bend),upper+lower*math.cos(bend))
+    local hip = CFrame.Angles(0,0,math.atan2(lateral,depth))*CFrame.Angles(pitch,0,0)
+    local knee = CFrame.Angles(-bend,0,0)
+    return hip, knee, (hip*knee):Inverse()
+end
+
 function WeightShift.apply(pose, classId, skillId, combo, age)
     if not basics[classId] then return end
     local d, style
@@ -234,6 +274,14 @@ function WeightShift.apply(pose, classId, skillId, combo, age)
         -- Keep the finishing edge level as the hips pivot under it.
         chest = Vector3.new(0,coil.Y*.24,0)
         center = Vector3.new(shift*.32,0,0)
+    end
+    if not skillId and classId == "knight" and combo ~= 3 then
+        -- The source cuts pass through an identical contact pose. Lean
+        -- over the falling blade and lift the shield on the rising cut.
+        local cross = accent((age-contact*.62)/(contact*.38),1,2.1)
+        local rising = combo == 2
+        chest += Vector3.new(rising and 4 or -3, 2.5, rising and 4 or -3)*cross
+        pose.left = angles((rising and 14 or -7)*cross,0,0)*pose.left
     end
     pose.torso = CFrame.new(center) * angles(chest.X,chest.Y,chest.Z) * (pose.torso or CFrame.identity)
     pose.neck = (pose.neck or CFrame.identity) * angles(-coil.X*.5,-coil.Y*.62,-coil.Z*.5)
