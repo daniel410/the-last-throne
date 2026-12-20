@@ -696,9 +696,15 @@ function Visual.renderArms(character, dt, now)
 		-- The authored curve already supplies acceleration/deceleration. A second
 		-- frame-rate-dependent filter would delay the visible strike after the hit.
 		pose = (motion or rolling) and target or pose:Lerp(target or CFrame.new(), math.clamp(elapsed * speed, 0, 1))
-		if not target and returning >= 0.25 then pose = CFrame.new(); armPoses[joint] = nil
-		else armPoses[joint] = { pose = pose, returning = returning } end
+		if not target and returning >= 0.25 then
+			joint.Transform = CFrame.identity
+			armPoses[joint] = nil
+			return
+		end
 		joint.Transform = pose
+		-- Motor6D and AnimationConstraint can normalize the assigned rotation.
+		-- Track the actual stored value so releaseLeg recognizes our own pose.
+		armPoses[joint] = { pose = joint.Transform, returning = returning }
 	end
 	local leftShoulder = armJoint(character, "Left", "Shoulder")
 	if left and leftShoulder and (motion or rolling or (mode == "Block" and classId ~= "knight")) then
