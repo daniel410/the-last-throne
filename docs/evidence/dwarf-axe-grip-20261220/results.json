@@ -1,0 +1,423 @@
+{
+  "version": "0.117.45",
+  "sourceCommit": "bacdeee5200e91b5753ff9df1ca5e439077add1d",
+  "previous": {
+    "version": "0.117.44",
+    "stats": {
+      "maxGripDegrees": 179.19569559267396,
+      "maxEntryDegrees": 179.01562448539576,
+      "minLead": 0.9044833779335022,
+      "minWindow": 0.7574660181999207,
+      "maxFace": 0.5857958793640137
+    },
+    "report": {
+      "marker": "DWARF_AXE_GRIP_NATIVE",
+      "checks": 5320,
+      "pass": false,
+      "profiles": [
+        {
+          "maxGripDegrees": 179.19569559267396,
+          "minLead": 0.9161823987960815,
+          "maxEntryDegrees": 179.01562448539576,
+          "id": "R6/Embercleaver",
+          "contacts": [
+            0.9853076338768005,
+            0.9713903069496155,
+            0.9161823987960815
+          ],
+          "maxFace": 0.5857958793640137,
+          "minWindow": 0.7618460655212402
+        },
+        {
+          "maxGripDegrees": 179.19569559267396,
+          "minLead": 0.9176551103591919,
+          "maxEntryDegrees": 179.01562448539576,
+          "id": "R6/dwarf_weapon_traveler",
+          "contacts": [
+            0.9852509498596191,
+            0.9718708395957947,
+            0.9176551103591919
+          ],
+          "maxFace": 0.585261881351471,
+          "minWindow": 0.7638845443725586
+        },
+        {
+          "maxGripDegrees": 179.19569559267396,
+          "minLead": 0.9107193946838379,
+          "maxEntryDegrees": 179.01562448539576,
+          "id": "R6/dwarf_weapon_fine",
+          "contacts": [
+            0.984632670879364,
+            0.9679081439971924,
+            0.9107193946838379
+          ],
+          "maxFace": 0.5798370242118835,
+          "minWindow": 0.7605545520782471
+        },
+        {
+          "maxGripDegrees": 179.19569559267396,
+          "minLead": 0.9112181663513184,
+          "maxEntryDegrees": 179.01562448539576,
+          "id": "R6/dwarf_weapon_veteran",
+          "contacts": [
+            0.9846940040588379,
+            0.9682303071022034,
+            0.9112181663513184
+          ],
+          "maxFace": 0.5801607966423035,
+          "minWindow": 0.7607740759849548
+        },
+        {
+          "maxGripDegrees": 179.19569559267396,
+          "minLead": 0.9044833779335022,
+          "maxEntryDegrees": 179.01562448539576,
+          "id": "R6/dwarf_weapon_sentinel",
+          "contacts": [
+            0.9837077856063843,
+            0.9640695452690125,
+            0.9044833779335022
+          ],
+          "maxFace": 0.5750800371170044,
+          "minWindow": 0.7574660181999207
+        },
+        {
+          "maxGripDegrees": 179.19569559267396,
+          "minLead": 0.956845223903656,
+          "maxEntryDegrees": 179.01562448539576,
+          "id": "R15/Embercleaver",
+          "contacts": [
+            0.9879122376441956,
+            0.9770225882530212,
+            0.956845223903656
+          ],
+          "maxFace": 0.5303018689155579,
+          "minWindow": 0.7910212874412537
+        },
+        {
+          "maxGripDegrees": 179.19569559267396,
+          "minLead": 0.9576631188392639,
+          "maxEntryDegrees": 179.01562448539576,
+          "id": "R15/dwarf_weapon_traveler",
+          "contacts": [
+            0.9878608584403992,
+            0.9775211215019226,
+            0.9576631188392639
+          ],
+          "maxFace": 0.5293188691139221,
+          "minWindow": 0.7933841347694397
+        },
+        {
+          "maxGripDegrees": 179.19569559267396,
+          "minLead": 0.9527044892311096,
+          "maxEntryDegrees": 179.01562448539576,
+          "id": "R15/dwarf_weapon_fine",
+          "contacts": [
+            0.9866837859153748,
+            0.9733916521072388,
+            0.9527044892311096
+          ],
+          "maxFace": 0.5241689085960388,
+          "minWindow": 0.78932124376297
+        },
+        {
+          "maxGripDegrees": 179.19569559267396,
+          "minLead": 0.953086793422699,
+          "maxEntryDegrees": 179.01562448539576,
+          "id": "R15/dwarf_weapon_veteran",
+          "contacts": [
+            0.9867854118347168,
+            0.9737361073493958,
+            0.953086793422699
+          ],
+          "maxFace": 0.5244969725608826,
+          "minWindow": 0.7896000146865845
+        },
+        {
+          "maxGripDegrees": 179.19569559267396,
+          "minLead": 0.9481187462806702,
+          "maxEntryDegrees": 179.01562448539576,
+          "id": "R15/dwarf_weapon_sentinel",
+          "contacts": [
+            0.985337495803833,
+            0.9694220423698425,
+            0.9481187462806702
+          ],
+          "maxFace": 0.5196394324302673,
+          "minWindow": 0.7855931520462036
+        }
+      ],
+      "failures": [
+        "R6/Embercleaver leading edge 2@0.02",
+        "R6/Embercleaver leading edge 3@-0.02",
+        "R6/Embercleaver leading edge 3@0.02",
+        "R6/Embercleaver leading edge 2@0.02",
+        "R6/Embercleaver leading edge 3@-0.02",
+        "R6/Embercleaver leading edge 3@0.02",
+        "R6/Embercleaver cuts share a single grip",
+        "R6/Embercleaver no inverted entry from carry"
+      ]
+    }
+  },
+  "suites": [
+    {
+      "group": 1,
+      "test": "tests/dwarf-axe-grip-native.luau",
+      "marker": "DWARF_AXE_GRIP_NATIVE",
+      "checks": 5320,
+      "pass": true,
+      "profiles": [
+        {
+          "maxGripDegrees": 0,
+          "minLead": 0.9487265348434448,
+          "maxEntryDegrees": 88.00004798341756,
+          "id": "R6/Embercleaver",
+          "contacts": [
+            0.9489826560020447,
+            0.9492579102516174,
+            0.9487265348434448
+          ],
+          "maxFace": 0.20109161734580994,
+          "minWindow": 0.9004199504852295
+        },
+        {
+          "maxGripDegrees": 0,
+          "minLead": 0.949580729007721,
+          "maxEntryDegrees": 88.00004798341756,
+          "id": "R6/dwarf_weapon_traveler",
+          "contacts": [
+            0.9502382278442383,
+            0.9506557583808899,
+            0.949580729007721
+          ],
+          "maxFace": 0.20081909000873566,
+          "minWindow": 0.9026005864143372
+        },
+        {
+          "maxGripDegrees": 0,
+          "minLead": 0.9432656764984131,
+          "maxEntryDegrees": 88.00004798341756,
+          "id": "R6/dwarf_weapon_fine",
+          "contacts": [
+            0.9435607194900513,
+            0.9440233707427979,
+            0.9432656764984131
+          ],
+          "maxFace": 0.20696799457073212,
+          "minWindow": 0.8956658840179443
+        },
+        {
+          "maxGripDegrees": 0,
+          "minLead": 0.9437315464019775,
+          "maxEntryDegrees": 88.00004798341756,
+          "id": "R6/dwarf_weapon_veteran",
+          "contacts": [
+            0.9440805315971375,
+            0.9445752501487732,
+            0.9437315464019775
+          ],
+          "maxFace": 0.2065194696187973,
+          "minWindow": 0.8963721990585327
+        },
+        {
+          "maxGripDegrees": 0,
+          "minLead": 0.937414824962616,
+          "maxEntryDegrees": 88.00004798341756,
+          "id": "R6/dwarf_weapon_sentinel",
+          "contacts": [
+            0.937414824962616,
+            0.9378660917282104,
+            0.937488853931427
+          ],
+          "maxFace": 0.21222160756587982,
+          "minWindow": 0.8874796628952026
+        },
+        {
+          "maxGripDegrees": 0,
+          "minLead": 0.9551771879196167,
+          "maxEntryDegrees": 88.00004798341756,
+          "id": "R15/Embercleaver",
+          "contacts": [
+            0.9551771879196167,
+            0.9646379947662354,
+            0.9613800048828125
+          ],
+          "maxFace": 0.22180823981761932,
+          "minWindow": 0.9426606893539429
+        },
+        {
+          "maxGripDegrees": 0,
+          "minLead": 0.9561195969581604,
+          "maxEntryDegrees": 88.00004798341756,
+          "id": "R15/dwarf_weapon_traveler",
+          "contacts": [
+            0.9561195969581604,
+            0.9653008580207825,
+            0.962151825428009
+          ],
+          "maxFace": 0.2197922170162201,
+          "minWindow": 0.9437294602394104
+        },
+        {
+          "maxGripDegrees": 0,
+          "minLead": 0.9503009915351868,
+          "maxEntryDegrees": 88.00004798341756,
+          "id": "R15/dwarf_weapon_fine",
+          "contacts": [
+            0.9503009915351868,
+            0.9612349271774292,
+            0.9565770626068115
+          ],
+          "maxFace": 0.2250160425901413,
+          "minWindow": 0.9392743706703186
+        },
+        {
+          "maxGripDegrees": 0,
+          "minLead": 0.9507488012313843,
+          "maxEntryDegrees": 88.00004798341756,
+          "id": "R15/dwarf_weapon_veteran",
+          "contacts": [
+            0.9507488012313843,
+            0.961553692817688,
+            0.9570022225379944
+          ],
+          "maxFace": 0.2246444821357727,
+          "minWindow": 0.9396570324897766
+        },
+        {
+          "maxGripDegrees": 0,
+          "minLead": 0.9449508190155029,
+          "maxEntryDegrees": 88.00004798341756,
+          "id": "R15/dwarf_weapon_sentinel",
+          "contacts": [
+            0.9449508190155029,
+            0.9573843479156494,
+            0.9514291882514954
+          ],
+          "maxFace": 0.22946897149085999,
+          "minWindow": 0.9351596236228943
+        }
+      ],
+      "failures": []
+    },
+    {
+      "group": 1,
+      "test": "tests/hero-melee-feel-native.luau",
+      "marker": "HERO_MELEE_FEEL_NATIVE",
+      "checks": 1798,
+      "pass": true,
+      "worstHandoff": 3.674397167317209
+    },
+    {
+      "group": 1,
+      "test": "tests/hero-impact-feel-native.luau",
+      "marker": "HERO_IMPACT_FEEL_NATIVE",
+      "checks": 224,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "group": 1,
+      "test": "tests/axe-cutting-edge-native.luau",
+      "marker": "AXE_CUTTING_EDGE_NATIVE",
+      "checks": 154,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "group": 1,
+      "test": "tests/dwarf-natural-grip-native.luau",
+      "marker": "DWARF_NATURAL_GRIP_NATIVE",
+      "checks": 682,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "group": 1,
+      "test": "tests/dwarf-recovery-native.luau",
+      "marker": "DWARF_RECOVERY_NATIVE",
+      "checks": 6608,
+      "pass": true,
+      "failures": [],
+      "maxEndStuds": 6.678428920992019e-10,
+      "maxEndDegrees": 0
+    },
+    {
+      "group": 1,
+      "test": "tests/k0-melee-curves-native.luau",
+      "marker": "K0_MELEE_CURVES_NATIVE",
+      "checks": 71742,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "group": 1,
+      "test": "tests/melee-action-beats-native.luau",
+      "marker": "MELEE_ACTION_BEATS_NATIVE",
+      "checks": 2147,
+      "pass": true
+    },
+    {
+      "group": 1,
+      "test": "tests/hero-contact-weight-native.luau",
+      "marker": "HERO_CONTACT_WEIGHT_NATIVE",
+      "checks": 53,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "group": 1,
+      "test": "tests/hero-guard-chain-native.luau",
+      "marker": "HERO_GUARD_CHAIN_NATIVE",
+      "checks": 53,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "group": 1,
+      "test": "tests/hero-release-alignment-native.luau",
+      "marker": "HERO_RELEASE_ALIGNMENT_NATIVE",
+      "checks": 26,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "group": 1,
+      "test": "tests/hero-force-feedback-native.luau",
+      "marker": "HERO_FORCE_FEEDBACK_NATIVE",
+      "checks": 81,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "group": 1,
+      "test": "tests/dwarf-axe-throw-native.luau",
+      "marker": "DWARF_AXE_THROW_NATIVE",
+      "checks": 468,
+      "pass": true
+    },
+    {
+      "group": 2,
+      "test": "tests/dwarf-basic-tempo-native.luau",
+      "marker": "MELEE_BASIC_TEMPO_NATIVE",
+      "checks": 16914,
+      "pass": true,
+      "failures": []
+    },
+    {
+      "group": 3,
+      "test": "tests/hero-movement-native.luau",
+      "marker": "HERO_MOVEMENT_NATIVE",
+      "checks": 45,
+      "pass": true,
+      "classes": 6
+    }
+  ],
+  "checks": 106315,
+  "stats": {
+    "maxGripDegrees": 0,
+    "maxEntryDegrees": 88.00004798341756,
+    "minLead": 0.937414824962616,
+    "minWindow": 0.8874796628952026,
+    "maxFace": 0.22946897149085999
+  }
+}
