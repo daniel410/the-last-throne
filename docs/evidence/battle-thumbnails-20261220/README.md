@@ -2,18 +2,21 @@
 
 작업 ID는 `AD-THUMB-20261220`이다. [TLT-093](../../tasks/11.md)의 스토어 정보 점검과 관련한 이미지 제작만 다룬다.
 
-[20초 광고의 촬영 기록](../four-heroes-ad-20261218/README.md)에 있는 0.117.38 Studio 전투 녹화본을 사용했다. 아래 시각은 편집 전 파일별 탐색 위치다. 원본 3개의 SHA-256은 [촬영 대조표](../four-heroes-ad-20261218/captures.json)와 일치했다.
+[20초 광고의 촬영 기록](../four-heroes-ad-20261218/README.md)의 0.117.38 Studio 녹화본을 마법사와 엘프 궁수에 사용했다. 두 파일의 SHA-256은 [촬영 대조표](../four-heroes-ad-20261218/captures.json)와 일치했다.
 
 | 홍보용 PNG | 전투 | 원본과 위치 |
 | --- | --- | --- |
 | [마법사](../../../assets/marketing/battle-thumbnails-v1/01-mage-inferno.png) | EC-07 · InfernoOverlord | `mage3.mp4` 3.37초 |
-| [기사](../../../assets/marketing/battle-thumbnails-v1/02-knight-skeletons.png) | HG-04 · SkeletonKnight | `knight2.mp4` 2.39초 |
+| [기사](../../../assets/marketing/battle-thumbnails-v1/02-knight-deepwood-orc.png) | DW-05 · Orc | [기사와 오크의 훈련장 영상](../knight-orc-reaction-20261220/orc-reaction.mp4) 7.10초 |
 | [엘프 궁수](../../../assets/marketing/battle-thumbnails-v1/03-archer-ice-queen.png) | FV-07 · QueenIceElf | `elfB.mp4` 0.99초, 여왕 외형 참조 4.82초 |
 
-FFmpeg로 각 시점의 중앙 2528×1422 영역을 1280×720으로 추출했다. 내장 ImageGen에 [장면별 프롬프트](prompts.json)와 함께 입력해 시점, 자세, 조명과 효과를 재구성한 홍보 일러스트다. 생성본 1672×941을 Lanczos 방식으로 [Roblox 권장 크기](https://create.roblox.com/docs/production/publishing/thumbnails)인 1920×1080으로 변환했다.
+기사 장면은 [0.117.45 훈련장 시연](../knight-orc-reaction-20261220/README.md)의 740×362 프레임에 [오크 모델](../deepwood-individual-review-20261102/Orc-after.png)과 [DW-05 지형](../story-terrain-fixes-20261113/0.105.3/DW-05-fixed.jpg)을 참고해 숲에서 검과 도끼가 맞닿는 순간을 연출했다. 마법사와 궁수는 FFmpeg로 각 녹화본의 중앙 2528×1422 영역을 1280×720으로 추출했다.
+
+내장 ImageGen에 [장면별 프롬프트](prompts.json)와 함께 입력해 시점, 자세, 조명과 효과를 재구성한 홍보 일러스트다. 생성본 1672×941을 Lanczos 방식으로 [Roblox 권장 크기](https://create.roblox.com/docs/production/publishing/thumbnails)인 1920×1080으로 변환했다.
 
 ## 검증
 
 - 세 파일 모두 불투명 RGB PNG로 디코딩했다. 원본 크기와 축소 미리보기에서 영웅과 적, 무기, 공격 방향이 구별되고 자막과 HUD가 없음을 확인했다.
 - [기존 홈용 썸네일](../../../assets/marketing/the-last-throne-main-thumbnail-v1.png)의 작업 전후 SHA-256은 `ec3578465c55e7a22b3c93725205080be50962b30f95217a2a43ba8488f318fd`로 동일하다.
+- 2번 교체 전후 마법사와 궁수 PNG의 SHA-256이 각각 일치했다. 384×216 미리보기에서 오크의 얼굴과 도끼, 검과의 접점이 구분됐다.
 - 게임, 버전, 영상, Roblox 게시 설정은 변경하지 않았다. 다음 담당은 시안을 검토할 사용자다. 플랫폼 심사, 게시 화면과 실기기 표시, 사용자 수용은 미검증이다.
