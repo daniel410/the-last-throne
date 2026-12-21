@@ -1,0 +1,36 @@
+[
+  {
+    "output": "01-mage-inferno.png",
+    "frames": [
+      {
+        "file": "mage3.mp4",
+        "seconds": 3.37
+      }
+    ],
+    "prompt": "Use case: ads-marketing. Create ONE finished full-bleed 16:9 landscape 1920x1080 promotional thumbnail for The Last Throne from the supplied in-game battle capture. Image 1 is the edit target. Aim for the look of a beautifully lit, art-directed 3D screenshot from this exact stylized low-poly Roblox action RPG, with the reference's specific character models, silhouettes, proportions, weapons, costumes, color blocking and environment. Improve for small mobile size with strong graphic silhouettes and a thrilling, readable frozen instant of action. Keep faceted geometry, chunky toy-like hero, simple game materials, crisp anti-aliased edges. Cinematic rim light, vivid but controlled contrast, atmospheric distance, beautifully shaped highlights. No realistic anatomy or painted concept art. No text, lettering, logo, borders, HUD, floor markers, buttons, watermark, blood, injuries or gore. Keep important details within the inner 90% of the canvas.\nDynamic low angle over the little mage's shoulder looking UP at the imposing Inferno Overlord. Put the mage large at the left third seen from behind, same floppy ochre hat with teal edge, tan robe and purple rectangular gem, clearly raising that same curled wooden staff, a small bright red crystal glint at tip. On right two thirds, the massive black and molten scarlet armored winged boss lunges with outspread wings and a blazing sword angled toward lower right. Make its glowing eyes, horned helmet, wing tips and sword very clearly separated from mage and sky. Magnify the boss to dominate the frame. Concentrate on this duel, crop away background mobs and the distracting black rectangle. Same rocky caldera with dark ridges in distance against a saturated blue sky with glowing warm horizon. Bright amber edge light traces hero, a sparse scattering of small airborne orange embers, fiery reflections on the dark ground. Striking scarlet / amber vs deep turquoise contrast."
+  },
+  {
+    "output": "02-knight-skeletons.png",
+    "frames": [
+      {
+        "file": "knight2.mp4",
+        "seconds": 2.39
+      }
+    ],
+    "prompt": "Use case: ads-marketing. Create ONE finished full-bleed 16:9 landscape 1920x1080 promotional thumbnail for The Last Throne from the supplied in-game battle capture. Image 1 is the edit target. Aim for the look of a beautifully lit, art-directed 3D screenshot from this exact stylized low-poly Roblox action RPG, with the reference's specific character models, silhouettes, proportions, weapons, costumes, color blocking and environment. Improve for small mobile size with strong graphic silhouettes and a thrilling, readable frozen instant of action. Keep faceted geometry, chunky toy-like hero, simple game materials, crisp anti-aliased edges. Cinematic rim light, vivid but controlled contrast, atmospheric distance, beautifully shaped highlights. No realistic anatomy or painted concept art. No text, lettering, logo, borders, HUD, floor markers, buttons, watermark, blood, injuries or gore. Keep important details within the inner 90% of the canvas.\nAn explosive close-up mid-swing from just behind the knight on the left, in the same moonlit blue stone graveyard. Frame tighter, camera slightly canted for energy. Keep his iconic simple round steel helmet, brown leather vest with square sapphire on back and blue sleeves. Hero's gloved right hand firmly grips one silver longsword that sweeps diagonally UP toward the right, meeting the leading enemy sword with one brilliant, compact golden spark burst at frame center and a curved yellow slash trail. Right side: a charging line of three distinct Skeleton Knights, one most prominent with glowing green eyes in a gold-trimmed black helmet, chunky angular black and gold armor, serrated sword and rich violet shield with white skull crest facing viewer. Stagger the other two behind him. Strong clear profiles, separate each weapon and limb, no clutter, omit distant bystanders. Midnight cobalt and violet, warm gold edge lights from sword clash and cool blue moon highlights on metal, a few dim lanterns and low ground mist far behind. Readable faces and hero against darker background."
+  },
+  {
+    "output": "03-archer-ice-queen.png",
+    "frames": [
+      {
+        "file": "elfB.mp4",
+        "seconds": 0.99
+      },
+      {
+        "file": "elfB.mp4",
+        "seconds": 4.82
+      }
+    ],
+    "prompt": "Use case: ads-marketing. Create ONE finished full-bleed 16:9 landscape 1920x1080 promotional thumbnail for The Last Throne from the supplied in-game battle capture. Image 1 is the edit target. Aim for the look of a beautifully lit, art-directed 3D screenshot from this exact stylized low-poly Roblox action RPG, with the reference's specific character models, silhouettes, proportions, weapons, costumes, color blocking and environment. Improve for small mobile size with strong graphic silhouettes and a thrilling, readable frozen instant of action. Keep faceted geometry, chunky toy-like hero, simple game materials, crisp anti-aliased edges. Cinematic rim light, vivid but controlled contrast, atmospheric distance, beautifully shaped highlights. No realistic anatomy or painted concept art. No text, lettering, logo, borders, HUD, floor markers, buttons, watermark, blood, injuries or gore. Keep important details within the inner 90% of the canvas.\nImage 2 is additional reference for the exact Queen Ice Elf model, face, staff, crystals and costume. Exciting tight over-the-shoulder shot in the snowy arena, camera just behind and slightly to one side of the small hooded elf archer. On left the archer in the same warm tan hood, blue sleeves, leather gloves and rectangular brown quiver is at full draw. Show clearly ONE curved wooden bow gripped in extended left hand, the right hand pulling bowstring back to cheek, ONE slim nocked arrow pointing diagonally up and right into the open space toward the queen, arrowhead glints. On right bring the Queen much closer, magnificent and imposing, framed from thighs up with space above entire blue crystal crown, icy eyes trained on hero, white hair and spiky white and sapphire mantle blowing to the right, gold trim, pointed ears, blue crystal staff on far right. Her one free hand reaches out casting a small swirling spray of faceted ice shards and sparkling snow toward archer. Crisp sunlight, arctic cyan sky deepening to cobalt at top, bright snowfield, that single distant snow-covered stone arch kept soft behind them. Rich blue shadows for contrast against white, warm reflected light on foreground hero. Make it feel like a duel, beautifully clear bow and queen's face."
+  }
+]
