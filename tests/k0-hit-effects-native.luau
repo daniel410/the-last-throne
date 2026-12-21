@@ -5,6 +5,7 @@ local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 assert(game.PlaceId == 0 and #Players:GetPlayers() == 0, "Hit effects QA requires a local empty place")
 local visual = require(game:GetService("StarterPlayer").StarterPlayerScripts.Client.K0HitEffects)
+local fx = require(game:GetService("StarterPlayer").StarterPlayerScripts.Client.HeroVFX)
 local result = { kind = "K0_HIT_EFFECTS_NATIVE", checks = 0, failures = {}, samples = {},
 	coverage = "Native presentation instances and cleanup; no real player, RemoteEvent transport, visual or audible acceptance" }
 local function check(value, label) result.checks += 1; assert(value, label) end
@@ -30,7 +31,8 @@ local ok, err = xpcall(function()
 		check(h ~= nil and h.Anchored and not h.CanCollide and not h.CanQuery and not h.CanTouch, "inert local effect")
 		check(h:FindFirstChild("K0ImpactFlash") ~= nil and h:FindFirstChild("K0HitFlash") ~= nil, "impact and monster flash created")
 		check(h:FindFirstChild("K0DamageNumber").Amount.Text == "75", "actual damage number shown")
-		check(h.K0DamageNumber.StudsOffsetWorldSpace.Y >= 3.8, "damage number clears the health bar")
+		local numberY = h.Position.Y + h.K0DamageNumber.StudsOffsetWorldSpace.Y
+		check(numberY >= 50 + bar.StudsOffsetWorldSpace.Y + .8, "damage number clears the health bar")
 		local particles = 0; for _, child in ipairs(h:GetChildren()) do if child.Name == (classId == "dwarf" and "K0GelDroplet" or "K0ImpactSpark") then particles += 1 end end
 		check(particles == 3, "small material-appropriate burst preserves target readability")
 		local sound
@@ -39,7 +41,7 @@ local ok, err = xpcall(function()
 		end
 		check(sound ~= nil and sound.SoundId ~= "" and sound.Volume > 0, "class impact sound created")
 		table.insert(result.samples, { class = classId, sound = sound.SoundId, speed = sound.PlaybackSpeed })
-		task.wait(0.09)
+		task.wait(.15) -- Sample each class outside the preceding 135 ms flash.
 	end
 	local skillSamples = {
 		{ "knight", "knight.common.bash", "shield" }, { "knight", "knight.common.whirlwind", "sweep" },
@@ -48,18 +50,28 @@ local ok, err = xpcall(function()
 		{ "mage", "mage.common.mana_bolt", "mana" }, { "mage", "mage.common.water_ball", "water" }, { "mage", "mage.common.gravity", "gravity" },
 	}
 	for _, item in ipairs(skillSamples) do
+		fx.clear()
 		local before = {}; for _, h in ipairs(holders()) do before[h] = true end
 		check(visual.show(model, Vector3.new(0, 50, 0), 50, item[1], "Goblin", Vector3.new(0, 0, -1), item[2]), "skill hit accepted")
 		local h; for _, candidate in ipairs(holders()) do if not before[candidate] then h = candidate end end
 		check(h and h:GetAttribute("K0SkillEffectId") == item[2], "skill identity preserved")
+		if item[3] == "water" or item[3] == "gravity" then
+			local contact = assert(workspace:FindFirstChild("HeroVFX"))
+			local water = item[3] == "water"
+			check(contact:GetAttribute("ContactStyle") == (water and "WaterSplash" or "GravityCollapse")
+				and not h:FindFirstChild("K0SkillImpact"), "dedicated fluid impact replaces generic accent")
+			local edges, drops = 0, 0
+			for _, part in contact:GetDescendants() do
+				if part.Name == (water and "WaterContact" or "GravityContact") and part:IsA("Beam") then edges += 1 end
+				if part.Name == "WaterContactDrop" then drops += 1 end
+			end
+			check(edges == 2 and drops == (water and 3 or 0), "fluid edges and droplets")
+			continue
+		end
 		check(h.K0SkillImpact:GetAttribute("Style") == item[3], "correct skill impact style")
 		if item[3] == "chop" then
 			check(h.K0SkillImpact.Size.Y >= 3.79 and h.K0SkillImpact.Size.X >= 0.199, "overhead smash has a larger vertical impact")
 			check(h.K0ImpactFlash.Size.X >= 0.299 and h.K0ImpactFlash.Size.X < .4, "overhead core is heavier but stays localized")
-		end
-		if item[3] == "water" then
-			local droplets = 0; for _, part in ipairs(h:GetChildren()) do if part.Name == "K0WaterSplash" then droplets += 1 end end
-			check(droplets == 6, "water impact creates six splash droplets")
 		end
 	end
 	local before = {}; for _, h in ipairs(holders()) do before[h] = true end

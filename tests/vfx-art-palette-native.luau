@@ -4,6 +4,11 @@ local RS=game.ReplicatedStorage;local Client=game.StarterPlayer.StarterPlayerScr
 local Palette=require(RS.Shared.CombatVFXPalette);local Catalog=require(RS.Shared.PixelFXCatalog)
 local Config=require(RS.Shared.K0Config);local Hit=require(Client.K0HitEffects)
 local Hero=require(Client.HeroVFX);local Pixel=require(Client.PixelFX);local Focus=require(Client.K0MageFocus)
+local accents={
+ ['dwarf.iron_axe.mountain_sweep']='earth',
+ ['dwarf.iron_axe.breaker_throw']='earth',
+ ['mage.pyro.lava_eruption']='fire',
+}
 local report={checks=0,skills=0,failures={}}
 local function check(v,m)report.checks+=1;assert(v,m)end
 local actor=Instance.new('Model');actor.Name='PaletteReviewTarget';actor.Parent=workspace
@@ -23,10 +28,13 @@ local ok,err=xpcall(function()
   if not accent then
    local effect=workspace:FindFirstChild('HeroVFX')
    local style=effect and effect:GetAttribute('ContactStyle')
-   local stroke=style and effect:FindFirstChild(style,true)
+   local beamName=style=="WaterSplash" and "WaterContact" or style=="GravityCollapse" and "GravityContact" or style
+   local stroke=beamName and effect:FindFirstChild(beamName,true)
    if stroke and stroke:IsA('Beam') then
     local points=stroke.Color.Keypoints
-    accentColor=points[#points].Value==color:Lerp(hot,key=='lightning'and .7 or .35)
+    local element=accents[d.id] or key
+    local base,tip=Palette.get(element,classId)
+    accentColor=points[#points].Value==base:Lerp(tip,element=='lightning'and .45 or .18)
    end
   end
   check(hit.Color==color and hit.K0HitFlash.FillColor==color

@@ -2129,16 +2129,23 @@ local function impactStar(r,at,dir,size,classId,pierce,swing)
  local rays=pierce and pierceRays or classId=='dwarf' and chopRays or classId=='mage' and staffRays or cutRays
  -- Align the longest ray to the projected weapon path, including backhands.
  local turn=swing and rays[rays==chopRays and 2 or 1][1] or 0
+ local reach=swing and (pierce and 1.18 or classId=="dwarf" and 1.32 or 1.4) or 1
  for i,ray in ipairs(rays) do
   local angle,length,width=unpack(ray)
   angle-=turn
   local radial=right*math.cos(angle)+up*math.sin(angle)
   local side=normal:Cross(radial)*width*size
-  local base=at+radial*.22*size
+  local base=at+radial*(swing and .28 or .22)*size
   local color=i%2==1 and r.color:Lerp(r.hot,.28) or r.color
-  Surfaces.triangle(r,'ArcadeImpactStar',base-side,at+radial*length*size,base+side,color,.08)
+  if swing then
+   -- Saturated outer points separate from the ivory center as it burns off.
+   local h,s,v=r.color:ToHSV()
+   color=Color3.fromHSV(h,math.min(1,s*1.45),v*(i%2==1 and .95 or .81))
+  end
+  Surfaces.triangle(r,'ArcadeImpactStar',base-side,at+radial*length*reach*size,base+side,color,.08)
  end
- Surfaces.animate(r,start,at,normal,(pierce or swing) and 0 or .16,true,.13)
+ local twist=pierce and 0 or swing and (swing.Y>0 and -.24 or .24) or .16
+ Surfaces.animate(r,start,at,normal,twist,true,swing and classId=="dwarf" and .155 or .13)
  local center=at+normal*.025
  local span=right*size*(pierce and .57 or .31)
  local height=up*size*(pierce and .17 or .42)
