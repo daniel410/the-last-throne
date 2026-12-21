@@ -67,7 +67,7 @@ local ok, err = xpcall(function()
     service.setFolder(stage)
     service.setSink({FireAllClients = function(_, ...) received = table.pack(...) end})
     local actor, root = rig(at - heading * 6)
-    local state = { character = actor, root = root, heroId = "owner", attackSeq = 1, feedbackSeq = 0 }
+    local state = { player = stage, character = actor, root = root, heroId = "owner", attackSeq = 1, feedbackSeq = 0 }
     local now = 105
     local function hit(target, attack, pulse)
         received = nil

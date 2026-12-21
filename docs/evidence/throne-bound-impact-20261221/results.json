@@ -1,0 +1,249 @@
+{
+  "build": "0.117.46",
+  "source": "d38a960c710b39da0d38ce8de431f0b9fdb1cd3f",
+  "checks": 12120,
+  "native": {
+    "throne-bound-impact": {
+      "checks": 104,
+      "pass": true,
+      "session": "suite0"
+    },
+    "hero-impact-feel": {
+      "checks": 224,
+      "pass": true,
+      "session": "suite0"
+    },
+    "hero-guard-chain": {
+      "checks": 53,
+      "pass": true,
+      "session": "suite0"
+    },
+    "hero-contact-weight": {
+      "checks": 53,
+      "pass": true,
+      "session": "suite0"
+    },
+    "hero-force-feedback": {
+      "checks": 81,
+      "pass": true,
+      "session": "suite0"
+    },
+    "hero-vfx-priority": {
+      "checks": 30,
+      "pass": true,
+      "session": "suite0"
+    },
+    "vfx-art-palette": {
+      "checks": 562,
+      "pass": true,
+      "session": "suite0",
+      "skills": 128
+    },
+    "arcade-impact-vfx": {
+      "checks": 297,
+      "pass": true,
+      "session": "suite0"
+    },
+    "dwarf-axe-grip": {
+      "checks": 5320,
+      "pass": true,
+      "session": "suite0",
+      "maxGripDegrees": 0
+    },
+    "hero-melee-feel": {
+      "checks": 1798,
+      "pass": true,
+      "session": "suite0"
+    },
+    "axe-cutting-edge": {
+      "checks": 154,
+      "pass": true,
+      "session": "suite0"
+    },
+    "hero-hit-feedback": {
+      "checks": 1668,
+      "pass": true,
+      "session": "suite0"
+    },
+    "hero-skill-impact": {
+      "checks": 761,
+      "pass": true,
+      "session": "suite1",
+      "skills": 128
+    },
+    "hero-posture-break": {
+      "checks": 187,
+      "pass": true,
+      "session": "suite1"
+    },
+    "hero-windup-interrupt": {
+      "checks": 217,
+      "pass": true,
+      "session": "suite1"
+    },
+    "hero-forward-impact": {
+      "checks": 51,
+      "pass": true,
+      "session": "suite1"
+    },
+    "hero-mobile-releases": {
+      "checks": 60,
+      "pass": true,
+      "session": "suite1"
+    },
+    "k0-hit-effects": {
+      "checks": 103,
+      "pass": true,
+      "session": "suite2"
+    },
+    "hero-burst-contact": {
+      "checks": 56,
+      "pass": true,
+      "session": "burst"
+    },
+    "hero-mark-impact": {
+      "checks": 341,
+      "pass": true,
+      "session": "mark2",
+      "skills": 22
+    }
+  },
+  "capture": {
+    "rate": 30,
+    "sample": "R15 / Idle Orc / local simulated hit / Studio",
+    "versions": {
+      "knight": {
+        "0.117.45": {
+          "frames": 76,
+          "hits": [
+            {
+              "contactFrame": 7,
+              "peakSampleMs": 33,
+              "peakStuds": 0.1323,
+              "peakDegrees": 7.668,
+              "lastSampleMs": 300,
+              "lastSampleDegrees": 0.0,
+              "neutralAtLastSample": true
+            },
+            {
+              "contactFrame": 26,
+              "peakSampleMs": 33,
+              "peakStuds": 0.1484,
+              "peakDegrees": 9.154,
+              "lastSampleMs": 300,
+              "lastSampleDegrees": 0.0,
+              "neutralAtLastSample": true
+            },
+            {
+              "contactFrame": 48,
+              "peakSampleMs": 33,
+              "peakStuds": 0.186,
+              "peakDegrees": 13.886,
+              "lastSampleMs": 300,
+              "lastSampleDegrees": 0.0,
+              "neutralAtLastSample": true
+            }
+          ]
+        },
+        "0.117.46": {
+          "frames": 76,
+          "hits": [
+            {
+              "contactFrame": 7,
+              "peakSampleMs": 67,
+              "peakStuds": 0.1894,
+              "peakDegrees": 9.495,
+              "lastSampleMs": 300,
+              "lastSampleDegrees": 0.0,
+              "neutralAtLastSample": true
+            },
+            {
+              "contactFrame": 26,
+              "peakSampleMs": 67,
+              "peakStuds": 0.2239,
+              "peakDegrees": 11.213,
+              "lastSampleMs": 300,
+              "lastSampleDegrees": 0.0,
+              "neutralAtLastSample": true
+            },
+            {
+              "contactFrame": 48,
+              "peakSampleMs": 67,
+              "peakStuds": 0.2912,
+              "peakDegrees": 17.151,
+              "lastSampleMs": 300,
+              "lastSampleDegrees": 0.0,
+              "neutralAtLastSample": true
+            }
+          ]
+        }
+      },
+      "dwarf": {
+        "0.117.45": {
+          "frames": 85,
+          "hits": [
+            {
+              "contactFrame": 13,
+              "peakSampleMs": 33,
+              "peakStuds": 0.1634,
+              "peakDegrees": 9.207,
+              "lastSampleMs": 300,
+              "lastSampleDegrees": 0.0,
+              "neutralAtLastSample": true
+            },
+            {
+              "contactFrame": 37,
+              "peakSampleMs": 33,
+              "peakStuds": 0.1529,
+              "peakDegrees": 11.132,
+              "lastSampleMs": 233,
+              "lastSampleDegrees": 0.0,
+              "neutralAtLastSample": true
+            },
+            {
+              "contactFrame": 62,
+              "peakSampleMs": 67,
+              "peakStuds": 0.1985,
+              "peakDegrees": 13.917,
+              "lastSampleMs": 300,
+              "lastSampleDegrees": 0.0,
+              "neutralAtLastSample": true
+            }
+          ]
+        },
+        "0.117.46": {
+          "frames": 85,
+          "hits": [
+            {
+              "contactFrame": 13,
+              "peakSampleMs": 67,
+              "peakStuds": 0.2435,
+              "peakDegrees": 11.44,
+              "lastSampleMs": 300,
+              "lastSampleDegrees": 0.0,
+              "neutralAtLastSample": true
+            },
+            {
+              "contactFrame": 37,
+              "peakSampleMs": 67,
+              "peakStuds": 0.2507,
+              "peakDegrees": 13.748,
+              "lastSampleMs": 233,
+              "lastSampleDegrees": 0.115,
+              "neutralAtLastSample": false
+            },
+            {
+              "contactFrame": 62,
+              "peakSampleMs": 67,
+              "peakStuds": 0.3487,
+              "peakDegrees": 18.504,
+              "lastSampleMs": 300,
+              "lastSampleDegrees": 0.0,
+              "neutralAtLastSample": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 | 확인 범위 | 상태 | 근거 |
 | --- | --- | --- |
-| 개발 브랜치 고정 빌드 | 0.117.45에서 드워프의 연속 기본 공격 중 손안에서 도끼날이 돌아가던 문제를 수정했다. | [도끼 비교 영상과 Studio 검증](../evidence/dwarf-axe-grip-20261220/README.md) · [네 영웅 공격 동작](../evidence/hero-attack-feel-20261220/README.md) |
+| 개발 브랜치 고정 빌드 | 0.117.46에서 네 영웅의 공격에 맞춰 몬스터 반동과 피격 섬광, 파편, 피해 숫자를 조정했다. | [기사·드워프의 오크 피격 비교와 Studio 검증](../evidence/throne-bound-impact-20261221/README.md) · [도끼날 방향](../evidence/dwarf-axe-grip-20261220/README.md) |
 | 최신 공개 게시 | 0.117.42, 로비 131·배틀 58. 운영 기준에 확정 강화와 대장간 변경을 반영했다. | [게시본 대조와 공개 등급](../evidence/release-0.117.42-20261218/README.md) |
 | Roblox Player의 로비 진입 검증 기록 | 0.115.33에서 Dawnspire 입장과 기존 영웅 표시를 확인했다. | [해당 Player 확인](../evidence/release-0.115.33-20261121/README.md) |
 
